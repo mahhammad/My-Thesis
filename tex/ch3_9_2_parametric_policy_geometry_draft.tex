@@ -218,7 +218,7 @@ P^\star(t)=\frac1n\sum_s\mathbf1\{\alpha_s^\star\ge t\}
 % - Record alpha_current, alpha_fixed (if no mask differences), alpha_relaxed, center/normalization residuals, primal and dual bounds, min absolute KL margin, runtime, solver status, checkpoint hash.
 % - Validate the LP on toy cases with known negative, zero, positive and unit optimal margins, and verify the hierarchy using a feasible witness. Use float64 and report tolerances/near-zero cases.
 % - If fixed LP yields new start probabilities, distinguish positive finite-logit attainability from closed-simplex optimum; optionally evaluate unchanged held-out split without using it for choosing the policy.
-% - ARM step-30 evaluation: user reported 36/36 successful runs, all negative relaxed optima; all 34 noisy runs exceed both no-noise optima. No causal attribution. Raw artifacts still need independent verification before publication.
+% - Empirical ARM results are reported in chapter 4, section 4.14 (subsec:ch4-e14-arm); this draft is theory only.
 % - Per-sample LP, dual, coverage, balanced accuracy bound and feature-count interpretation now derived in 3.9.3.
-% - Next: reuse witness.npz; identify persistent sample IDs with certified numerical upper < 0, compare to known generator Bayes posterior (both natural and equal-prior as appropriate), and inspect missingness / local overlap. No automatic deletion, no Test access.
+% - Numerical evidence, sample-level Bayes comparison and provenance belong in chapter 4 and the electronic supplement, not in this draft.
 % - Move deficit/hinge material to appendix in final editorial integration. Intermediate-policy optimization, expert-guided data review and anomaly detection are future work (alongside SVDD).
