@@ -1,0 +1,56 @@
+name: ARM - attainable relative margin (NO FIT)
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Pilot (4 checkpoints) or all (36 checkpoints)'
+        type: choice
+        options: [pilot, all]
+        default: pilot
+permissions:
+  contents: read
+jobs:
+  arm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chapter3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3'
+          python -m pip install 'torch==2.7.1' --index-url https://download.pytorch.org/whl/cpu
+      - name: Analytic LP tests
+        run: python -m unittest discover -s code/experiments/attainable-relative-margin -p 'test_*.py' -v
+      - name: Frozen checkpoint replay and LP
+        env:
+          ARM_SCOPE: ${{ inputs.scope }}
+        run: |
+          mkdir -p arm-output
+          git rev-parse HEAD > arm-output/source_commit.txt
+          python -m pip freeze > arm-output/dependencies.txt
+          python code/experiments/attainable-relative-margin/runner.py --scope "$ARM_SCOPE" --out arm-output/results
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f arm-output/results/summary.md ]; then
+            cat arm-output/results/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git diff --exit-code
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm-${{ inputs.scope }}-${{ github.run_id }}
+          path: arm-output/
+          if-no-files-found: warn
