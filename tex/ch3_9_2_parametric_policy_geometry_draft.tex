@@ -394,6 +394,101 @@ g_\theta^\top v=g_\psi^\top h
 
 به عنوان زمینهٔ پژوهشی برای ادامه، می‌توان آموزش نامحدب را با بهبود تراکم در زیرمسئلهٔ هم‌مرکز ترکیب کرد: ابتدا سیاست میانی و مراکز حاصل را ثابت نگه داریم، سپس سیاست آغاز را با قید مراکز بهبود دهیم و در پایان دوباره امکان تغییر سیاست میانی را فراهم کنیم. در خانوادهٔ عمومی، فرافکنی گرادیان فقط جهت مماس می‌دهد و یک روند محاسباتی حفظ مراکز به اصلاح غیرخطی یا کنترل باقیماندهٔ قیود نیاز دارد؛ در خانوادهٔ ثابت بدون ماسک، حل مستقیم مسئلهٔ محدب در فضای احتمال‌ها امکان‌پذیر است. بهبود تراکم با حفظ مراکز، بهبود قطعی زیان آموزشی، دقت برون‌نمونه‌ای یا خروج از یک کمینهٔ محلی واقعی تابع هدف اولیه را تضمین نمی‌کند. بررسی فاصله از مجموعه‌های جداکننده و حاشیه‌ها با مراکز ثابت، و طراحی روند اصلاح سیاست، موضوع ادامهٔ این زیربخش است.
 
+\paragraph{صورت عمومی قضیهٔ ایستایی و بهینگی.}
+ممیزی استدلال رابطه~\eqref{cmp:eq:ch3-geometry-parametric-saturated-stationarity} نشان می‌دهد که بخش اصلی آن به ساختار خاص KL یا JSD وابسته نیست. فرض کنیم $f$ تابعی محدب روی مجموعهٔ رهاسازی‌شدهٔ رابطه~\eqref{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements} باشد و در همسایگی نسبی شاهد در پوش آفین این مجموعه مشتق‌پذیر باشد. گرادیان آن در مختصات برداری بازنمایی‌ها را با $g_f$ نشان می‌دهیم؛ برای تابعی که فقط روی پوش آفین تعریف شده، می‌توان مشتق را با هر نمایندهٔ اقلیدسی سازگار روی فضای جهت‌های $\mathcal E$ نمایش داد. فرض می‌کنیم مشتق ترکیب با نگاشت سیاست نیز برای محاسبهٔ گرادیان پارامتری، با ثابت نگه داشتن مرکز شاهد، موجود باشد؛ برای نمونه، یک امتداد مشتق‌پذیر از $f$ به همسایگی شاهد در حاصل‌ضرب پوش‌های آفین $\mathcal P_s$ کافی است. در این صورت $g_{\theta,f}=J_{\mathscr Y}^{\top}g_f$ و، طبق تعریف فرافکن و رابطه~\eqref{cmp:eq:ch3-geometry-parametric-geometric-tangent}،
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-general-stationarity}
+\begin{aligned}
+\Pi_{\mathcal V}g_{\theta,f}=0
+&\Longleftrightarrow
+g_f^\top J_{\mathscr Y}v=0
+\quad\forall v\in\ker J_{\mathcal V}\\
+&\Longleftrightarrow g_f\perp\mathcal T_{\mathscr Y}.
+\end{aligned}
+\end{equation}
+این هم‌ارزی صرفاً جبری است و به محدب بودن تابع هدف یا ثابت بودن رتبه در همسایگی نیاز ندارد.
+
+شاهد، به دلیل مثبت بودن احتمال‌های آغاز، در درون نسبی مجموعهٔ مقید قرار دارد و $\mathcal E$ فضای جهت‌های پوش آفین این مجموعه است. ازاین‌رو شرط لازم و کافی کمینه بودن یک تابع محدب و مشتق‌پذیر در شاهد، تعامد گرادیان آن بر $\mathcal E$ است. ضرورت از امکان حرکت کافی کوچک در هر دو جهت $h$ و $-h$ برای $h\in\mathcal E$، و کفایت از نامساوی مرتبهٔ اول محدب بودن برای هر آرایش مجاز نتیجه می‌شود. در صورت اشباع ظرفیت هندسی حافظ مراکز، یعنی $\mathcal T_{\mathscr Y}=\mathcal E$، بنابراین داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-general-optimality}
+\boxed{
+\Pi_{\mathcal V}g_{\theta,f}=0
+\quad\Longleftrightarrow\quad
+\mathscr Y^\star\in
+\operatorname*{argmin}_{\mathscr Y\in\mathcal A(\mathcal V^\star)}
+f(\mathscr Y).
+}
+\end{equation}
+اگر $f$ پیوسته روی مجموعهٔ بسته باشد، فشردگی مجموعه وجود کمینه را تضمین می‌کند. محدب بودن اکید، شرط کافی یکتایی آرایش بهینه است، نه شرط لازم برای اصل هم‌ارزی. برای KL و JSD با وزن‌های مثبت، فرض‌های پیوستگی و محدب بودن اکید در بندهای پیشین اثبات شده‌اند. ازاین‌رو رابطه~\eqref{cmp:eq:ch3-geometry-parametric-saturated-stationarity} حالت خاص قضیهٔ اخیر است. این صورت عمومی می‌تواند در بررسی دیگر اهداف هندسی، از جمله برخی اهداف مبتنی بر حاشیه، به کار رود؛ اما محدب بودن و مشتق‌پذیری هر هدف باید جداگانه اثبات شوند.
+
+باید بین دو حکم تمایز قائل شد: نخست، هم‌ارزی جبری ایستایی خطی‌شده و بهینگی سراسری هندسی، که به رتبهٔ ثابت موضعی نیاز ندارد؛ دوم، تبدیل جهت کاهشی به مسیر دقیق روی مجموعهٔ هم‌مرکز، که در اثبات فعلی با شرط رتبهٔ ثابت $J_{\mathcal V}$ در همسایگی شاهد حاصل می‌شود. در نقاط تکین، نبود بهینگی هندسی لزوماً به معنی وجود مسیر واقعی بهبود با حفظ دقیق مراکز نیست. در مقابل، رسیدن به کمینهٔ رهاسازی‌شده، صرف‌نظر از رتبهٔ موضعی، بهینگی سراسری در زیرمسئلهٔ پارامتری هم‌مرکز را نیز نتیجه می‌دهد، زیرا مجموعهٔ پارامتری زیرمجموعهٔ مجموعهٔ رهاسازی‌شده است.
+
+\paragraph{محدودیت ابعادی شرط اشباع.}
+شرط اشباع~\eqref{cmp:eq:ch3-geometry-parametric-capacity-saturation} مستلزم آن است که
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-saturation-necessary-size}
+\dim\mathcal E
+\le r_\pi-r_{\mathcal V}
+\le|\theta_\bot|-r_{\mathcal V}.
+\end{equation}
+به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_s=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_c=K-1$ خواهد بود. در نتیجه
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-base-dimension}
+\dim\mathcal E=(n-K)(K-1).
+\end{equation}
+در این حالت، شرط لازم ضعیف‌تر اشباع $|\theta_\bot|\ge(n-K)(K-1)$ است، ولی حتی این تعداد پارامتر به دلیل افزونگی پارامترسازی، وابستگی جهت‌ها و رتبهٔ مراکز کافی نیست. برای خانوادهٔ ثابت طبقه‌محور بدون تفاوت ماسک‌ها، $r_\pi\le K(d-1)$ و بنابراین شرط لازم دقیق‌تر $K(d-1)-r_{\mathcal V}\ge\dim\mathcal E$ است.
+
+برای نمونهٔ صرفاً نظری، اگر $n=300$، $K=3$ و $d=10$ باشند و تمام چندوجهی‌ها بعد آفین کامل داشته باشند، ظرفیت بالقوهٔ هندسی حافظ مراکز برابر $594$ است، درحالی‌که کل درجات آزادی مؤثر سیاست آغاز ثابت طبقه‌محور حداکثر $27$ است؛ حتی پیش از اعمال قید حفظ مراکز، اشباع ناممکن است. این مثال از شمار ابعاد به دست آمده و اندازه‌گیری رتبه‌های واقعی آزمایش فصل چهارم نیست. برای یک معماری با شمار ثابت پارامترهای آغاز، در صورت رشد تعداد نمونه‌ها و تداوم فرض بعد کامل، اشباع نهایتاً ناممکن خواهد شد. در داده‌های دارای چندوجهی‌های کم‌بعد، باید بعد واقعی $\mathcal E$ را محاسبه کرد.
+
+\paragraph{شرط ضعیف‌تر وابسته به تابع هدف.}
+لزومی ندارد خانوادهٔ سیاست همهٔ جهت‌های هندسی بالقوه را پوشش دهد تا بتوان برای یک هدف مشخص به نتیجهٔ بهینگی رسید. فرافکن‌های متعامد اقلیدسی بر $\mathcal E$ و $\mathcal T_{\mathscr Y}$ را به‌ترتیب با $\Pi_{\mathcal E}$ و $\Pi_{\mathcal T_{\mathscr Y}}$ نشان می‌دهیم. شرط کافی ضعیف‌تر، در نقطهٔ مورد بررسی، عبارت است از
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-coverage}
+\Pi_{\mathcal E}g_f\in\mathcal T_{\mathscr Y}.
+\end{equation}
+اگر $\Pi_{\mathcal V}g_{\theta,f}=0$، از رابطه~\eqref{cmp:eq:ch3-geometry-parametric-general-stationarity}، $g_f\perp\mathcal T_{\mathscr Y}$؛ با شرط بالا نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-proof}
+0=g_f^\top\Pi_{\mathcal E}g_f
+=\|\Pi_{\mathcal E}g_f\|_2^2.
+\end{equation}
+بنابراین $g_f\perp\mathcal E$ و با فرض محدب بودن و مشتق‌پذیری ذکرشده، شاهد بهینهٔ سراسری هندسی است. جهت عکس، یعنی بهینگی هندسی مستلزم ایستایی خطی‌شده، حتی بدون شرط پوشش برقرار است. شرط~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} شرط کافی و وابسته به هدف و نقطهٔ شاهد است، نه شرط لازم برای وجود جهت کاهشی. در واقع، اگر $\Pi_{\mathcal E}g_f\ne0$، هر مؤلفهٔ ناصفر گرادیان روی $\mathcal T_{\mathscr Y}$ برای وجود جهت کاهشی مرتبهٔ اول کافی است؛ با شرط رتبهٔ ثابت مراکز می‌توان از این جهت وجود مسیر دقیق بهبود را نتیجه گرفت.
+
+برای سنجش میزان پوشش جهت مفید، پیشنهاد می‌کنیم در صورت ناصفر بودن مخرج، کمیت زیر بررسی شود:
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-coverage-ratio}
+\eta_f=
+\frac{\|\Pi_{\mathcal T_{\mathscr Y}}g_f\|_2^2}
+{\|\Pi_{\mathcal E}g_f\|_2^2}.
+\end{equation}
+به دلیل شمول $\mathcal T_{\mathscr Y}\subseteq\mathcal E$ و خاصیت فرافکن متعامد، $\Pi_{\mathcal T_{\mathscr Y}}g_f=\Pi_{\mathcal T_{\mathscr Y}}\Pi_{\mathcal E}g_f$ و $0\le\eta_f\le1$. مقدار صفر به معنی نبود جهت کاهشی خطی‌شده در خانوادهٔ سیاست، با وجود جهت کاهشی در هندسهٔ رهاسازی‌شده، است. مقدار یک دقیقاً معادل شرط پوشش~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} در حالت مخرج ناصفر است. مقادیر میانی نسبت مربع نرم مؤلفهٔ قابل ایجاد به مربع نرم کل جهت گرادیان مجاز را بیان می‌کنند. برای نمونه، اگر مقدار $1/2$ باشد، نسبت نرم‌ها $1/\sqrt{2}$ است، نه $1/2$. در صورت صفر بودن مخرج، این نسبت تعریف نمی‌شود و برای هدف محدب، شاهد خود بهینهٔ هندسی است. این سنجه به متریک اقلیدسی انتخاب‌شده در فضای بازنمایی‌ها وابسته است و برای معیار تراکم می‌توان $\eta_R$ را به‌عنوان حالت خاص آن در نظر گرفت. مقدار بزرگ این نسبت دربارهٔ اندازهٔ گام پارامتری لازم، کیفیت شرطی ژاکوبین، همگرایی سراسری حلگر یا تعمیم تضمینی نمی‌دهد. این کمیت فعلاً یک پیشنهاد تحلیلی برای بررسی بعدی است، نه معیاری با نتایج تجربی گزارش‌شده.
+
+\paragraph{ظرفیت هندسی، پیچیدگی خانواده و تعمیم.}
+افزایش ظرفیت خانوادهٔ پارامتری ممکن است محدودیت جهت‌های هندسی را کاهش دهد؛ اما اشباع ظرفیت روی دادهٔ مرجع هدفی مستقل از کیفیت تعمیم است و به‌خودی‌خود آن را تضمین نمی‌کند. در خانواده‌ای که بتواند احتمال‌های آغاز نمونه‌های مرجع را به‌طور مستقل تعیین کند، اگر برای هر طبقه
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-zero-dispersion-condition}
+\mathcal V_c^\star\in\bigcap_{s\in C_c}\operatorname{relint}(\mathcal P_s)
+\end{equation}
+برقرار باشد، در قرارداد احتمال‌های مثبت آرایش $\mathscr Y_s=\mathcal V_c^\star$ برای همهٔ اعضای طبقه در خانوادهٔ گره‌محور آزاد قابل تحقق است. برای خانوادهٔ پارامتری لازم است تحقق هم‌زمان انتخاب‌های آغاز نیز ممکن باشد؛ اشباع مرتبهٔ اول در یک نقطه به تنهایی این دست‌یابی سراسری را تضمین نمی‌کند. در چنین آرایشی $R_{\mathrm{KL}}=R_{\mathrm{JS}}=0$ و در صورت متمایز بودن مراکز، قاعدهٔ نزدیک‌ترین مرکز بر بازنمایی‌های آموزشی بدون خطاست. این نتیجه به معنی بی‌خطا بودن قاعدهٔ استنتاج طبقه‌محور روی دادهٔ جدید نیست، زیرا در آن قاعده بازنمایی‌های حاصل از فرضیه‌های طبقه‌ای دیگر نیز ممکن است متفاوت باشند. همچنین صفر شدن تراکم آموزشی هیچ تضمین عمومی دربارهٔ بازنمایی یا دقت طبقه‌بندی نمونه‌های خارج از مرجع نمی‌دهد.
+
+برای روشن شدن عدم شناسایی رفتار خارج از مرجع، یک تابع امتیاز آغاز $z_{\bot,b}(X;\theta_\bot)$ و تابع حقیقی $h$ را در نظر می‌گیریم که $h(X_s)=0$ برای همهٔ نمونه‌های مرجع و $h(X_\star)\ne0$ برای نمونه‌ای خارج از مرجع باشد. در صورت امکان نمایش تابع تغییر یافته در خانوادهٔ مورد بررسی، تعریف
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-out-of-sample-ambiguity}
+\widetilde z_{\bot,b}(X)
+=z_{\bot,b}(X;\theta_\bot)+a_b h(X)
+\end{equation}
+برای ضرایب ثابت $a_b$، سیاست آغاز تمام نمونه‌های مرجع را ثابت نگه می‌دارد. بنابراین با سیاست میانی ثابت، بازنمایی‌ها، مراکز و هر معیار آموزشی که فقط به این خروجی‌ها وابسته باشد، یکسان می‌مانند. ولی برای نمونهٔ جدید، اگر دست‌کم دو ویژگی مجاز ضرایب متفاوت داشته باشند، نسبت احتمال‌های آغاز تغییر خواهد کرد. به همین دلیل دو تابع ممکن است سیاست‌های متفاوتی خارج از مرجع ایجاد کنند؛ متفاوت بودن بازنمایی نهایی یا پیش‌بینی، علاوه بر این، به هندسهٔ نقاط آغاز نمونهٔ جدید وابسته است. در فضای ورودی اقلیدسی و برای ورودی جدید متمایز از تمام نقاط مرجع، حتی انتخاب هموار $h(X)=\prod_{s=1}^n\|X-X_s\|_2^2$ ممکن است؛ البته باید امکان نمایش آن توسط خانوادهٔ امتیاز و قرارداد ورودی دارای ویژگی ناموجود را جداگانه بررسی کرد. این مثال یک استدلال شرطی دربارهٔ شناسایی‌پذیری تابع خارج از مرجع است، نه اثبات وقوع بیش‌برازش برای معماری یا دادهٔ معین.
+
+از دید یادگیری، وابستگی سیاست نمونه‌ها به پارامترهای مشترک می‌تواند نوعی محدودیت ساختاری ایجاد کند که امکان سازگاری مستقل با تک‌تک نمونه‌ها را کاهش دهد. بنابراین محدودیتی که از دید بهینه‌سازی هندسی مانع دست‌یابی به بعضی جهت‌هاست، ممکن است به تعمیم کمک کند. این تعبیر یک فرضیهٔ قابل آزمون است: زیاد بودن شمار پارامترها یا حتی اشباع ظرفیت هندسی، به تنهایی بیش‌برازش را نتیجه نمی‌دهد، همان‌طور که کم بودن شمار پارامترها به تنهایی تعمیم مناسب را تضمین نمی‌کند. باید اثر انتخاب توابع امتیاز، منظم‌سازی، ساختار داده و روند آموزش را با ارزیابی برون‌نمونه‌ای بررسی کرد.
+
+\paragraph{تمایز رتبه و کیفیت شرطی نگاشت.}
+نگاشت خطی‌شدهٔ تغییرات پارامتری مجاز به تغییرات بازنمایی‌ها را می‌توان با ماتریس
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-feasible-Jacobian}
+M_{\mathcal V}=J_{\mathscr Y}\Pi_{\mathcal V}
+\end{equation}
+نمایش داد. تصویر این ماتریس همان $\mathcal T_{\mathscr Y}$ است؛ بنابراین رتبهٔ آن برابر $r_{\mathscr Y}-r_{\mathcal V}$ و شرط اشباع معادل $\operatorname{rank}M_{\mathcal V}=\dim\mathcal E$ است. بااین‌حال، رتبه اندازهٔ مقادیر تکین ناصفر را مشخص نمی‌کند.
+
+برای هر جهت هندسی $h\in\mathcal T_{\mathscr Y}$، جواب کمترین نرم برای ایجاد آن در مرتبهٔ اول برابر $v=M_{\mathcal V}^{\dagger}h$ است. این بردار در $\ker J_{\mathcal V}$ قرار دارد، زیرا فضای سطری $M_{\mathcal V}$ زیرمجموعهٔ $\ker J_{\mathcal V}$ است؛ ازاین‌رو $J_{\mathscr Y}v=h$. اگر رتبهٔ ماتریس مثبت و $\sigma_{\min}^{+}(M_{\mathcal V})$ کوچک‌ترین مقدار تکین ناصفر آن باشد،
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-feasible-Jacobian-inverse-norm}
+\sup_{\substack{h\in\mathcal T_{\mathscr Y}\\\|h\|_2=1}}
+\|M_{\mathcal V}^{\dagger}h\|_2
+=\frac{1}{\sigma_{\min}^{+}(M_{\mathcal V})}.
+\end{equation}
+در نتیجه، حتی با اشباع ظرفیت ممکن است ایجاد بعضی جهت‌های هندسی مستلزم تغییرات پارامتری نسبتاً بزرگ باشد. نسبت بزرگ‌ترین به کوچک‌ترین مقدار تکین ناصفر نیز معیار شرطی بودن وارون محدودشده به فضاهای مؤثر است؛ هر دو اندازه به مقیاس‌بندی و متریک مختصات پارامترها وابسته‌اند. اگر رتبه صفر باشد، این وارون مؤثر و نسبت شرطی به صورت فوق تعریف نمی‌شوند. این تحلیل صرفاً محلی و مرتبهٔ اول است و اندازهٔ تغییر لازم در یک مسیر غیرخطی دقیق را تضمین نمی‌کند.
+
+در طراحی خانوادهٔ سیاست، بنابراین دست‌کم سه موضوع متمایز وجود دارد: جهت‌های هندسی قابل ایجاد (رتبه و پوشش هدف)، دشواری عددی ایجاد این جهت‌ها (مقادیر تکین و کیفیت شرطی)، و رفتار تابع سیاست خارج از دادهٔ مرجع (تعمیم). شرط اشباع فقط موضوع نخست را در سطح پوشش کامل بیان می‌کند. یک مسیر پژوهشی ممکن، بررسی خانواده‌هایی با ظرفیت محدودتر اما پوشش مناسب جهت‌های مفید برای هدف منتخب، همراه با ارزیابی شرطی بودن و تعمیم است؛ برای این بده‌بستان هنوز نتیجهٔ تجربی یا تضمین عمومی ارائه نشده است.
+
 % REVIEW NOTES (not part of thesis prose):
 % 1. Check global notation and merge overlapping material from legacy section 3.10 only after editorial review.
 % 2. Real-analytic generic-rank observation is conditional; add an appropriate reference.
@@ -405,3 +500,8 @@ g_\theta^\top v=g_\psi^\top h
 % 8. Possible empirical follow-up: section 4.14 noise experiments, fixed class-specific no-mask start probabilities, d=3+k and K=3 imply at least k center-preserving probability degrees of freedom per class; shared start lower bound max(0,k-4). Effective geometry changes require rank differences. These bounds do not establish the cause of observed optimization dynamics.
 % 9. Next: fixed-center margins / signed distances, KL versus JS geometry; then exact correction, alternating optimization, and limitations on escape from local minima.
 % 10. Retain all calculations for review; no migration to appendix or main chapter until editorial decision.
+% 11. Independent algebraic review of saturated stationarity: ACCEPT under explicit hypotheses; shorter orthogonality proof and general convex-objective extension retained. Constant rank is not needed for the equivalence, only for the current exact-path argument.
+% 12. Check notation of g_f, g_theta,f, Pi_E, Pi_T, eta_f and M_V against notations.tex in final review; eta_f is a proposed Euclidean gradient-coverage diagnostic, not an empirical result.
+% 13. Distinguish saturation at a point from global attainability, structural regularization from proven generalization, and rank from numerical conditioning. The 594 vs 27 example is hypothetical, not measured.
+% 14. For empirical work, compare numerical ranks/tolerances, nonzero singular values, coverage ratios and held-out performance across architectures; do not infer causality from rank alone.
+% 15. General convex-objective theorem requires differentiability at witness and a compatible fixed-center parameter gradient. Review nonsmooth margins separately.
