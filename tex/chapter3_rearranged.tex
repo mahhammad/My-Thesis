@@ -102,6 +102,14 @@ $C_c$ مجموعهٔ اندیس نمونه‌های
 طبقه‌ها با شرایط $\omega_c\ge0$ و
 $\sum_{c=1}^{K}\omega_c=1$ است.
 
+با بردارسازی پارامترهای قابل‌آموزش سیاست، تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-trainable-parameter-count}
+|\theta|:=\text{شمار مؤلفه‌های اسکالر قابل‌آموزش سیاست},
+\qquad \theta\in\mathbb R^{|\theta|}.
+\end{equation}
+نماد $|\theta|$ شمار مؤلفه‌های پارامترهاست،
+نه قدر مطلق یا نرم بردار پارامترها و نه لزوماً شمار درجات آزادی مؤثر.
+
 با انتخاب $\omega_c=1/K$ هر طبقه سهم یکسانی در
 تابع هدف دارد و زیان متوازن حاصل می‌شود؛ با انتخاب
 $\omega_c=|C_c|/n$، میانگین زیان تمام نمونه‌ها
@@ -237,11 +245,11 @@ $1/2$ است؛ زیرا مجموع احتمال‌ها برابر یک است.
 زیر تعریف می‌کنیم (برای تعریف تابع سیگموئید، بنگرید به \cite{GoodfellowBengioCourville2016DeepLearning}):
 \begin{equation}\label{cmp:eq:ch3-training-sigmoid-sample}
 \boxed{
-\ell_i=\frac{1}{1+\exp(\gamma_{i,y_i}^{(\psi)}/\tau)},
-\qquad \tau>0.
+\ell_i=\frac{1}{1+\exp(\gamma_{i,y_i}^{(\psi)}/\tau_{\mathrm{SG}})},
+\qquad \tau_{\mathrm{SG}}>0.
 }
 \end{equation}
-پارامتر $\tau$ پهنای گذار تابع زیان را تعیین می‌کند.
+پارامتر $\tau_{\mathrm{SG}}$ پهنای گذار تابع زیان را تعیین می‌کند.
 تابع هدف آموزش از جایگذاری این زیان در
 رابطه~\eqref{cmp:eq:ch3-training-weighted-loss}
 به دست می‌آید.
@@ -251,23 +259,23 @@ $1/2$ است؛ زیرا مجموع احتمال‌ها برابر یک است.
 و مقادیر آن در بازهٔ $(0,1)$ قرار دارند.
 برای حاشیهٔ ثابت داریم:
 \begin{equation}\label{cmp:eq:ch3-training-sigmoid-limit}
-\lim_{\tau\to0^+}\ell_i=
+\lim_{\tau_{\mathrm{SG}}\to0^+}\ell_i=
 \begin{cases}
 0 & \gamma_{i,y_i}^{(\psi)}>0,\\
 1/2 & \gamma_{i,y_i}^{(\psi)}=0,\\
 1 & \gamma_{i,y_i}^{(\psi)}<0.
 \end{cases}
 \end{equation}
-بنابراین با میل‌کردن $\tau$ به صفر، زیان به خطای
+بنابراین با میل‌کردن $\tau_{\mathrm{SG}}$ به صفر، زیان به خطای
 صفر--یک نزدیک می‌شود؛ به‌جز در نقاط تساوی حاشیه
 که مقدار آن برابر یک‌دوم باقی می‌ماند.
 اگر قدر مطلق حاشیه حداکثر $B$ باشد، داریم:
 \[
-\frac{1}{1+\exp(B/\tau)}
+\frac{1}{1+\exp(B/\tau_{\mathrm{SG}})}
 \le\ell_i\le
-\frac{1}{1+\exp(-B/\tau)}.
+\frac{1}{1+\exp(-B/\tau_{\mathrm{SG}})}.
 \]
-در نتیجه، برای حاشیه‌های کراندار و $\tau$ ثابت،
+در نتیجه، برای حاشیه‌های کراندار و $\tau_{\mathrm{SG}}$ ثابت،
 زیان دارای کران پایین مثبت و کران بالای کوچک‌تر
 از یک است.
 
@@ -278,19 +286,19 @@ $1/2$ است؛ زیرا مجموع احتمال‌ها برابر یک است.
 \begin{equation}\label{cmp:eq:ch3-training-sigmoid-derivative}
 \boxed{
 \frac{\partial\ell_i}{\partial\gamma_{i,y_i}^{(\psi)}}
-=-\frac{1}{\tau}\ell_i(1-\ell_i).
+=-\frac{1}{\tau_{\mathrm{SG}}}\ell_i(1-\ell_i).
 }
 \end{equation}
 قدر مطلق مشتق نسبت به علامت حاشیه متقارن است،
-در حاشیهٔ صفر به بیشینهٔ $1/(4\tau)$ می‌رسد
+در حاشیهٔ صفر به بیشینهٔ $1/(4\tau_{\mathrm{SG}})$ می‌رسد
 و با افزایش قدر مطلق حاشیه کاهش می‌یابد.
 برای مقایسهٔ حساسیت نسبی در پهناهای گذار مختلف،
 قدر مطلق مشتق را بر بیشینهٔ آن تقسیم می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-training-sigmoid-sensitivity}
 \boxed{
 \begin{aligned}
-g_\tau(\gamma_{i,y_i}^{(\psi)})
-&:=4\tau\left|
+g_{\tau_{\mathrm{SG}}}(\gamma_{i,y_i}^{(\psi)})
+&:=4\tau_{\mathrm{SG}}\left|
 \frac{\partial\ell_i}{\partial\gamma_{i,y_i}^{(\psi)}}
 \right|\\
 &=4\ell_i(1-\ell_i).
@@ -299,12 +307,12 @@ g_\tau(\gamma_{i,y_i}^{(\psi)})
 این معیار برای حاشیه‌های متناهی در بازهٔ $(0,1]$
 قرار دارد و در حاشیهٔ صفر برابر یک است.
 دامنهٔ مقادیر آن روی فضای حاشیه‌های حقیقی از
-$\tau$ مستقل است، اما مقدار آن برای یک حاشیهٔ
-غیرصفر به $\tau$ وابسته است.
+$\tau_{\mathrm{SG}}$ مستقل است، اما مقدار آن برای یک حاشیهٔ
+غیرصفر به $\tau_{\mathrm{SG}}$ وابسته است.
 
-کاهش $\tau$ بیشینهٔ قدر مطلق مشتق را افزایش
+کاهش $\tau_{\mathrm{SG}}$ بیشینهٔ قدر مطلق مشتق را افزایش
 می‌دهد و ناحیهٔ حساس پیرامون مرز تصمیم را
-باریک‌تر می‌کند. در مقابل، افزایش $\tau$
+باریک‌تر می‌کند. در مقابل، افزایش $\tau_{\mathrm{SG}}$
 حساسیت را در گسترهٔ وسیع‌تری از حاشیه‌ها
 توزیع می‌کند. این ویژگی نمونه‌های نزدیک مرز
 تصمیم را، صرف‌نظر از درستی یا نادرستی پیش‌بینی،
@@ -681,7 +689,7 @@ r_i(c):=\arg\min_{r\ne c}d_{i,r}
 \begin{equation}\label{cmp:eq:ch3-gradient-sigmoid-distance}
 \boxed{
 \frac{\partial\ell_i}{\partial d_{i,r}}
-=-\frac{\ell_i(1-\ell_i)}{\tau}
+=-\frac{\ell_i(1-\ell_i)}{\tau_{\mathrm{SG}}}
 \bigl(\mathbf1\{r=r_i(y_i)\}-\mathbf1\{r=y_i\}\bigr).
 }
 \end{equation}
@@ -1599,17 +1607,10 @@ $Y,\boldsymbol\alpha^{(H)},N,\widetilde q$
 ابتدا هزینهٔ اجرای ترتیبی را بررسی می‌کنیم.
 
 \paragraph{شمار پارامترهای قابل‌آموزش.}
-با بردارسازی پارامترهای قابل‌آموزش سیاست
-معرفی‌شده در زیربخش~\ref{cmp:subsec:ch3-training-loss-contract}،
-می‌نویسیم:
-\begin{equation}\label{cmp:eq:ch3-trainable-parameter-count}
-|\theta|:=\text{شمار مؤلفه‌های اسکالر قابل‌آموزش سیاست},
-\qquad
-\theta,\ \nabla_\theta\mathcal L_{\mathrm{tr}}
-\in\mathbb R^{|\theta|}.
-\end{equation}
-نماد $|\theta|$ شمار مؤلفه‌های پارامترهاست،
-نه قدر مطلق یا نرم بردار پارامترها.
+با بردارسازی پارامترهای سیاست، مطابق رابطه~
+\eqref{cmp:eq:ch3-trainable-parameter-count}،
+بردار گرادیان تابع هدف نیز در فضای
+$\mathbb R^{|\theta|}$ قرار می‌گیرد.
 در خانواده‌های امتیاز آزاد، در صورت اختصاص
 پارامتر مستقل به تمام درایه‌های آرایهٔ خام،
 شمار پارامترها از ابعاد
