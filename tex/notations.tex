@@ -136,6 +136,25 @@
 \notationrow{\varepsilon_r}{جرم وزن حذف‌شده در تقریب}{cmp:eq:ch3-matrix-truncated}
 \notationrow{\widetilde B^{(c,H)}}{ماتریس مشترک پیش‌محاسبهٔ بازنمایی برچسبی روی گراف عمودی تنک‌شده}{cmp:eq:ch3-sparse-precompute-matrix}
 \notationrow{\boldsymbol\alpha^{(H)}}{بردار ضرایب گام‌های گشت سقف‌دار، مشترک میان روندها}{cmp:eq:ch3-capped-alpha}
+% Reviewed: Section 3.3.3 (N13).
+\notationgroup{عمق مؤثر، تنک‌سازی و پیچیدگی محاسباتی}
+\notationrow{H_{\mathrm{eff}},\ r_\varepsilon}{میانگین وزن‌دار عمق مشاهده و کمترین عمق برای پوشش جرم $1-\varepsilon$}{cmp:eq:ch3-effective-depth}
+\notationrow{d_i}{تعداد ویژگی‌های موجود نمونهٔ $X_i$؛ برای مبدأ $d_s=|A_{X_s}|$}{cmp:eq:ch3-graph-size}
+\notationrow{e_v,\ e_h}{شمار رکوردهای انتقال عمودی جهت‌دار و انتخاب‌های افقی میانی؛ شمار یال‌های عمودی بدون جهت $e_v/2$ است}{cmp:eq:ch3-graph-size}
+\notationrow{\Delta,\ G_b^{(\Delta)}}{سقف درجهٔ اختیاری و زیرگراف عمودی تنک‌شدهٔ ویژگی $b$؛ مجموعهٔ یال‌ها $E_b^{(\Delta)}$}{cmp:eq:ch3-sparse-feature-graph}
+\notationrow{N_b^{(\Delta)}(i)}{مجموعهٔ نمونه‌های همسایهٔ عمودی رأس $(X_i,b)$ در گراف تنک‌شده}{cmp:eq:ch3-sparse-base-vertical-transition}
+\notationrow{\widetilde q_b(j\mid i)}{احتمال انتقال عمودی پایه پس از تنک‌سازی و نرمال‌سازی}{cmp:eq:ch3-sparse-base-vertical-transition}
+\notationrow{\widetilde q_b^{(s)}(j\mid i)}{احتمال انتقال عمودی تنک‌شده پس از حذف مبدأ $s$}{cmp:eq:ch3-sparse-vertical-transition}
+\notationrow{\widetilde P_{\mathcal S}^{(c)}}{ماتریس انتقال پایه در گراف عمودی تنک‌شده برای سیاست عضو طبقهٔ $c$}{cmp:eq:ch3-sparse-base-transition}
+\notationrow{\widetilde P_{\mathcal S_s},\ \widetilde\Lambda_s}{ماتریس انتقال میانی و عامل اصلاح وابسته به مبدأ در گراف تنک‌شده}{cmp:eq:ch3-sparse-origin-transition}
+\notationrow{\delta_{i,b}}{جرم احتمال مقصدهای حذف‌شده از توزیع عمودی پایه}{cmp:eq:ch3-sparse-removed-mass}
+\notationrow{d_\star}{شمار ویژگی‌های مشترک نمونهٔ جدید با فضای ویژگی مرجع}{cmp:eq:ch3-query-weight-count}
+\notationrow{N_b^{(\Delta)}(\star),\ \widetilde q_b(j\mid\star)}{مقصدهای برگزیده و احتمال عمودی تنک‌شدهٔ نخستین انتقال نمونهٔ جدید}{cmp:eq:ch3-query-sparse-vertical}
+\notationrow{W_{\star,b}}{مجموع وزن‌های عمودی مقصدهای برگزیدهٔ نمونهٔ جدید}{cmp:eq:ch3-query-sparse-vertical}
+\notationrow{T_{\mathrm{step}}}{کران شمار عملیات یک گام انتشار پس از آماده‌سازی گراف و سیاست}{cmp:eq:ch3-sparse-step-cost}
+\notationrow{T_{\mathrm{train},s}}{کران شمار عملیات محاسبهٔ امید گشت سقف‌دار برای یک مبدأ آموزشی، بدون مشتق‌گیری}{cmp:eq:ch3-sparse-training-cost}
+\notationrow{T_{\mathrm{precompute}}^{(c)}}{کران شمار عملیات پیش‌محاسبهٔ ماتریس برچسبی برای یک عضو خانوادهٔ سیاست}{cmp:eq:ch3-sparse-precompute-cost}
+\notationrow{T_{\mathrm{precompute,total}}}{کران شمار عملیات پیش‌محاسبه برای تمام اعضای خانوادهٔ طبقه‌محور}{cmp:eq:ch3-sparse-precompute-total-cost}
 \end{longtable}
 \endgroup
 \cleardoublepage
