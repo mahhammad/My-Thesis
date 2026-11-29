@@ -2553,6 +2553,42 @@ M_{\mathcal V}=J_{\mathscr Y}\Pi_{\mathcal V}
 
 در طراحی خانوادهٔ سیاست، بنابراین دست‌کم سه موضوع متمایز وجود دارد: جهت‌های هندسی قابل ایجاد (رتبه و پوشش هدف)، دشواری عددی ایجاد این جهت‌ها (مقادیر تکین و کیفیت شرطی)، و رفتار تابع سیاست خارج از دادهٔ مرجع (تعمیم). شرط اشباع فقط موضوع نخست را در سطح پوشش کامل بیان می‌کند. یک مسیر پژوهشی ممکن، بررسی خانواده‌هایی با ظرفیت محدودتر اما پوشش مناسب جهت‌های مفید برای هدف منتخب، همراه با ارزیابی شرطی بودن و تعمیم است؛ برای این بده‌بستان هنوز نتیجهٔ تجربی یا تضمین عمومی ارائه نشده است.
 
+
+\subsection{اصلاح کسری حاشیه با حفظ مراکز}
+\label{app:geometry-relative-margin-deficit}
+
+در تکمیل بحث حاشیهٔ امن دست‌یافتنی بخش~\ref{cmp:subsec:ch3-geometry-relative-margin}، با همان سیاست میانی و مراکز شاهد ثابت و برای سطح هدف $\alpha$، رابطهٔ زیر را بررسی می‌کنیم. هدف این تحلیل تکمیلی، نمایش ساختار جبری مسئله است، نه معرفی تابع زیان آموزشی جدید.
+
+با وزن‌های مثبت طبقه‌ها و $\sum_c\omega_c=1$، می‌توان اختلاف حاشیه‌ها با سطح مطلوب را به صورت زیر کمینه کرد:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-absolute}
+F_\alpha=\sum_c\frac{\omega_c}{|C_c|}
+\sum_{s\in C_c}\sum_{r\ne c}|\widetilde m_{s,r}-\alpha|.
+\end{equation}
+از همانی $|x|=x+2\max(0,-x)$ و رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-normalized}، روی مجموعهٔ هم‌مرکز داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit}
+\begin{aligned}
+F_\alpha&=(K-1)(1-\alpha)+2L_\alpha,\\
+L_\alpha&=\sum_c\frac{\omega_c}{|C_c|}
+\sum_{s\in C_c}\sum_{r\ne c}\max(0,\alpha-\widetilde m_{s,r}).
+\end{aligned}
+\end{equation}
+بنابراین کمینه‌سازی مجموع قدر مطلق انحراف حاشیه‌ها از سطح هدف، با حفظ مراکز، دقیقاً معادل کمینه‌سازی کسری حاشیهٔ امن است. زیان صفر برای $L_\alpha$ معادل برقراری تمام قیود حاشیهٔ مطلوب است. این زیان مستقیماً بر نمونه‌هایی متمرکز می‌شود که حاشیهٔ کافی ندارند.
+
+در خانوادهٔ گره‌محور آزاد، با اجازهٔ احتمال صفر، مسئلهٔ اصلاح سیاست آغاز به برنامه‌ریزی خطی زیر تبدیل می‌شود:
+\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit-LP}
+\begin{aligned}
+\min_{\{p_s\},\{t_{s,r}\}}\quad&
+\sum_c\frac{\omega_c}{|C_c|}\sum_{s\in C_c}\sum_{r\ne c}t_{s,r}\\
+\text{با قیود}\quad&
+t_{s,r}\ge\alpha-[p_sQ_s]_r,\quad t_{s,r}\ge0,\quad s\in C_c,\ r\ne c,\\
+&\sum_{s\in C_c}p_sU_s=|C_c|\mathcal V_c^\star,\quad c=1,\ldots,K,\\
+&p_s\in\Delta_{d_s},\quad s=1,\ldots,n.
+\end{aligned}
+\end{equation}
+در خانوادهٔ ثابت ماتریسی با مجموعهٔ ویژگی‌های یکسان تمام نمونه‌ها، می‌توان $p_s$ را به یک بردار مشترک یا یک بردار مستقل برای هر طبقه مقید کرد؛ مسئله همچنان خطی است. با ماسک‌های متفاوت، نرمال‌سازی وابسته به نمونه این ساختار خطی را در حالت عمومی از بین می‌برد. در خانوادهٔ پارامتری عمومی، می‌توان از زیان لولایی مربعی $L_\alpha^{(2)}$ (جایگزینی هر جملهٔ $\max(0,\alpha-\widetilde m_{s,r})$ با مربع آن) و تحلیل مشتق‌پذیر پیوست هندسه استفاده کرد؛ این جایگزینی مجموعهٔ جواب‌های با زیان صفر را حفظ می‌کند، اما لزوماً کمینه‌ساز زیان غیرصفر را حفظ نمی‌کند. در متن حاضر حل مستقیم زیرمسئلهٔ خطی را دنبال می‌کنیم.
+
+برای $\alpha_0\in[0,1]$، کمینهٔ $L_{\alpha_0}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-deficit-LP} صفر است اگر و تنها اگر $\alpha_0\le\alpha^\star_{\mathrm{relaxed}}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP}.
+
 % REVIEW NOTES (not part of thesis prose):
 % 1. Check global notation and merge overlapping material from legacy section 3.10 only after editorial review.
 % 2. Real-analytic generic-rank observation is conditional; add an appropriate reference.
