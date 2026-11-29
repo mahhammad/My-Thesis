@@ -97,9 +97,6 @@
 \notationrow{D_\star,\ D_\star^{(c)}}{نمونه‌های مرجع دارای دست‌کم یک ویژگی مشترک با نمونهٔ جدید و زیرمجموعهٔ متعلق به طبقهٔ مفروض $c$}{cmp:eq:ch3-out-of-graph-overlap-set}
 \notationrow{\pi_{c,i}^\star(b\mid\bot)}{توزیع آغاز نمونهٔ مرجع محدود به ویژگی‌های مشترک با نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-start-probability}
 \notationrow{\overline\pi_{c,\star}(b\mid\bot)}{سیاست آغاز نمونهٔ جدید حاصل از میانگین‌گیری احتمال‌ها}{cmp:eq:ch3-out-of-graph-mean-start-probability}
-% Reviewed: simplex used in the migrated fixed-point proof.
-\notationgroup{فضای توزیع‌های احتمال}
-\notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد افاین $k-1$}{cmp:eq:ch3-probability-simplex}
 % Reviewed: Section 3.3.1 and migrated block factorization.
 \notationgroup{ماتریس انتقال و توزیع نخستین گام}
 \notationrowpage{m}{شمار حالت‌های معتبر نمونه--ویژگی؛ $m=|\mathcal S|$}{cmp:subsec:ch3-block-matrix-transition}
@@ -117,13 +114,15 @@
 \notationrow{\mathsf F^{(c)},\ \mathsf V,\ \mathsf P^{(c)}}{عوامل ضربی و ماتریس سراسری کمکیِ $nd$بعدی}{cmp:eq:ch3-block-factorization}
 % Reviewed: Section 3.3.2, observation proof and shared precompute.
 \notationgroup{انتقال چندگامی، امید دقیق و تقریب}
+\notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد افاین $k-1$؛ $\Delta_n$ برای نمونه‌ها و $\Delta_K$ برای برچسب‌ها}{cmp:eq:ch3-probability-simplex}
 \notationrow{\xi}{اندیس تصادفی گام مشاهده‌شده؛ نه پارامتر هموارسازی}{cmp:eq:ch3-weighted-observation-position}
 \notationrow{\mathscr Y_\star,\ \mathscr Y_\star^{(c)}}{بازنمایی برچسبی مشترک نمونهٔ جدید یا بازنمایی آن تحت فرض تعلق به طبقهٔ $c$}{cmp:eq:ch3-new-sample-representation}
-\notationrow{\mathsf M^{(X)},\ \mathsf M^{(Y)}}{ماتریس‌های تجمیع مشترکِ گراف مرجع به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
+\notationrow{\mathsf M^{(X)}}{ماتریس تجمیع حالت‌های گراف مرجع به نمونه}{cmp:eq:ch3-sample-aggregation-matrix}
+\notationrow{\mathsf M^{(Y)}}{ماتریس تجمیع حالت‌های گراف مرجع به برچسب}{cmp:eq:ch3-state-aggregation-matrices}
 \notationrow{\mathsf M_s^{(X)},\ \mathsf M_s^{(Y)}}{ماتریس‌های تجمیع حالت‌ها به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
-\notationrow{H}{سقف عددی طول گشت؛ متمایز از تابع آنتروپی $H(\cdot)$}{cmp:eq:ch3-capped-alpha}
-\notationrow{L_H}{طول گشت سقف‌دار}{cmp:eq:ch3-capped-alpha}
-\notationrow{p_\ell^{(H)}}{احتمال طول گشت سقف‌دار}{cmp:eq:ch3-capped-alpha}
+\notationrow{H}{سقف عددی طول گشت؛ متمایز از تابع آنتروپی $H(\cdot)$}{cmp:eq:ch3-capped-length}
+\notationrow{L_H}{طول گشت سقف‌دار}{cmp:eq:ch3-capped-length}
+\notationrow{p_\ell^{(H)}}{احتمال طول گشت سقف‌دار}{cmp:eq:ch3-capped-length}
 \notationrow{\alpha_t^{(H)}}{وزن دقیق گام $t$ با سقف $H$}{cmp:eq:ch3-capped-alpha}
 \notationrow{\nu_{s,t}}{توزیع حالت‌ها بلافاصله پس از گام $t$ام گشت مبدأ $X_s$، با قرارداد $\nu_{s,1}=\rho_s$}{cmp:eq:ch3-multistep-state}
 \notationrow{B^{(c,H)}}{ماتریس مشترکِ بازنمایی برچسبی تا افق $H$ برای سیاست $c$ در نمونهٔ جدید}{cmp:eq:ch3-new-sample-precompute}
