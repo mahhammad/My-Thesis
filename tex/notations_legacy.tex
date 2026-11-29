@@ -64,22 +64,9 @@
 \notationrow{M^{(r)}}{بیشینهٔ آمارهٔ جایگشت $r$ام روی ستون‌های مورد آزمون}{cmp:eq:ch4-e14-maxt}
 \notationrow{p_{\mathrm{FWER7},j}}{مقدار $p$ جایگشتیِ تصحیح‌شده برای هفت مقایسه، نه نرخ خطا}{cmp:eq:ch4-e14-p-fwer7}
 \notationgroup{ماتریس‌های انتقال و عمق}
-\notationrow{H_{\mathrm{eff}},\ r_\varepsilon}{میانگین عمق و عمق پوشش جرم}{cmp:eq:ch3-effective-depth}
-\notationrow{d_i}{تعداد ویژگی‌های نمونهٔ $X_i$}{cmp:eq:ch3-graph-size}
-\notationrow{e_v,\ e_h}{تعداد یال‌های بالقوه عمودی و افقی}{cmp:eq:ch3-graph-size}
-\notationrow{\Delta,\ G_b^{(\Delta)}}{سقف درجهٔ اختیاری و زیرگراف عمودی تنک‌شدهٔ ویژگی $b$}{cmp:eq:ch3-sparse-feature-graph}
-\notationrow{N_b^{(\Delta)}(i)}{مجموعهٔ نمونه‌های همسایهٔ عمودی رأس $(X_i,b)$ در گراف تنک‌شده}{cmp:eq:ch3-sparse-base-vertical-transition}
-\notationrow{\widetilde q_b(j\mid i)}{احتمال انتقال عمودی پایه پس از تنک‌سازی و نرمال‌سازی}{cmp:eq:ch3-sparse-base-vertical-transition}
-\notationrow{\widetilde q_b^{(s)}(j\mid i)}{احتمال انتقال عمودی تنک‌شده پس از حذف مبدأ $s$}{cmp:eq:ch3-sparse-vertical-transition}
-\notationrow{\widetilde P_{\mathcal S}^{(c)}}{ماتریس انتقال پایه در گراف عمودی تنک‌شده برای سیاست عضو طبقهٔ $c$}{cmp:eq:ch3-sparse-base-transition}
-\notationrow{\widetilde P_{\mathcal S_s},\ \widetilde\Lambda_s}{ماتریس انتقال میانی و عامل اصلاح وابسته به مبدأ در گراف تنک‌شده}{cmp:eq:ch3-sparse-origin-transition}
-\notationrow{\delta_{i,b}}{جرم احتمال مقصدهای حذف‌شده از توزیع عمودی پایه}{cmp:eq:ch3-sparse-removed-mass}
 \notationrowalg{\mathcal J_{i,b}^{(s)},\ \bar q_b^{(s)}}{مجموعهٔ مقصدهای مجاز و توزیع عمودی منتخب در شبه‌کد؛ گراف کامل یا تنک}{cmp:alg:ch3-vertical-row}
 \notationrowalg{\mathcal C_s}{حافظهٔ موقت سطرهای عمودی اصلاح‌شدهٔ مبدأ در طول محاسبهٔ امید}{cmp:alg:ch3-vertical-row}
 \notationrowalg{B_\star,\ \mathcal Q_\star}{ویژگی‌های دارای مقصد عمودی معتبر برای نمونهٔ جدید و بستهٔ فهرست‌ها و احتمال‌های عمودی آن}{cmp:alg:ch3-query-vertical}
-\notationrow{d_\star}{شمار ویژگی‌های مشترک نمونهٔ جدید با فضای ویژگی مرجع}{cmp:eq:ch3-query-weight-count}
-\notationrow{N_b^{(\Delta)}(\star),\ \widetilde q_b(j\mid\star)}{مقصدهای برگزیده و احتمال عمودی تنک‌شدهٔ نخستین انتقال نمونهٔ جدید}{cmp:eq:ch3-query-sparse-vertical}
-\notationrow{W_{\star,b}}{مجموع وزن‌های عمودی مقصدهای برگزیدهٔ نمونهٔ جدید}{cmp:eq:ch3-query-sparse-vertical}
 \notationrowalg{W_{i,b}}{مجموع وزن‌های خام همسایگان عمودی رأس $(X_i,b)$}{cmp:alg:ch3-build-vertical}
 \notationgroup{مراکز و معیارهای اطلاعاتی}
 \notationrow{C_c,\ \mathcal V_c}{مجموعه اندیس‌های طبقه $c$ و مرکز توزیعی آن}{cmp:eq:ch3-class-center}
@@ -223,7 +210,7 @@
 \notationgroup{هندسهٔ سیاست}
 \notationrow{u_{s,b}^{(H)}}{بازنمایی نمونه با انتخاب قطعی ویژگی آغازین و سیاست میانی ثابت}{cmp:eq:ch3-geometry-initial-feature-points}
 \notationrow{\mathcal P_s,\ \mathcal P_c^{\mathrm{ctr}}}{چندوجهی بازنمایی‌های نمونه و مراکز طبقه با سیاست میانی ثابت؛ قرارداد بسته}{cmp:eq:ch3-geometry-center-minkowski}
-\notationrow{\boldsymbol\pi_{s,\bot},\ \boldsymbol\pi_{s,\bot}^{\mathrm{ref}},\ \mathsf U_s,\ d_s}{احتمال‌های آغاز متغیر و شاهد، ماتریس نقاط آغاز قطعی و شمار ویژگی‌های موجود نمونه در تحلیل حاشیه}{cmp:eq:ch3-geometry-origin-representation}
+\notationrow{\boldsymbol\pi_{s,\bot},\ \boldsymbol\pi_{s,\bot}^{\mathrm{ref}},\ \mathsf U_s}{احتمال‌های آغاز متغیر و شاهد، ماتریس نقاط آغاز قطعی در تحلیل حاشیه}{cmp:eq:ch3-geometry-origin-representation}
 \notationrow{\widetilde m_{s,r},\ Q_s}{حاشیهٔ نسبی زوجی و ماتریس ضرایب حاشیه برای نمونه}{cmp:eq:ch3-geometry-relative-margin-Q}
 \notationrow{E_s,\ r_s^{\mathrm{rep}},\ r_c^{\mathrm{ctr}}}{فضای جهت‌های هندسی نمونه، بعد آفین چندوجهی نمونه و بعد آفین چندوجهی مرکز طبقه در تحلیل سیاست}{cmp:eq:ch3-geometry-individual-polytope-dimension}
 \notationrow{\mathsf A,\ \mathcal E}{عملگر خطی میانگین‌گیری طبقه‌ای و فضای جهت‌های بالقوهٔ حافظ مراکز}{cmp:eq:ch3-geometry-free-dimension-summary}
