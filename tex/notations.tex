@@ -70,7 +70,7 @@
 \notationrow{\mathcal F(\Theta),\ \mathcal F_c(\Theta)}{ماتریس توابع امتیاز مشترک و ماتریس توابع عضو طبقهٔ $c$}{cmp:eq:ch3-parametric-score-matrix}
 \notationrowpage{\Theta}{پارامترهای قابل‌آموزش توابع تولید امتیاز}{cmp:par:ch3-parametric-families}
 \notationrow{F_{c,a,b},\ F_{c,b}}{توابع امتیاز میانی و آغاز در عضو طبقهٔ $c$؛ در خانوادهٔ مشترک بدون اندیس $c$}{cmp:eq:ch3-parametric-score-matrix}
-\notationrow{z_{c,a,b}(X_i;\Theta)}{امتیاز خام انتخاب ویژگی $b$ پس از $a$ در عضو طبقهٔ $c$؛ $a=\bot$ برای آغاز}{cmp:eq:ch3-parametric-feature-score}
+\notationrow{z_{c,a,b}(X_i;\Theta)}{امتیاز خام انتخاب ویژگی $b$ پس از $a$ در عضو طبقهٔ $c$؛ $a=\bot$ برای آغاز و $i=\star$ برای نمونهٔ جدید}{cmp:eq:ch3-parametric-feature-score}
 \notationrowpage{Z_c(X_i;\Theta)}{ماتریس موضعی امتیازهای عددی نمونهٔ جاری تحت عضو طبقهٔ $c$}{cmp:eq:ch3-parametric-start-score}
 \notationrow{\pi,\ \pi^{(c)}}{سیاست مشترک و عضو طبقهٔ $c$ از خانوادهٔ طبقه‌محور}{cmp:eq:ch3-fixed-policy-softmax}
 \notationrowpage{\widetilde\Pi_i^{(s)}}{ماتریس احتمال انتخاب ویژگی نمونهٔ جاری تحت سیاست برگزیدهٔ مبدأ؛ شامل سطر آغاز و سطرهای صفر ناموجود}{cmp:par:ch3-policy-probability-matrix}
@@ -87,6 +87,16 @@
 \notationgroup{نرمال‌سازی با بیشینهٔ هموار}
 \notationrow{\tau_\psi}{دمای مثبت نرمال‌سازی امتیازهای حاصل از سنجهٔ $\psi$؛ در تحلیل عمومی پیوست با $\tau$ نشان داده می‌شود}{cmp:eq:ch3-margin-softmax}
 \notationrowalg{q\in\{\bot,1,2\}}{انتخاب اختیاری تثبیت نرم یک یا دو امتیازها؛ $\bot$ به معنی عدم تثبیت نرم است؛ این قرارداد با احتمال انتقال عمودی $q_b^{(s)}$ متفاوت است}{cmp:alg:ch3-margin-probabilities}
+% Reviewed: Section 3.2.5 (Issue #100, N07–N09).
+\notationgroup{سیاست آغاز نمونهٔ جدید}
+\notationrowpage{X_\star,\ A_{X_\star}}{نمونهٔ جدید خارج از گراف مرجع و مجموعهٔ ویژگی‌های قابل استفادهٔ آن}{cmp:subsec:ch3-out-of-graph-policy}
+\notationrowpage{\pi_\star,\ \pi_\star^{(c)}}{توزیع انتخاب نخستین ویژگی نمونهٔ جدید در خانوادهٔ مستقل از طبقه و تحت فرضیهٔ طبقهٔ $c$}{cmp:subsec:ch3-out-of-graph-policy}
+\notationrow{\bar z_{c,i,\bot,b}}{امتیاز آغاز مرکززدایی‌شدهٔ نمونهٔ مرجع}{cmp:eq:ch3-out-of-graph-centered-start}
+\notationrow{\widehat z_{c,\bot,b}(X_\star)}{امتیاز درون‌یابی‌شدهٔ آغاز نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-interpolated-start}
+\notationrow{\omega_i^{(b)}(X_\star)}{وزن نرمال‌شدهٔ درون‌یابی امتیاز آغاز از نمونهٔ مرجع $i$ در ویژگی $b$؛ در سیاست گره--طبقه وابستگی به طبقهٔ مفروض ضمنی است}{cmp:eq:ch3-out-of-graph-interpolation-weights}
+\notationrow{D_\star,\ D_\star^{(c)}}{نمونه‌های مرجع دارای دست‌کم یک ویژگی مشترک با نمونهٔ جدید و زیرمجموعهٔ متعلق به طبقهٔ مفروض $c$}{cmp:eq:ch3-out-of-graph-overlap-set}
+\notationrow{\pi_{c,i}^\star(b\mid\bot)}{توزیع آغاز نمونهٔ مرجع محدود به ویژگی‌های مشترک با نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-start-probability}
+\notationrow{\overline\pi_{c,\star}(b\mid\bot)}{سیاست آغاز نمونهٔ جدید حاصل از میانگین‌گیری احتمال‌ها}{cmp:eq:ch3-out-of-graph-mean-start-probability}
 \end{longtable}
 \endgroup
 \cleardoublepage
