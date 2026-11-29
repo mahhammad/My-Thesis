@@ -141,28 +141,11 @@ D_{\mathrm{KL}}(P\|e_j)=
 در هر دو جهت مقدار کمینه صفر و در $Q=P$ محقق می‌شود.
 
 \section{واگرایی جنسن--شنون}
-با قرار دادن $M=(P+Q)/2$، واگرایی جنسن--شنون با وزن‌های برابر \cite{Lin1991JensenShannon} را تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-JSD-definition}
-\operatorname{JSD}(P,Q)=\tfrac12D_{\mathrm{KL}}(P\|M)+\tfrac12D_{\mathrm{KL}}(Q\|M).
-\end{equation}
-از $m_j\ge p_j/2$ و $m_j\ge q_j/2$ نتیجه می‌شود هر دو واگرایی متناهی‌اند و هر کدام حداکثر $\log2$ دارند. با بسط جمع‌ها و استفاده از $m_j=(p_j+q_j)/2$:
-\begin{equation}\label{cmp:eq:ch3-JSD-entropy}
-\operatorname{JSD}(P,Q)=H(M)-\tfrac12[H(P)+H(Q)].
-\end{equation}
-چون $x\log x$ در صفر امتداد پیوسته دارد، این رابطه روی مرز سیمپلکس معتبر است و پیوستگی JSD را روی $\Delta_K\times\Delta_K$ نتیجه می‌دهد.
+تعریف، هویت آنتروپی، کران‌ها و شرط‌های تساوی JSD در روابط~\eqref{cmp:eq:ch3-JSD-definition} تا~\eqref{eq:app-pd-js-max} از متن اصلی بیان شدند. در اینجا تعبیر اطلاعاتی و مثال‌های تکمیلی را بررسی می‌کنیم. از پیوستگی امتداد $x\log x$ در صفر و هویت آنتروپی، پیوستگی JSD روی $\Delta_K^2$ نیز نتیجه می‌شود.
 
 \paragraph{تعبیر اطلاعاتی و کران‌ها.}
 اگر $B$ متغیر دودویی با احتمال‌های برابر باشد و $U$ به شرط $B=0$ از $P$ و به شرط $B=1$ از $Q$ پیروی کند، توزیع حاشیه‌ای $U$ همان $M$ است. بنابراین اطلاعات متقابل $I(B;U)=H(U)-H(U\mid B)$ برابر JSD است. این مقدار اطلاعاتی را می‌سنجد که مشاهدهٔ $U$ دربارهٔ منشأ توزیع فراهم می‌کند.
-تقارن مستقیماً از تعریف و نامنفی‌بودن از نامساوی اطلاعات نتیجه می‌شود:
-\begin{equation}\label{eq:app-pd-js-range-zero}
-0\le\operatorname{JSD}(P,Q)\le\log2,\qquad
-\operatorname{JSD}(P,Q)=0\Longleftrightarrow P=Q.
-\end{equation}
-برای تساوی در کران بالا، هر دو KL باید برابر $\log2$ باشند. برای هر $j$ با $p_j>0$، جملهٔ $p_j\log(p_j/m_j)$ تنها وقتی به کران $p_j\log2$ می‌رسد که $q_j=0$؛ حکم متناظر برای جمع دوم نیز برقرار است. پس
-\begin{equation}\label{eq:app-pd-js-max}
-\operatorname{JSD}(P,Q)=\log2\Longleftrightarrow
-\operatorname{supp}(P)\cap\operatorname{supp}(Q)=\varnothing.
-\end{equation}
+شرط‌های تساوی کران‌های JSD در روابط~\eqref{eq:app-pd-js-range-zero} و~\eqref{eq:app-pd-js-max} از متن اصلی به دست آمدند.
 خود JSD متریک نیست: اگر $P=e_1$، $R=e_2$ و $Q=(e_1+e_2)/2$، آنگاه
 \begin{equation}\label{eq:app-pd-js-not-metric}
 \begin{aligned}
@@ -296,8 +279,7 @@ p_c\log\frac{2p_c}{p_c+q_c}
 در تمام سطرها، عبارت‌های دارای ضریب صفر با مقدار حدی آن‌ها تفسیر می‌شوند. بنابراین:
 \begin{equation}\label{cmp:eq:ch3-js-distance}
 \boxed{
-d_{\sqrt{\mathrm{JS}}}(P,Q)=\|\Phi(P)-\Phi(Q)\|_{\mathcal H}
-=\sqrt{\operatorname{JSD}(P,Q)}.
+d_{\sqrt{\mathrm{JS}}}(P,Q)=\|\Phi(P)-\Phi(Q)\|_{\mathcal H}.
 }
 \end{equation}
 این برابری نشان می‌دهد که نگاشت $\Phi$ نسبت به متریک جذر JSD (نه فاصلهٔ اقلیدسی روی سیمپلکس) \emph{ایزومتریک} است؛ به‌ویژه از یک‌به‌یک بودن نگاشت و خواص نرم هیلبرتی نتیجه می‌شود جذر JSD یک متریک است و:
@@ -320,8 +302,7 @@ $0\le\operatorname{JSD}(P,Q)\le\log2$؛
 \begin{gathered}
 \frac{\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}}
 {\|\Phi(P)\|_{\mathcal H}\|\Phi(Q)\|_{\mathcal H}}\\
-=\frac{2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}}{\log2}\\
-=1-\frac{\operatorname{JSD}(P,Q)}{\log2}
+=\frac{2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}}{\log2}
 =s(P,Q).
 \end{gathered}
 \end{equation}
@@ -454,27 +435,7 @@ d_{\sqrt{\mathrm{JS}}}(P,(Q_1+Q_2)/2)
 +d_{\sqrt{\mathrm{JS}}}(P,Q_2)\bigr].
 \end{equation}
 نامساوی اکید از $(4/3)^3>2$ حاصل می‌شود.
-بااین‌حال، جذر JSD شبه‌محدب مشترک است، زیرا برای هر
-$a\ge0$ داریم:
-\begin{equation}\label{eq:app-pd-sqrt-js-quasiconvex}
-\begin{aligned}
-&\{(P,Q)\in\Delta_K^2:d_{\sqrt{\mathrm{JS}}}(P,Q)\le a\}\\
-&=\{(P,Q)\in\Delta_K^2:\operatorname{JSD}(P,Q)\le a^2\}.
-\end{aligned}
-\end{equation}
-مجموعهٔ سمت راست به‌دلیل تحدب مشترک JSD محدب است؛
-برای $a<0$ مجموعهٔ زیرتراز تهی است.
-از اکیداً صعودی‌بودن جذر نیز نتیجه می‌شود مجموعهٔ
-بیشینه‌سازها و کمینه‌سازهای آن با JSD یکسان است.
-برای هر $P,Q,R\in\Delta_K$، به‌ویژه،
-\begin{equation}\label{eq:app-pd-js-order-equivalence}
-\begin{aligned}
-\operatorname{JSD}(P,Q)&\le\operatorname{JSD}(P,R)\\
-\Longleftrightarrow\quad
-d_{\sqrt{\mathrm{JS}}}(P,Q)&\le d_{\sqrt{\mathrm{JS}}}(P,R)\\
-\Longleftrightarrow\quad s(P,Q)&\ge s(P,R).
-\end{aligned}
-\end{equation}
+شبه‌تحدب مشترک و هم‌ارزی ترتیب سه سنجه در روابط~\eqref{eq:app-pd-sqrt-js-quasiconvex} و~\eqref{eq:app-pd-js-order-equivalence} از متن اصلی بیان شدند. از اکیداً صعودی بودن جذر، مجموعهٔ بیشینه‌سازها و کمینه‌سازهای آن با JSD یکسان است.
 این هم‌ارزی به مقایسهٔ مقادیر منفرد مربوط است، نه
 به میانگین‌ها یا تفاضل فاصله‌ها. برای مثال، اگر
 $z_1,\ldots,z_m$ مقادیر JSD باشند، تقعر جذر می‌دهد:
@@ -500,16 +461,7 @@ $Q\mapsto\operatorname{JSD}(P,Q)$
 تا مرز سیمپلکس ادامه می‌یابد.
 هر $Q$ را به شکل ترکیب محدب
 $Q=\sum_{j=1}^{K}q_je_j$ می‌نویسیم.
-نامساوی ینسن می‌دهد:
-\begin{equation}\label{eq:app-ch3-js-farthest-vertex-convexity}
-\begin{aligned}
-\operatorname{JSD}(P,Q)
-&=\operatorname{JSD}\!\left(
-P,\sum_jq_je_j\right)\\
-&\le\sum_jq_j\operatorname{JSD}(P,e_j)\\
-&\le\max_j\operatorname{JSD}(P,e_j).
-\end{aligned}
-\end{equation}
+نامساوی ینسن در رابطهٔ~\eqref{eq:app-ch3-js-farthest-vertex-convexity} از متن اصلی نشان می‌دهد مقدار JSD از هر توزیع حداکثر برابر بیشترین مقدار آن در رأس‌هاست.
 از طرف دیگر، خود رأس‌ها
 عضو $\Delta_K$ هستند؛
 پس این کران قابل‌دستیابی است و
@@ -600,14 +552,7 @@ $0\le D_{\mathrm{KL}}(Q\|P)\le-\log p_{\min}$.
 $g(p)=(1+p)\log(1+p)-p\log p$ از بحث پیشین،
 روابط~\eqref{eq:app-ch3-js-onehot-monotonic}
 و~\eqref{eq:app-ch3-js-farthest-vertex-formula}
-به صورت زیر خلاصه می‌شوند:
-\begin{equation}\label{cmp:eq:ch3-js-family-vertex-values}
-\begin{aligned}
-\operatorname{JSD}(P,e_j)&=\log2-\tfrac12 g(p_j),\\
-d_{\sqrt{\mathrm{JS}}}(P,e_j)&=\sqrt{\log2-\tfrac12 g(p_j)},\\
-s(P,e_j)&=\frac{g(p_j)}{2\log2}.
-\end{aligned}
-\end{equation}
+در رابطهٔ~\eqref{cmp:eq:ch3-js-family-vertex-values} از متن اصلی خلاصه شده‌اند.
 از اکیداً صعودی‌بودن $g$، کران‌های تیز زیر برای
 مقایسه با رأس‌ها به دست می‌آیند:
 \begin{equation}\label{cmp:eq:ch3-js-family-vertex-bounds}
