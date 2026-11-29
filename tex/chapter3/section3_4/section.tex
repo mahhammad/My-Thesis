@@ -552,12 +552,8 @@ d_{i,c}^{(\psi)}:=d_\psi(\mathscr Y_i,\mathcal V_c),
 رابطه~\eqref{cmp:eq:ch3-pairwise-margin}، حاشیهٔ دوتایی
 نمونهٔ آموزشی در برابر هر طبقهٔ رقیب را به‌صورت
 \begin{equation}\label{cmp:eq:ch3-training-pairwise-margin}
-\boxed{
-m_{i,r}^{(\psi)}
-:=m_{y_i,r}^{(\psi)}(\mathscr Y_i)
-=d_{i,r}^{(\psi)}-d_{i,y_i}^{(\psi)},
-\qquad r\ne y_i
-}
+m_{i,r}^{(\psi)}:=m_{y_i,r}^{(\psi)}(\mathscr Y_i),
+\qquad r\ne y_i.
 \end{equation}
 و بردار همهٔ این حاشیه‌ها را، با ترتیب صعودی
 اندیس طبقه‌های رقیب، به‌صورت
@@ -573,13 +569,8 @@ m_{i,r}^{(\psi)}
 در نتیجه، مطابق رابطه~\eqref{cmp:eq:ch3-fixed-representation-margin}،
 حاشیهٔ تعلق بازنمایی آموزشی به طبقهٔ واقعی نمونه برابر است با:
 \begin{equation}\label{cmp:eq:ch3-training-true-class-margin}
-\boxed{\begin{aligned}
 \gamma_{i,y_i}^{(\psi)}
-&:=\gamma_{y_i}^{(\psi)}(\mathscr Y_i)
-=\min_{r\ne y_i}m_{i,r}^{(\psi)}\\
-&=\min_{r\ne y_i}d_\psi(\mathscr Y_i,\mathcal V_r)
--d_\psi(\mathscr Y_i,\mathcal V_{y_i}).
-\end{aligned}}
+:=\gamma_{y_i}^{(\psi)}(\mathscr Y_i).
 \end{equation}
 بردار حاشیه‌های دوتایی، مقایسه با هر یک از رقبا
 را جداگانه حفظ می‌کند، درحالی‌که حاشیهٔ تعلق به
