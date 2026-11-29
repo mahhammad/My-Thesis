@@ -44,6 +44,18 @@
 \notationrowpage{G_a,\ G_{X_i}}{زیرگراف عمودی ویژگی $a$ و زیرگراف افقی نمونهٔ $X_i$}{cmp:subsec:ch3-graph}
 \notationrow{\kappa_a}{تابع مثبت و نزولی تبدیل فاصله به وزن در ویژگی $a$}{cmp:eq:ch3-edge-weight}
 \notationrow{w_a(X_i,X_j)}{وزن خام و متقارن ارتباط عمودی دو نمونه از دید ویژگی $a$}{cmp:eq:ch3-edge-weight}
+% Reviewed: Section 3.1.3 (Issue #100, N03).
+\notationgroup{گشت تصادفی و احتمال انتقال}
+\notationrowpage{s,\ X_s}{اندیس نمونهٔ مبدأ و خود نمونهٔ مبدأ گشت}{cmp:par:ch3-walk-origin}
+\notationrowpage{\bot}{شناسهٔ وضعیت آغاز پیش از انتخاب نخستین ویژگی؛ نه ویژگی یا رأس واقعی}{cmp:subsec:ch3-walk}
+\notationrow{q_b^{(s)}(j\mid i)}{احتمال انتقال عمودی از نمونهٔ $X_i$ به $X_j$ از طریق ویژگی $b$ با حذف مبدأ}{cmp:eq:ch3-vertical-transition}
+\notationrow{\pi_s(b\mid i,a)}{احتمال انتخاب ویژگی $b$ از وضعیت $(X_i,a)$ تحت سیاست برگزیده برای مبدأ $s$}{cmp:eq:ch3-full-transition}
+\notationrow{L,\ \beta}{طول تصادفی گشت و احتمال توقف پس از هر گام}{cmp:eq:ch3-geometric-length}
+\notationrow{\lambda}{ضریب وزن‌دهی مشاهدات دیرتر در یک گشت}{cmp:eq:ch3-walk-weight-normalizer}
+\notationrow{\mathcal N_\ell(\lambda)}{مجموع وزن‌های گشت با طول $\ell$؛ عامل نرمال‌سازی}{cmp:eq:ch3-walk-weight-normalizer}
+\notationrow{e_j}{بردار سطری یکهٔ نمونهٔ $X_j$ در فضای نمونه‌ها}{cmp:eq:ch3-walk-vector}
+\notationrow{J_t,\ W}{اندیس نمونهٔ مشاهده‌شده در گام $t$ با $J_0=s$، و مسیر گشت}{cmp:eq:ch3-walk-vector}
+\notationrow{R(W)}{بردار احتمال همسایگی حاصل از یک گشت}{cmp:eq:ch3-walk-vector}
 \end{longtable}
 \endgroup
 \cleardoublepage
