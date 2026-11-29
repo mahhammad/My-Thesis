@@ -874,7 +874,20 @@ $\mu=D_{\mathrm{KL}}(\mathcal V_c\|\mathcal V_r)$ است، دو مرکز برا�
 &\le\sum_{r\ne c}G_{c,r}.
 \end{aligned}
 \end{equation}
-با میانگین‌گیری یکنواخت روی طبقه‌ها و در نظر گرفتن کران بدیهی یک برای احتمال خطا، رابطه~\eqref{cmp:eq:ch3-margin-error-bound} به‌دست می‌آید. این اثبات درباره توزیع تجربیِ نمونه‌های مورد ارزیابی است و تضمین تعمیم‌پذیری آماری مستقلی به داده‌های دیگر فراهم نمی‌کند.
+با میانگین‌گیری یکنواخت روی طبقه‌ها و در نظر گرفتن کران بدیهی یک برای احتمال خطا، با تعریف $G_{c,r}=\nu_{c,r}/(\nu_{c,r}+\mu_{c,r}^2)$ برای $\mu_{c,r}>0$ و $G_{c,r}=1$ در حالت $\mu_{c,r}=0$، داریم:
+\begin{equation}\label{cmp:eq:ch3-margin-error-bound}
+E_U\le\frac1K\sum_{c=1}^K\min\left(1,\sum_{r\ne c}G_{c,r}\right),
+\end{equation}
+که $E_U$ خطای تجربی متوازن است. برای همان نمونه‌ها و همان قاعدهٔ تصمیم،
+اگر امتیازهای مرکز‌شده نرم دقیق $\sqrt K$ و دمای واحد داشته باشند،
+با ترکیب این کران و رابطهٔ~
+\eqref{eq:app-ch3-normalized-weighted-error-upper} در پیوست عمومی جدید، نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-normalized-NLL-margin-bound}
+NLL_{\mathrm{norm},U}\le C_K+
+\frac{B_K-C_K}{K}\sum_c\min\left(1,\sum_{r\ne c}G_{c,r}\right).
+\end{equation}
+ثابت‌های $C_K$ و $B_K$ در زیربخش~
+\ref{app:ch3-normalized-NLL-bound} تعریف شده‌اند. این اثبات درباره توزیع تجربیِ نمونه‌های مورد ارزیابی است و تضمین تعمیم‌پذیری آماری مستقلی به داده‌های دیگر فراهم نمی‌کند.
 
 
 
@@ -919,7 +932,7 @@ $\operatorname{logsumexp}$
 محاسبه می‌کنیم.
 
 
-\section{هموارسازی KL و نرمال‌سازی پایدار در حالت واریانس صفر}
+\section{هموارسازی KL و حفظ کران اطلاعاتی}
 \label{app:ch3-stable-KL-normalization}
 در این بخش اثر هموارسازی توزیع‌ها بر کران اطلاعاتی
 زیان لگاریتمی بررسی می‌شود. خواص نرمال‌سازی امتیاز
