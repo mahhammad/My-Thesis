@@ -30,14 +30,7 @@
 \notationgroup{گشت تصادفی و بازنمایی همسایگی}
 \notationrow{\xi}{اندیس تصادفی گام مشاهده‌شده؛ نه پارامتر هموارسازی}{cmp:eq:ch3-weighted-observation-position}
 \notationgroup{سیاست انتخاب ویژگی}
-\notationrowpage{c_s}{طبقهٔ مفروض مبدأ؛ در آموزش $c_s=y_s$}{cmp:subsec:ch3-out-of-graph-policy}
-\notationrow{z_{c,\bot,b}(X_\star;\Theta)}{امتیاز پارامتری آغاز برای نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-parametric-score}
-\notationrow{\bar z_{c,i,\bot,b}}{امتیاز آغاز مرکززدایی‌شدهٔ نمونهٔ مرجع}{cmp:eq:ch3-out-of-graph-centered-start}
-\notationrow{\widehat z_{c,\bot,b}(X_\star)}{امتیاز درون‌یابی‌شدهٔ آغاز نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-interpolated-start}
-\notationrow{\omega_i^{(b)}(X_\star)}{وزن نرمال‌شدهٔ درون‌یابی امتیاز آغاز از نمونهٔ مرجع $i$ در ویژگی $b$؛ در سیاست گره--طبقه وابستگی به طبقهٔ مفروض ضمنی است}{cmp:eq:ch3-out-of-graph-interpolation-weights}
-\notationrow{D_\star,\ D_\star^{(c)}}{نمونه‌های مرجع دارای دست‌کم یک ویژگی مشترک با نمونهٔ جدید و زیرمجموعهٔ متعلق به طبقهٔ مفروض $c$}{cmp:eq:ch3-out-of-graph-overlap-set}
-\notationrow{\pi_{c,i}^\star(b\mid\bot)}{توزیع آغاز نمونهٔ مرجع محدود به ویژگی‌های مشترک با نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-start-probability}
-\notationrow{\overline\pi_{c,\star}(b\mid\bot)}{سیاست آغاز نمونهٔ جدید حاصل از میانگین‌گیری احتمال‌ها}{cmp:eq:ch3-out-of-graph-mean-start-probability}
+\notationrowpage{c_s}{اندیس عضو سیاست طبقه‌محور در آموزش؛ $c_s=y_s$}{cmp:subsec:ch3-training-loss-contract}
 \notationgroup{گونه‌های نویز، افزونگی و فقدان ویژگی}
 \notationrow{X^{(a)},\ X^{(A_0)}}{متغیر تصادفیِ متناظر با ستون $a$ و بردار ستون‌های مجموعهٔ شرطی $A_0$}{cmp:eq:ch3-feature-conditional-information}
 \notationrow{I(C;X^{(a)}\mid X^{(A_0)})}{اطلاعات شرطیِ افزودهٔ ستون $a$ دربارهٔ برچسب در حضور سایر ویژگی‌ها}{cmp:eq:ch3-feature-conditional-information}
@@ -82,7 +75,7 @@
 \notationrow{\rho_s}{توزیع حالت بلافاصله پس از نخستین گام}{cmp:eq:ch3-block-first-step}
 \notationrow{\mathcal S_\star}{فضای حالت گشت نمونهٔ جدید، برابر با فضای حالت مرجع}{cmp:eq:ch3-out-of-graph-state-space}
 \notationrow{q_b(j\mid\star)}{احتمال عمودی پایهٔ نخستین انتقال نمونهٔ جدید در گراف کامل}{cmp:eq:ch3-query-base-vertical}
-\notationrow{\pi_\star^{(c)}(b\mid\star,\bot),\ \rho_\star^{(c)}}{سیاست آغاز و توزیع نخستین گام نمونهٔ جدید تحت فرضیهٔ طبقهٔ $c$}{cmp:eq:ch3-query-first-state}
+\notationrow{\rho_\star^{(c)}}{توزیع نخستین گام نمونهٔ جدید تحت فرضیهٔ طبقهٔ $c$}{cmp:eq:ch3-query-first-state}
 \notationrow{\mathscr Y_\star,\ \mathscr Y_\star^{(c)}}{بازنمایی برچسبی مشترک نمونهٔ جدید یا بازنمایی آن تحت فرض تعلق به طبقهٔ $c$}{cmp:eq:ch3-new-sample-representation}
 \notationrow{\mathsf M^{(X)},\ \mathsf M^{(Y)}}{ماتریس‌های تجمیع مشترکِ گراف مرجع به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
 \notationrow{\mathsf M_s^{(X)},\ \mathsf M_s^{(Y)}}{ماتریس‌های تجمیع حالت‌ها به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
