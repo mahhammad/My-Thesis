@@ -536,3 +536,303 @@ $P_{\mathcal S_s}^t$
 
 این کران‌ها بدترین حالت را توصیف می‌کنند. در محاسبهٔ پیش‌رونده، حالت‌های با جرم دقیقاً صفر سهمی در انتشار ندارند و می‌توان به‌طور دقیق محاسبات را به تکیه‌گاه توزیع جاری محدود کرد. کاهش واقعی عملیات به اندازهٔ این تکیه‌گاه و ساختار فهرست‌های همسایگی وابسته است.
 
+\section{خواص نرمال‌سازی با بیشینهٔ هموار و نرمال‌سازی بردار امتیازها}
+\label{app:ch3-softmax-properties}
+در این بخش، خواص نگاشت معرفی‌شده در
+رابطه~\eqref{cmp:eq:ch3-score-softmax-map} و زیربخش
+\ref{cmp:subsec:ch3-label-probability-vector} را اثبات می‌کنیم.
+برای $K\ge2$ و بردار امتیاز متناهی $v\in\mathbb R^K$،
+نگاشت $\operatorname{Softmax}(v)_c=e^{v_c}/\sum_re^{v_r}$ را در نظر می‌گیریم.
+همهٔ مؤلفه‌ها مثبت‌اند و مجموعشان یک است. از مثبت‌بودن
+مخرج و صعودی‌بودن تابع نمایی نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-softmax-order}
+\begin{aligned}
+\log\frac{\operatorname{Softmax}(v)_c}{\operatorname{Softmax}(v)_r}&=v_c-v_r,\\
+v_c>v_r&\iff \operatorname{Softmax}(v)_c>\operatorname{Softmax}(v)_r,\\
+\arg\max_c \operatorname{Softmax}(av)_c&=\arg\max_c v_c\quad(a>0).
+\end{aligned}
+\end{equation}
+تساوی مؤلفه‌ها نیز حفظ می‌شود. برای هر $b\in\mathbb R$:
+\begin{equation}\label{eq:app-ch3-softmax-translation}
+\operatorname{Softmax}(v+b\mathbf1)_c
+=\frac{e^{v_c+b}}{\sum_re^{v_r+b}}
+=\frac{e^{v_c}}{\sum_re^{v_r}}=\operatorname{Softmax}(v)_c.
+\end{equation}
+اگر $\operatorname{Softmax}(v)=\operatorname{Softmax}(w)$، برابری نسبت احتمال‌های هر دو مؤلفه
+در رابطه~\eqref{eq:app-ch3-softmax-order} نتیجه می‌دهد
+$v_c-v_r=w_c-w_r$ برای تمام $c,r$. با ثابت‌گرفتن
+$r$، اختلاف $v_c-w_c$ مستقل از $c$ است. عکس گزاره
+از ناوردایی انتقال به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-equality}
+\operatorname{Softmax}(v)=\operatorname{Softmax}(w)\iff\exists b\in\mathbb R:\ v-w=b\mathbf1.
+\end{equation}
+با جایگذاری $w=av$ برای $a>0$، شرط برابری خروجی در تغییر مقیاس به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-scale-equality}
+\operatorname{Softmax}(av)=\operatorname{Softmax}(v)\iff (a=1)\ \lor\
+(v\in\operatorname{span}\{\mathbf1\}).
+\end{equation}
+زیرا برای $a\ne1$، شرط $(a-1)v=b\mathbf1$ دقیقاً
+معادل ثابت‌بودن مؤلفه‌هاست. بردار ثابت به توزیع
+یکنواخت نگاشته می‌شود. بنابراین تغییر مثبت مقیاس
+در سایر حالت‌ها همواره توزیع را تغییر می‌دهد.
+افزودن یک بردار دلخواه نیز فقط هنگامی توزیع را
+حفظ می‌کند که آن بردار ثابت باشد.
+
+\paragraph{کران احتمال و رفتار حدی دما.}
+برای اثبات کران عمومی رابطه~\eqref{cmp:eq:ch3-margin-softmax-ceiling}، اگر $|v_c|\le B$ برای تمام $c$، با $B\ge0$ و
+$\tau>0$ داریم:
+\begin{equation}\label{eq:app-ch3-margin-softmax-box-bound}
+\operatorname{Softmax}(v/\tau)_c
+=\frac{1}{1+\sum_{r\ne c}e^{(v_r-v_c)/\tau}}
+\le\frac{1}{1+(K-1)e^{-2B/\tau}}.
+\end{equation}
+نامساوی از $v_r-v_c\ge-2B$ حاصل می‌شود.
+برای $B>0$ تساوی دقیقاً در $v_c=B$ و
+$v_r=-B$ برای تمام $r\ne c$ رخ می‌دهد؛ برای $B=0$
+تنها بردار مجاز صفر است و تساوی برقرار است.
+این کران در مکعب امتیازها تیز است و دست‌یافتنی
+بودن آن برای بازنمایی‌های مدل را تضمین نمی‌کند.
+برای بررسی رفتار حدی دما، $m=\max_r v_r$ و
+$M=\arg\max_r v_r$ را در نظر می‌گیریم و با ناوردایی
+انتقال، $\operatorname{Softmax}(v/\tau)_c=e^{(v_c-m)/\tau}/\sum_r
+e^{(v_r-m)/\tau}$ می‌نویسیم. هنگام $\tau\downarrow0$
+جمله‌های متناظر با $M$ یک و سایر جمله‌ها به صفر
+میل می‌کنند. برای $\tau\to\infty$ همهٔ جمله‌های
+نمایی به یک میل می‌کنند. بنابراین:
+\begin{equation}\label{eq:app-ch3-softmax-temperature-limits}
+\begin{aligned}
+\lim_{\tau\to\infty}\operatorname{Softmax}(v/\tau)_c&=1/K,\\
+\lim_{\tau\downarrow0}\operatorname{Softmax}(v/\tau)_c
+&=\begin{cases}1/|M|,&c\in M,\\0,&c\notin M.\end{cases}
+\end{aligned}
+\end{equation}
+برای دو بردار متناهی $v,w$ و دماهای مثبت $\tau,\tau'$،
+با استفاده از رابطه~\eqref{eq:app-ch3-softmax-equality}:
+\begin{equation}\label{eq:app-ch3-softmax-affine-temperature}
+\operatorname{Softmax}(w/\tau')=\operatorname{Softmax}(v/\tau)
+\iff \exists b\in\mathbb R:\ w=(\tau'/\tau)v+b\mathbf1.
+\end{equation}
+پس دما تنها اختلاف مقیاس مثبت مشترک را، به‌علاوهٔ
+انتقال مشترکی که خود نگاشت حذف می‌کند، جبران می‌کند.
+برای یک جفت بردار، شرط بالا لازم و کافی است؛ برای
+تمام نمونه‌ها با دو دمای ثابت، ضریب $\tau'/\tau$
+باید در همهٔ نمونه‌ها یکسان باشد.
+
+\paragraph{نرمال‌سازی نرم بردار حاشیه‌ها.}
+برای اثبات خواص نرمال‌سازی نرم در رابطه~\eqref{cmp:eq:ch3-margin-norm-scaling}، برای بردار متناهی $g$، مرکزکردن را با
+$v=g-\overline g\mathbf1$ و
+$\overline g=K^{-1}\sum_cg_c$ تعریف می‌کنیم.
+اگر $g'=ag+b\mathbf1$ با $a>0$، داریم
+$\overline g'=a\overline g+b$ و $v'=av$.
+از همگنی نرم برای $v\ne0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-invariance}
+\frac{v'}{\|v'\|_q}=\frac{av}{a\|v\|_q}
+=\frac{v}{\|v\|_q}.
+\end{equation}
+در حالت $v=0$، هر دو بردار مرکز‌شده صفرند و
+قرارداد امتیاز صفر اعمال می‌شود. برای $K=2$،
+$v=(a,-a)$ و $a\ne0$ است، بنابراین
+$\|v\|_q=2^{1/q}|a|$ و
+\begin{equation}\label{eq:app-ch3-binary-margin-norm}
+\frac{v}{\|v\|_q}=
+\frac{\operatorname{sgn}(a)}{2^{1/q}}(1,-1).
+\end{equation}
+پس مقدار $|a|$ به‌طور کامل حذف می‌شود و در هر ناحیه
+با علامت ثابت $a$، نگاشت نرمال‌شده ثابت است.
+
+برای $z=v/\|v\|_q$ و $q=1$، داریم
+$|z_c-z_r|\le |z_c|+|z_r|\le1$ برای $c\ne r$.
+برای $q=2$، از نامساوی کوشی--شوارتس داریم
+$|z_c-z_r|\le\sqrt2\|z\|_2=\sqrt2$.
+با تعریف $C_1=1$ و $C_2=\sqrt2$، برای هر دو نرم
+و هر $\tau>0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-bound}
+|z_c-z_r|\le C_q,\qquad
+\operatorname{Softmax}(z/\tau)_c\le\frac{1}{1+(K-1)e^{-C_q/\tau}}.
+\end{equation}
+این کران احتمال از محدودیت اختلاف امتیازها حاصل
+می‌شود و ادعای تیزبودن آن برای همهٔ $K$ و هر دو
+نرم را نداریم. در حالت امتیاز صفر نیز برقرار است.
+بنابراین تثبیت نرم خود موجب محدودیت دامنهٔ احتمال
+می‌شود و انتخاب دما همچنان اهمیت دارد.
+
+\paragraph{ناوردایی نسبت احتمال در نرمال‌سازی با بیشینهٔ هموار ماسک‌دار.}
+تعریف، شرایط اعتبار و استدلال حذف مخرج مشترک برای این خاصیت در رابطهٔ~\eqref{cmp:eq:ch3-masked-softmax-log-ratio} و متن پیرامون آن آمده‌اند.
+
+برای امتیازهای مبتنی بر فاصله، $v_c=\overline d-d_c$ را در نظر بگیریم. از $\sum_cv_c=0$ داریم:
+\begin{equation}\label{eq:app-ch3-softmax-variance}
+\|v\|_2^2=\sum_{c=1}^{K}(d_c-\overline d)^2=K\sigma^2.
+\end{equation}
+بنابراین تقسیم بر $\sigma>0$، نرم اقلیدسی را برابر $\sqrt K$ و واریانس مؤلفه‌ها را برابر یک قرار می‌دهد. تحت تغییر آفین $d'_c=ad_c+b$ با $a>0$ نیز
+$\overline d'=a\overline d+b$ و $\sigma'=a\sigma$ است، پس
+$(\overline d'-d'_c)/\sigma'=(\overline d-d_c)/\sigma$.
+این ناوردایی درباره \emph{امتیازهای نرمال‌شده} است، نه فاصله‌های KL اصلی.
+
+برای نمونه مثبت‌سازی متن اصلی، $u_c=\max_rd_r-d_c$ تعریف شده است. اگر فاصله‌ها متناهی و غیریکسان باشند، آنگاه $u_c\ge0$ و $\sum_cu_c>0$. تحت همان تغییر آفین، $u'_c=au_c$ و بنابراین:
+\begin{equation}\label{eq:app-ch3-softmax-L1}
+\frac{u'_c}{\sum_ru'_r}
+=\frac{au_c}{a\sum_ru_r}
+=\frac{u_c}{\sum_ru_r}.
+\end{equation}
+پس با ثابت‌کردن نرم یکِ بردار نامنفی نیز می‌توان اثر مقیاس مشترک را حذف کرد. اگر بردار فاصله ثابت باشد یا یکی از مؤلفه‌های لازم بی‌نهایت شود، این تعریف نیازمند رسیدگی جداگانه است. این روش و نرمال‌سازی واریانس، تبدیل‌های متفاوتی هستند و کران‌های اثبات‌شده برای یکی را نمی‌توان بدون تحلیل تازه به دیگری تعمیم داد.
+
+\subsection{کران‌های تیز روی توپ امتیازهای مرکز‌شده}
+\label{app:ch3-normalized-softmax-ceiling}
+در این زیربخش $z\in\mathbb R^K$، $K\ge2$،
+$\mathbf1^\top z=0$، $\|z\|_2\le\rho$، $\rho>0$
+و دما $\tau>0$ است. این فرض شامل تثبیت نرم دو
+با $\rho=1$ و نرمال‌سازی واریانس با $\rho=\sqrt K$
+می‌شود، اما این دو قرارداد یکسان نیستند.
+از کوشی--شوارتس، برای هر $c$،
+\begin{equation}\label{eq:app-ch3-normalized-max-logit}
+z_c=(e_c-\mathbf1/K)^\top z
+\le\rho\sqrt{(K-1)/K}.
+\end{equation}
+برابری دقیقاً برای $z=\rho(e_c-\mathbf1/K)/\|e_c-\mathbf1/K\|_2$
+برقرار است. چون میانگین امتیاز رقبا $-z_c/(K-1)$ است،
+حاشیهٔ نزدیک‌ترین رقیب حداکثر
+$\rho\sqrt{K/(K-1)}$ و اختلاف هر زوج امتیاز
+حداکثر $\sqrt2\,\rho$ است؛ هر دو کران در توپ تیزند،
+اما دو مسئلهٔ بیشینه‌سازی متفاوت‌اند.
+از محدب‌بودن تابع نمایی و نامساوی ینسن داریم:
+\begin{equation}\label{eq:app-ch3-normalized-competitor-jensen}
+\begin{aligned}
+\sum_{r\ne c}e^{(z_r-z_c)/\tau}
+&\ge(K-1)e^{-Kz_c/((K-1)\tau)}\\
+&\ge(K-1)e^{-(\rho/\tau)\sqrt{K/(K-1)}}.
+\end{aligned}
+\end{equation}
+در نتیجه،
+\begin{equation}\label{eq:app-ch3-normalized-general-pmax}
+\boxed{\operatorname{Softmax}(z/\tau)_c
+\le\frac{1}{1+(K-1)e^{-(\rho/\tau)\sqrt{K/(K-1)}}}.}
+\end{equation}
+برابری دقیقاً برای بردار
+$z_c=\rho\sqrt{(K-1)/K}$ و
+$z_r=-\rho/\sqrt{K(K-1)}$ برای $r\ne c$ برقرار است.
+پس کران روی توپ و کرهٔ مرکز‌شده تیز است،
+نه لزوماً روی مجموعهٔ امتیازهای دست‌یافتنی مدل.
+در حالت خاص $\rho=\sqrt K$ و $\tau=1$،
+برای اختصار در زیربخش‌های بعد تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-normalized-softmax-pmax}
+p_K^\star=\frac1{1+(K-1)e^{-K/\sqrt{K-1}}}.
+\end{equation}
+برای زیان منفی لگاریتم احتمال طبقهٔ واقعی، کران متناظر
+\begin{equation}\label{cmp:eq:ch3-normalized-NLL-positive-floor}
+L_K=-\log p_K^\star
+=\log(1+(K-1)e^{-K/\sqrt{K-1}})>0
+\end{equation}
+است. در دمای آزاد، کران پایین از رابطهٔ عمومی به دست
+می‌آید و با میل دما به صفر به صفر میل می‌کند.
+
+\subsection{کران‌های زیان لگاریتمی تحت نرمال‌سازی واریانس}
+\label{app:ch3-normalized-NLL-bound}
+این زیربخش یک تحلیل مستقل از زیان لگاریتمی
+با امتیازهای مرکز‌شدهٔ دارای نرم دقیق $\sqrt K$
+و دمای واحد است، نه تعریف جدید زیان در متن اصلی.
+برای برچسب واقعی $y$، بنویسید
+$\ell(z,y)=\log\sum_c e^{z_c-z_y}$.
+اگر $z_y\ge z_c$ برای تمام $c$،
+بگذارید $u_c=z_y-z_c\ge0$ و $S=\sum_cu_c$.
+از شرایط مجموع صفر و نرم دقیق نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-normalized-S}
+\sum_c u_c^2-S^2/K=K.
+\end{equation}
+چون $\sum_c u_c^2\le S^2$، داریم $S\ge K/\sqrt{K-1}$.
+برای $a,b\ge0$، نامساوی
+$e^{-a}+e^{-b}\le1+e^{-(a+b)}$
+از نامنفی بودن $(1-e^{-a})(1-e^{-b})$ حاصل می‌شود.
+با کاربرد مکرر آن:
+\begin{equation}\label{eq:app-ch3-normalized-C}
+\sum_c e^{-u_c}\le K-1+e^{-S}
+\le K-1+e^{-K/\sqrt{K-1}}.
+\end{equation}
+پس برای طبقهٔ واقعیِ بیشینه‌ساز،
+\begin{equation}\label{cmp:eq:ch3-normalized-correct-bound}
+\ell(z,y)\le C_K:=\log(K-1+e^{-K/\sqrt{K-1}}).
+\end{equation}
+این کران با یک مؤلفهٔ پایین و $K-1$ مؤلفهٔ بالای
+برابر حاصل می‌شود؛ در حضور تساوی، رسیدن به آن با
+تصمیم صحیح به قرارداد رفع تساوی نیز وابسته است.
+برای هر برچسب واقعی، از کران اختلاف زوجی داریم
+$\ell(z,y)\le B_K:=\log(1+(K-1)e^{\sqrt{2K}})$.
+این کران عمومی لزوماً تیز نیست.
+با تعریف خطای تجربی وزن‌دار
+$E_\Omega=\sum_c\omega_c|C_c|^{-1}\sum_{i\in C_c}
+\mathbf1_{\{\widehat y_i\ne y_i\}}$
+و میانگین زیان لگاریتمی نرمال‌شده با همان وزن‌ها
+$NLL_{\mathrm{norm},\Omega}$، نتیجه می‌شود:
+\begin{equation}\label{cmp:eq:ch3-normalized-NLL-margin-bound}
+NLL_{\mathrm{norm},\Omega}\le C_K+(B_K-C_K)E_\Omega.
+\end{equation}
+از سوی دیگر، اگر پیش‌بینی نادرست باشد، احتمال طبقهٔ واقعی
+حداکثر $1/2$ و زیان حداقل $\log2$ است. در همهٔ حالات
+زیان حداقل $L_K$ است. برای $x=\sqrt{K-1}\ge1$،
+$\log x<x/2$ (بیشینهٔ $\log x-x/2$ در $x=2$ منفی است)،
+پس $\log(K-1)<K/\sqrt{K-1}$ و $L_K<\log2$.
+بنابراین
+\begin{equation}\label{cmp:eq:ch3-normalized-NLL-error-lower-bound}
+NLL_{\mathrm{norm},\Omega}
+\ge L_K+(\log2-L_K)E_\Omega.
+\end{equation}
+این کران پایین برای $\|z\|_2\le\sqrt K$ نیز معتبر است،
+اما کران $C_K$ به نرم دقیق وابسته است.
+برای $K=2$ و نرم دقیق، $z$ یکی از دو بردار
+$(1,-1)$ یا $(-1,1)$ است و زیان در حالت درست
+$L_2$ و در حالت نادرست $L_2+2$ می‌شود. در نتیجه،
+\begin{equation}\label{cmp:eq:ch3-normalized-NLL-binary}
+NLL_{\mathrm{norm},\Omega}=L_2+2E_\Omega.
+\end{equation}
+این تساوی فقط هنگامی معتبر است که همهٔ نمونه‌های
+دارای وزن مثبت نرم دقیق داشته باشند؛ نمونه با امتیاز
+صفر و زیان $\log2$ خارج از این فرض است.
+
+
+\subsection{نرمال‌سازی پایدار و حالت تساوی امتیازها}
+\label{app:ch3-softmax-stable-normalization}
+برای بردار فاصلهٔ متناهی $u$، بگذارید
+$v=\overline u\mathbf1-u$ و $\sigma^2=\|v\|_2^2/K$.
+با پارامتر ثابت $\varepsilon>0$ تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-stable-normalized-score}
+z_\varepsilon(u)=\frac{v}{\sqrt{\sigma^2+\varepsilon^2}}.
+\end{equation}
+این نگاشت هموار است، در تساوی فاصله‌ها صفر می‌شود و
+$\|z_\varepsilon\|_2^2=K\sigma^2/(\sigma^2+\varepsilon^2)<K$.
+ترتیب معکوس فاصله‌ها حفظ می‌شود؛ اما ناوردایی مقیاس
+فقط در صورت مقیاس‌کردن هم‌زمان $\varepsilon$ برقرار است.
+بنابراین سقف عمومی احتمال در رابطهٔ
+\eqref{eq:app-ch3-normalized-general-pmax} برقرار ولی
+برای ورودی متناهی و $\varepsilon>0$ دست‌یافتنی نیست.
+برای دمای واحد، $L_K$ و $B_K$ کران‌های معتبر زیان‌اند.
+برای پیش‌بینی صحیح $\ell\le\log K$، پس
+\begin{equation}\label{cmp:eq:ch3-stable-normalized-error-bound}
+NLL_{\mathrm{norm},\Omega}
+\le\log K+(B_K-\log K)E_\Omega.
+\end{equation}
+کران $C_K$ و تساوی دودویی نرم دقیق به این صورت
+تعمیم نمی‌یابند.
+
+\paragraph{ناسازگاری ناوردایی مقیاس و پیوستگی.}
+اگر $F(au)=F(u)$ برای هر $a>0$ و $u$ برقرار باشد و
+$F$ در صفر پیوسته باشد، با $a\downarrow0$ نتیجه
+می‌شود $F(u)=F(0)$. بنابراین هر نگاشت غیرثابت
+ناوردا نسبت به مقیاس مثبت در صفر ناپیوسته است.
+این نتیجه هم برای خود امتیاز و هم برای نگاشت
+احتمال غیرثابت برقرار است.
+
+\paragraph{حساسیت دودویی.}
+برای $K=2$ و $m=d_r-d_c$، اختلاف امتیازهای پایدار
+$g_\varepsilon(m)=m/\sqrt{m^2/4+\varepsilon^2}$ است.
+مشتق آن
+\[
+g_\varepsilon'(m)=\frac{\varepsilon^2}{(m^2/4+\varepsilon^2)^{3/2}}>0.
+\]
+برای زیان $\ell(m)=\log(1+e^{-g_\varepsilon(m)/\tau})$،
+\[
+\ell'(m)=-\frac{g_\varepsilon'(m)}
+{\tau(1+e^{g_\varepsilon(m)/\tau})}<0.
+\]
+پس با هر $\tau,\varepsilon>0$، مشتق نسبت به حاشیهٔ
+متناهی، حتی در صفر، غیرصفر است؛ این حکم به‌تنهایی
+غیرصفر بودن گرادیان نسبت به پارامترهای سیاست را تضمین نمی‌کند.
+
