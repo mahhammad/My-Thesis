@@ -2637,7 +2637,7 @@ $\Delta_K$ است؛ مؤلفه‌های آن مثبت‌اند و مجموعشا
 نگاشت نرمال‌سازی با بیشینهٔ هموار را برای هر بردار
 امتیاز متناهی $v\in\mathbb R^K$ با
 \begin{equation}\label{cmp:eq:ch3-score-softmax-map}
-S(v)_c:=\frac{\exp(v_c)}{\sum_{r=1}^{K}\exp(v_r)}
+\operatorname{Softmax}(v)_c:=\frac{\exp(v_c)}{\sum_{r=1}^{K}\exp(v_r)}
 \end{equation}
 نشان می‌دهیم. مطابق روابط
 \eqref{eq:app-ch3-softmax-order} و
@@ -2645,8 +2645,8 @@ S(v)_c:=\frac{\exp(v_c)}{\sum_{r=1}^{K}\exp(v_r)}
 این نگاشت ترتیب مؤلفه‌ها را حفظ می‌کند و نسبت
 به انتقال مشترک ناورداست:
 \[
-v_c>v_r\iff S(v)_c>S(v)_r,\qquad
-S(v+b\mathbf1)=S(v)\quad(b\in\mathbb R).
+v_c>v_r\iff \operatorname{Softmax}(v)_c>\operatorname{Softmax}(v)_r,\qquad
+\operatorname{Softmax}(v+b\mathbf1)=\operatorname{Softmax}(v)\quad(b\in\mathbb R).
 \]
 در نتیجه، تشکیل بردار احتمال تخمینی، قاعدهٔ بیشترین
 حاشیه را تغییر نمی‌دهد.
@@ -2654,16 +2654,16 @@ S(v+b\mathbf1)=S(v)\quad(b\in\mathbb R).
 حاصل از دو بردار امتیاز متناهی $v,w$ عبارت است از
 (رابطه~\eqref{eq:app-ch3-softmax-equality} در پیوست):
 \begin{equation}\label{cmp:eq:ch3-score-softmax-equality}
-\boxed{S(v)=S(w)\iff
+\boxed{\operatorname{Softmax}(v)=\operatorname{Softmax}(w)\iff
 \exists b\in\mathbb R:\ v-w=b\mathbf1.}
 \end{equation}
 ضرب بردار امتیاز در ضریب مثبت $a$ ترتیب مؤلفه‌ها
-را حفظ می‌کند و $\arg\max_c S(av)_c=\arg\max_c v_c$.
+را حفظ می‌کند و $\arg\max_c \operatorname{Softmax}(av)_c=\arg\max_c v_c$.
 بااین‌حال، برای هر $a>0$، مطابق
 رابطه~\eqref{eq:app-ch3-softmax-scale-equality}:
 \begin{equation}\label{cmp:eq:ch3-score-softmax-scale-equality}
 \boxed{\begin{aligned}
-S(av)=S(v)
+\operatorname{Softmax}(av)=\operatorname{Softmax}(v)
 &\iff (a=1)\ \lor\ (v\in\operatorname{span}\{\mathbf1\}).
 \end{aligned}}
 \end{equation}
@@ -2796,7 +2796,7 @@ $\boldsymbol v_i=(a,-a)$ با $a\ne0$ است. در نتیجه:
 $v'=av+b\mathbf1$ مرتبط باشند، مطابق
 رابطه~\eqref{eq:app-ch3-softmax-affine-temperature} در پیوست:
 \begin{equation}\label{cmp:eq:ch3-margin-affine-temperature}
-S(v'/(a\tau))=S(v/\tau),\qquad a,\tau>0.
+\operatorname{Softmax}(v'/(a\tau))=\operatorname{Softmax}(v/\tau),\qquad a,\tau>0.
 \end{equation}
 به‌طور خاص، از روابط
 \eqref{cmp:eq:ch3-fixed-representation-similarity-margin}
