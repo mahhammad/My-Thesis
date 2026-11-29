@@ -388,6 +388,9 @@ $Y_{jc}=\mathbf1\{y_j=c\}$.
 
 \section{وجود نقطهٔ ثابت برای سیاست ترکیبی با وزن‌دهی تطبیقی}
 \label{app:ch3-adaptive-policy-fixed-point}
+% Reserved alternative inference path (Issue #100, A55); matrix references to be audited with Section 3.3.
+این بخش یک مسیر نظری جایگزین برای استنتاج است و جزو قرارداد پیش‌بینی معرفی‌شده در زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy} نیست. اعتبار آن به فرض‌های زیر محدود است.
+
 در سیاست‌های شرطی به طبقه، برای نمونهٔ جدید و بدون برچسب $X_\star$
 می‌توان سیاست‌های آموخته‌شده را در سطح \emph{احتمال انتخاب ویژگی}
 به‌صورت محدب ترکیب کرد و وزن این ترکیب را از توزیع برچسب همسایگی
@@ -406,10 +409,10 @@ $Y_{jc}=\mathbf1\{y_j=c\}$.
 و به وزن‌های ترکیب وابسته نیستند.
 
 بردار \emph{وزن سیاست‌های طبقه‌محور} را با
-$\boldsymbol{\omega}=(\rho_1,\ldots,\rho_K)$ نشان می‌دهیم؛
+$\boldsymbol{\omega}=(\omega_1,\ldots,\omega_K)$ نشان می‌دهیم؛
 دامنهٔ وزن‌ها سیمپلکس احتمال است:
 \begin{equation}\label{eq:app-ch3-adaptive-policy-simplex}
-\Delta^{K-1}
+\Delta_K
 =\left\{\boldsymbol{\omega}\in\mathbb R^K:
 \omega_c\ge0,\ \sum_{c=1}^{K}\omega_c=1\right\}.
 \end{equation}
@@ -441,13 +444,13 @@ T(\boldsymbol{\omega})
 
 \begin{proposition}\label{prop:app-ch3-adaptive-policy-fixed-point}
 با فرض‌های فوق و قانون گشت فصل سوم، نگاشت
-$T:\Delta^{K-1}\longrightarrow\Delta^{K-1}$
+$T:\Delta_K\longrightarrow\Delta_K$
 پیوسته است و دست‌کم یک بردار
-$\boldsymbol{\omega}^{\ast}\in\Delta^{K-1}$ وجود دارد که:
+$\boldsymbol{\omega}^{\mathrm{fp}}\in\Delta_K$ وجود دارد که:
 \begin{equation}\label{eq:app-ch3-adaptive-policy-fixed-point}
 \boxed{
-\boldsymbol{\omega}^{\ast}
-=\mathscr Y_\star(\boldsymbol{\omega}^{\ast}).
+\boldsymbol{\omega}^{\mathrm{fp}}
+=\mathscr Y_\star(\boldsymbol{\omega}^{\mathrm{fp}}).
 }
 \end{equation}
 این نتیجه هم برای گشت با افق محدود $H\ge1$
@@ -562,19 +565,19 @@ $H$ جمله چنین کران می‌خورد:
 در نتیجه، حد آن‌ها نیز پیوسته است.
 
 \textbf{گام چهارم: وجود نقطهٔ ثابت.}
-سیمپلکس $\Delta^{K-1}$ ناتهی، فشرده و محدب است.
+سیمپلکس $\Delta_K$ ناتهی، فشرده و محدب است.
 برای هر $\boldsymbol{\omega}$، قانون گشت
 یک توزیع احتمال روی نمونه‌های مرجع تولید می‌کند
 که با تجمیع برچسب‌ها، به توزیع احتمالی
 $\mathscr Y_\star(\boldsymbol{\omega})$
 روی $K$ طبقه تبدیل می‌شود. پس
-$T(\Delta^{K-1})\subseteq\Delta^{K-1}$.
+$T(\Delta_K)\subseteq\Delta_K$.
 پیوستگی $T$ نیز در دو حالت افق محدود و نامحدود
 در گام‌های پیشین اثبات شد. بنابراین، بر اساس
 قضیهٔ نقطهٔ ثابت بروئر، دست‌کم یک
-$\boldsymbol{\omega}^{\ast}\in\Delta^{K-1}$
-وجود دارد که $T(\boldsymbol{\omega}^{\ast})
-=\boldsymbol{\omega}^{\ast}$، یعنی
+$\boldsymbol{\omega}^{\mathrm{fp}}\in\Delta_K$
+وجود دارد که $T(\boldsymbol{\omega}^{\mathrm{fp}})
+=\boldsymbol{\omega}^{\mathrm{fp}}$، یعنی
 رابطهٔ \eqref{eq:app-ch3-adaptive-policy-fixed-point}
 برقرار است.
 \end{proof}
@@ -586,6 +589,8 @@ $\boldsymbol{\omega}^{\ast}\in\Delta^{K-1}$
 پیش‌بینی ساخته شوند، برای استفاده از همین استدلال
 باید پیوستگی نگاشت جدید و احتمال‌بودن خروجی آن
 به‌صورت جداگانه برقرار باشد.
+
+وجود نقطهٔ ثابت در این گزاره نه یکتایی آن را تضمین می‌کند و نه همگرایی تکرار مستقیم $\boldsymbol{\omega}\gets T(\boldsymbol{\omega})$ را. تعیین یک قاعدهٔ انتخاب نقطهٔ ثابت یا اثبات همگرایی یک الگوریتم برای یافتن آن، نیازمند فرض‌ها و تحلیل جداگانه است.
 
 \section{خواص مارکوفی و یکتایی بازنمایی برای سیاست ثابت}
 \label{app:ch3-policy-center-markov}
