@@ -51,36 +51,30 @@ v_{i,b}=\sum_{X_j\in D_b\setminus\{X_i\}}q_b(j\mid i)Y_{j,:}
 \label{app:geometry-policy-attainability}
 
 \paragraph{دست‌یابی به هندسهٔ هدف و محدودیت‌های ذاتی.}
-اگر فضای سیاست‌های مؤثر مجاز را در این بحث با $\mathfrak P$ نشان دهیم، مسئلهٔ معکوس برای مراکز هدف $\mathcal V^\star$ به‌صورت
-\begin{equation}\label{cmp:eq:ch3-geometry-target-feasibility}
-\exists\,\pi\in\mathfrak P:\quad \mathcal V(\pi)=\mathcal V^\star
-\end{equation}
+اگر فضای سیاست‌های مؤثر مجاز را در این بحث با $\mathfrak P$ نشان دهیم، مسئلهٔ معکوس برای مراکز هدف $\mathcal V^{\mathrm{tar}}$ به‌صورت
+\[
+\exists\,\pi\in\mathfrak P:\quad \mathcal V(\pi)=\mathcal V^{\mathrm{tar}}
+\]
 بیان می‌شود. به همین ترتیب، برای آرایش هدف رأس‌های نمونه--ویژگی یا بازنمایی نمونه‌ها، قید برابری را مستقیماً بر ماتریس بازنمایی متناظر اعمال می‌کنیم. تهی بودن مجموعهٔ جواب‌ها به معنای دست‌نیافتنی بودن هدف است و چندگانگی آن نشان می‌دهد که هندسهٔ هدف لزوماً سیاست ایجادکننده را تعیین نمی‌کند.
 
-برای مثال، به‌جای حل قید دقیق مراکز می‌توان مقدار
-\begin{equation}\label{cmp:eq:ch3-geometry-inverse-infimum}
-\inf_{\pi\in\mathfrak P}\sum_{c=1}^K\omega_c\operatorname{JSD}(\mathcal V_c(\pi),\mathcal V_c^\star)
-\end{equation}
-را بررسی کرد، که در آن وزن‌های طبقه‌ها اکیداً مثبت فرض می‌شوند. اما حتی با محدب بودن واگرایی جنسن--شنون، ترکیب آن با نگاشت چندجمله‌ای سیاست به مراکز الزاماً محدب نیست. شکست یک حلگر یا رسیدن آن به مقدار مثبت، دلیل دست‌نیافتنی بودن هدف نیست. در قرارداد بسته، فضای سیاست گره‌محور فشرده است و نگاشت پیوسته؛ بنابراین برای زیان بالا کمینه حاصل می‌شود. در قرارداد اصلی، اینفیمم صفر ممکن است صرفاً بیانگر دستیابی حدی باشد. برای تشخیص محدودیت ساختاری مستقل از رفتار حلگر، در ادامه یک رهاسازی خطی از نگاشت سیاست می‌سازیم.
-
 \paragraph{رهاسازی سیاست و جریان احتمال.}
-در خانوادهٔ رهاسازی‌شده، اجازه می‌دهیم سیاست میانی به مبدأ و شمارهٔ گام نیز وابسته باشد و آن را با $\pi_{s,t}(b\mid i,a)$ نشان می‌دهیم. مجموعهٔ ویژگی‌های مجاز، هستهٔ انتقال عمودی و ممنوعیت بازگشت به مبدأ بدون تغییر باقی می‌مانند. در این خانوادهٔ کمکی احتمال صفر نیز مجاز است. برای نخستین گام، با تعریف $p_{s,b}=\pi(b\mid s,\bot)$، قیود آغاز عبارت‌اند از
-\begin{equation}\label{cmp:eq:ch3-geometry-flow-initial}
-p_{s,b}\ge0,\qquad\sum_{b\in A_{X_s}}p_{s,b}=1,\qquad
-\nu_{s,1}(j,b)=p_{s,b}q_b(j\mid s).
-\end{equation}
+در خانوادهٔ رهاسازی‌شده، اجازه می‌دهیم سیاست میانی به مبدأ و شمارهٔ گام نیز وابسته باشد و آن را با $\pi_{s,t}(b\mid i,a)$ نشان می‌دهیم. مجموعهٔ ویژگی‌های مجاز، هستهٔ انتقال عمودی و ممنوعیت بازگشت به مبدأ بدون تغییر باقی می‌مانند. در این خانوادهٔ کمکی احتمال صفر نیز مجاز است. برای نخستین گام، با تعریف $[\boldsymbol\pi_{s,\bot}]_b=\pi(b\mid s,\bot)$، قیود آغاز عبارت‌اند از
+\[
+[\boldsymbol\pi_{s,\bot}]_b\ge0,\qquad\sum_{b\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_b=1,\qquad
+\nu_{s,1}(j,b)=[\boldsymbol\pi_{s,\bot}]_bq_b(j\mid s).
+\]
 جریان انتخاب ویژگی در گام $t$ از رأس $(i,a)$ را چنین تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-flow-definition}
+\[
 f_{s,t}(i,a,b)=\nu_{s,t}(i,a)\pi_{s,t}(b\mid i,a),\qquad 1\le t<H.
-\end{equation}
+\]
 این متغیر سهم جرم احتمال حضور در رأس $(i,a)$ است که ویژگی $b$ را برای حرکت بعدی انتخاب می‌کند. در نتیجه دستگاه پیشروی گشت را می‌توان به‌صورت خطی نوشت:
-\begin{equation}\label{cmp:eq:ch3-geometry-flow-constraints}
+\[
 \boxed{\begin{aligned}
 f_{s,t}(i,a,b)&\ge0,\\
 \sum_{b\in A_{X_i}}f_{s,t}(i,a,b)&=\nu_{s,t}(i,a),\\
 \nu_{s,t+1}(j,b)&=\sum_{(i,a)\in\mathcal S_s}f_{s,t}(i,a,b)q_b^{(s)}(j\mid i).
 \end{aligned}}
-\end{equation}
+\]
 در این رابطه جریان مربوط به ویژگی ناموجود و انتقال به مقصد غیرمجاز صفر است. همهٔ هسته‌های انتقال ثابت‌اند، پس حاصل‌ضرب جریان و هسته یک عبارت خطی است.
 
 \begin{figure}[!htbp]
@@ -110,7 +104,7 @@ f_{s,t}(i,a,b)&\ge0,\\
 دستگاه روابط~\eqref{cmp:eq:ch3-geometry-flow-initial} و~\eqref{cmp:eq:ch3-geometry-flow-constraints} دقیقاً مجموعهٔ توزیع‌های حالت قابل ایجاد با سیاست‌های رهاسازی‌شده را توصیف می‌کند.
 \end{proposition}
 \noindent\textbf{اثبات.}
-هر سیاست رهاسازی‌شده با تعریف~\eqref{cmp:eq:ch3-geometry-flow-definition} یک جواب معتبر برای دستگاه ایجاد می‌کند، زیرا مجموع احتمال‌های انتخاب ویژگی یک است و معادلهٔ پیشروی از تعریف گذار حاصل می‌شود. در جهت معکوس، از هر جواب معتبر دستگاه، سیاست آغاز را برابر $p_{s,b}$ و سیاست میانی را به‌صورت
+هر سیاست رهاسازی‌شده با تعریف~\eqref{cmp:eq:ch3-geometry-flow-definition} یک جواب معتبر برای دستگاه ایجاد می‌کند، زیرا مجموع احتمال‌های انتخاب ویژگی یک است و معادلهٔ پیشروی از تعریف گذار حاصل می‌شود. در جهت معکوس، از هر جواب معتبر دستگاه، سیاست آغاز را برابر $[\boldsymbol\pi_{s,\bot}]_b$ و سیاست میانی را به‌صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-flow-policy-reconstruction}
 \pi_{s,t}(b\mid i,a)=
 \begin{cases}
@@ -125,13 +119,13 @@ f_{s,t}(i,a,b)/\nu_{s,t}(i,a),&\nu_{s,t}(i,a)>0,\\
 \end{theorem}
 \noindent\textbf{اثبات.}
 دستگاه جریان دارای تعداد متناهی متغیر و قیود خطی است. از قید آغاز، جرم کل توزیع نخست یک است؛ با جمع معادلهٔ انتقال روی همهٔ مقصدها و استفاده از نرمال بودن هسته و قید بقای جریان، جرم کل در هر گام نیز یک خواهد بود. در نتیجه همهٔ متغیرهای احتمال و جریان در بازهٔ $[0,1]$ قرار دارند و مجموعهٔ جواب‌های دستگاه، چندوجهی بسته و کرانداری است. این مجموعه ناتهی است، زیرا مثلاً سیاست یکنواخت یک عضو آن ایجاد می‌کند. بازنمایی‌ها و مراکز از روابط خطی
-\begin{equation}\label{cmp:eq:ch3-geometry-flow-output}
+\[
 \mathscr Y_s=\sum_{t=1}^H\alpha_t^{(H)}\nu_{s,t}\mathsf M_s^{(Y)},\qquad
 \mathcal V_c=\frac1{|C_c|}\sum_{s\in C_c}\mathscr Y_s
-\end{equation}
+\]
 حاصل می‌شوند. تصویر خطی یک چندوجهی کراندار نیز چندوجهی کراندار است. مطابق گزارهٔ~\ref{cmp:prop:ch3-geometry-flow-equivalence}، این تصویر دقیقاً فضای دست‌یافتنی خانوادهٔ رهاسازی‌شده است. $\square$
 
-بنابراین اگر قید $\mathcal V=\mathcal V^\star$ یا $\mathscr Y=\mathscr Y^\star$ را به دستگاه جریان اضافه کنیم، مسئلهٔ امکان‌پذیری خطی به دست می‌آید که برای خانوادهٔ رهاسازی‌شده شرط لازم و کافی دست‌یابی است. ناسازگاری این دستگاه، دست‌نیافتنی بودن هدف را در خانوادهٔ اصلی نیز اثبات می‌کند؛ ولی سازگاری دستگاه به‌تنهایی کافی نیست. گواه ناسازگاری را می‌توان از دوگان برنامه‌ریزی خطی یا لم فارکاس استخراج کرد. در محاسبات شناور، صدور گواه قطعی مستلزم کنترل خطای ضرایب و گواه عددی است.
+بنابراین اگر قید $\mathcal V=\mathcal V^{\mathrm{tar}}$ یا $\mathscr Y=\mathscr Y^{\mathrm{tar}}$ را به دستگاه جریان اضافه کنیم، مسئلهٔ امکان‌پذیری خطی به دست می‌آید که برای خانوادهٔ رهاسازی‌شده شرط لازم و کافی دست‌یابی است. ناسازگاری این دستگاه، دست‌نیافتنی بودن هدف را در خانوادهٔ اصلی نیز اثبات می‌کند؛ ولی سازگاری دستگاه به‌تنهایی کافی نیست. گواه ناسازگاری را می‌توان از دوگان برنامه‌ریزی خطی یا لم فارکاس استخراج کرد. در محاسبات شناور، صدور گواه قطعی مستلزم کنترل خطای ضرایب و گواه عددی است.
 
 \paragraph{تجمیع جریان‌ها در سطح نمونه.}
 برای محاسبهٔ فضای بازنمایی‌ها و مراکز، می‌توان دستگاه رهاسازی‌شده را کوچک‌تر کرد. در این خانواده، مجموعهٔ اعمال مجاز و هستهٔ عمودی به ویژگی ورودی $a$ وابسته نیستند. با تعریف محلی
@@ -142,7 +136,7 @@ g_{s,t}(i,b)=\sum_{a\in A_{X_i}}f_{s,t}(i,a,b)
 داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-aggregated-flow}
 \begin{aligned}
-x_{s,1}(j)&=\sum_{b\in A_{X_s}}p_{s,b}q_b(j\mid s),\\
+x_{s,1}(j)&=\sum_{b\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_bq_b(j\mid s),\\
 \sum_{b\in A_{X_i}}g_{s,t}(i,b)&=x_{s,t}(i),\\
 x_{s,t+1}(j)&=\sum_{i\ne s}\sum_{b\in A_{X_i}}g_{s,t}(i,b)q_b^{(s)}(j\mid i),\qquad g_{s,t}(i,b)\ge0.
 \end{aligned}
@@ -154,7 +148,7 @@ x_{s,t+1}(j)&=\sum_{i\ne s}\sum_{b\in A_{X_i}}g_{s,t}(i,b)q_b^{(s)}(j\mid i),\qq
 \begin{equation}\label{cmp:eq:ch3-geometry-flow-policy-sharing}
 \boxed{f_{s,t}(i,a,b)\nu_{r,\tau}(i,a)=f_{r,\tau}(i,a,b)\nu_{s,t}(i,a)}
 \end{equation}
-برای تمام مبدأها و گام‌های معتبر است. ضرورت آن از تعریف جریان حاصل می‌شود. برای کفایت، در هر رأس یکی از زوج‌های مبدأ و گام با جرم مثبت را انتخاب می‌کنیم و نسبت جریان خروجی به جرم ورودی آن را به‌عنوان سطر مشترک سیاست قرار می‌دهیم. قیود فوق برابری نسبت‌ها را در تمام زوج‌های دارای جرم مثبت تضمین می‌کنند و زوج‌های دارای جرم صفر نیز جریانی ندارند. اگر هیچ زوجی جرم مثبت نداشته باشد، سطر سیاست را دلخواه انتخاب می‌کنیم. در قرارداد اصلی علاوه بر این قیود، $p_{s,b}>0$ و مثبت بودن نسبت‌ها روی اعمال مجاز در هر رأس دارای جرم مثبت ضروری است؛ سطرهای استفاده‌نشده را می‌توان یکنواخت انتخاب کرد.
+برای تمام مبدأها و گام‌های معتبر است. ضرورت آن از تعریف جریان حاصل می‌شود. برای کفایت، در هر رأس یکی از زوج‌های مبدأ و گام با جرم مثبت را انتخاب می‌کنیم و نسبت جریان خروجی به جرم ورودی آن را به‌عنوان سطر مشترک سیاست قرار می‌دهیم. قیود فوق برابری نسبت‌ها را در تمام زوج‌های دارای جرم مثبت تضمین می‌کنند و زوج‌های دارای جرم صفر نیز جریانی ندارند. اگر هیچ زوجی جرم مثبت نداشته باشد، سطر سیاست را دلخواه انتخاب می‌کنیم. در قرارداد اصلی علاوه بر این قیود، $[\boldsymbol\pi_{s,\bot}]_b>0$ و مثبت بودن نسبت‌ها روی اعمال مجاز در هر رأس دارای جرم مثبت ضروری است؛ سطرهای استفاده‌نشده را می‌توان یکنواخت انتخاب کرد.
 
 اگر سیاست برای هر مبدأ مستقل ولی در طول گشت ثابت باشد، کافی است رابطه~\eqref{cmp:eq:ch3-geometry-flow-policy-sharing} را فقط برای $r=s$ اعمال کنیم. در افق‌های $H=1,2$ حداکثر یک گام تصمیم‌گیری میانی وجود دارد، پس قید ثبات زمانی برای این خانوادهٔ مبدأمحور محدودیت دیگری ایجاد نمی‌کند. در حالت عمومی، قیود فوق درجهٔ دوم‌اند و صورت‌بندی خطی را از بین می‌برند؛ بااین‌حال، غیرخطی بودن دستگاه به‌تنهایی نامحدب بودن تصویر آن را اثبات نمی‌کند. مثال زیر نشان می‌دهد که ثبات زمانی واقعاً می‌تواند موجب نامحدب بودن فضای مراکز شود، حتی اگر اشتراک سیاست میان مبدأها برقرار نباشد.
 
@@ -252,30 +246,30 @@ $D$ & -- & $1$ & $4$\\\hline
 فضای مراکز تحت خانوادهٔ اصلی گره‌محور مشترک را با $\mathfrak C$ (با حذف وابستگی‌های ثابت از نماد) و فضای مراکز تحت سیاست رهاسازی‌شده را با $\mathfrak C_{\mathrm{flow}}$ نشان می‌دهیم. این فضای دوم، طبق قضیهٔ~\ref{cmp:thm:ch3-geometry-flow-polytope}، چندوجهی محدب است و $\mathfrak C\subseteq\mathfrak C_{\mathrm{flow}}$ برقرار است.
 
 کران‌های دوطرفهٔ بلمن را می‌توان از همین خانوادهٔ رهاسازی‌شده به دست آورد. برای مبدأ $s$ و مؤلفهٔ برچسب $u$، پاداش مشاهدهٔ گام $t$ را $\alpha_t^{(H)}\mathbf1_{\{y_i=u\}}$ قرار می‌دهیم. با شرط پایانی $G^{\pm}_{s,u,H+1}=0$، بازگشت بلمن عبارت است از
-\begin{equation}\label{cmp:eq:ch3-bellman-value-recursion}
+\[
 \begin{aligned}
 G^-_{s,u,t}(i,a)&=\alpha_t^{(H)}\mathbf1_{\{y_i=u\}}+\min_{b\in A_{X_i}}\sum_{j\ne i,s}q_b^{(s)}(j\mid i)G^-_{s,u,t+1}(j,b),\\
 G^+_{s,u,t}(i,a)&=\alpha_t^{(H)}\mathbf1_{\{y_i=u\}}+\max_{b\in A_{X_i}}\sum_{j\ne i,s}q_b^{(s)}(j\mid i)G^+_{s,u,t+1}(j,b).
 \end{aligned}
-\end{equation}
+\]
 در گام پایانی جملهٔ ادامه صفر است. از آنجا که برای هر حالت، امید ادامه نسبت به توزیع احتمال اعمال خطی است، کمینه و بیشینه با انتخاب یک ویژگی مجاز نیز قابل حصول است. با استقرای معکوس، بازگشت فوق کمینه و بیشینهٔ واقعی پاداش مورد انتظار در خانوادهٔ رهاسازی‌شده را محاسبه می‌کند. با تعریف اختصاری $B_b(s,j):=q_b(j\mid s)$ برای هستهٔ نخستین انتقال، و اعمال همین انتخاب برای نخستین حرکت، داریم
-\begin{equation}\label{cmp:eq:ch3-bellman-origin-bounds}
+\[
 \begin{aligned}
 \ell_{s,u}&=\min_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G^-_{s,u,1}(j,b),\\
 U_{s,u}&=\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G^+_{s,u,1}(j,b).
 \end{aligned}
-\end{equation}
+\]
 بنابراین $\ell_{s,u}$ و $U_{s,u}$ به‌ترتیب اکسترم‌های مختصهٔ $u$ از بازنمایی $\mathscr Y_s$ در خانوادهٔ رهاسازی‌شده‌اند. چون در این خانواده مبدأهای مختلف می‌توانند سیاست مستقل داشته باشند، کمینه و بیشینهٔ هر مؤلفهٔ مرکز به‌ترتیب برابر میانگین کمینه‌ها و بیشینه‌های متناظر اعضای طبقه هستند. در نتیجه
-\begin{equation}\label{cmp:eq:ch3-center-component-upper}
+\[
 \boxed{\begin{aligned}
 L_{c,u}&=\frac1{|C_c|}\sum_{s\in C_c}\ell_{s,u}=\min_{\mathcal V\in\mathfrak C_{\mathrm{flow}}}\mathcal V_{c,u},\\
 \overline U_{c,u}&=\frac1{|C_c|}\sum_{s\in C_c}U_{s,u}=\max_{\mathcal V\in\mathfrak C_{\mathrm{flow}}}\mathcal V_{c,u}.
 \end{aligned}}
-\end{equation}
+\]
 به این ترتیب، کران‌های بلمن برای هر مختصهٔ فضای جریان تیز هستند. مجموعهٔ حاصل از اشتراک کوچک‌ترین جعبهٔ مختصه‌ای محاط‌کنندهٔ این فضا با فضای محیط مراکز را به‌صورت
-\begin{equation}\label{cmp:eq:ch3-geometry-bellman-outer}
+\[
 \mathfrak C_{\mathrm{Bellman}}=\{\mathcal V\in(\Delta_K)^K:L_{c,u}\le\mathcal V_{c,u}\le\overline U_{c,u}\ \forall c,u\}
-\end{equation}
+\]
 تعریف می‌کنیم. در نتیجه $\mathfrak C_{\mathrm{flow}}\subseteq\mathfrak C_{\mathrm{Bellman}}$. بااین‌حال، تیز بودن هر کران به‌طور جداگانه به معنای آن نیست که هر ترکیب از مقادیر مجاز مختصات را بتوان به‌طور هم‌زمان ایجاد کرد.
 
 برای نمونه، در افق $H=1$ فرض کنیم طبقهٔ نخست فقط یک عضو $X_s$ دارد و دو ویژگی موجود در این نمونه توزیع‌های برچسبی مقصد
@@ -283,19 +277,6 @@ L_{c,u}&=\frac1{|C_c|}\sum_{s\in C_c}\ell_{s,u}=\min_{\mathcal V\in\mathfrak C_{
 v_1=(0,0.2,0.3,0.5),\qquad v_2=(0,0.5,0.2,0.3)
 \]
 را ایجاد می‌کنند. این توزیع‌ها در گراف واقعی مدل نیز قابل تحقق‌اند: کافی است سه نمونهٔ دیگر به‌ترتیب دارای برچسب‌های $2,3,4$ باشند، هر چهار نمونه هر دو ویژگی را داشته باشند، مقدار ویژگی در مبدأ صفر باشد و در سه مقصد برای هر ویژگی مقادیر $-\log v_{b,u}$، به ازای $u=2,3,4$، قرار گیرد. با متریک قدرمطلق و وزن نمایی، وزن‌های مقصد همان احتمال‌های داده‌شده‌اند و تمام فرض‌های گراف برقرارند. فضای دقیق مرکز نخست پاره‌خط $\operatorname{conv}\{v_1,v_2\}$ است. هدف $(0,0.3,0.3,0.4)$ تمام کران‌های مؤلفه‌ای بلمن را رعایت می‌کند، اما روی پاره‌خط نیست: مؤلفهٔ سوم برابر $0.3$ تنها در نقطهٔ $v_1$ حاصل می‌شود و مؤلفهٔ دوم در آن نقطه $0.2$ است. پس شمول فضای جریان در فضای بلمن ممکن است اکید باشد. این مثال با دو طبقه به همین صورت قابل ایجاد نیست، زیرا برای یک مرکز دودویی، تعیین بازهٔ یک مؤلفه، مؤلفهٔ دیگر را نیز تعیین می‌کند.
-
-\paragraph{وابستگی کران‌ها به داده و کران پایین خطای بازیابی.}
-مجموعهٔ واقعی مراکز $\mathfrak C_{\beta,\lambda,H}$ در رابطه~\eqref{cmp:eq:ch3-attainable-centers} به \emph{دادهٔ مرجع، وزن‌های گراف و خانوادهٔ سیاست} وابسته است. با آشکارکردن این وابستگی‌ها، همان مجموعه را چنین می‌نویسیم:
-\begin{equation}\label{cmp:eq:ch3-attainable-centers-data-explicit}
-\mathfrak R(D;\beta,\lambda,H,\mathcal Z)
-=\{\mathcal V(z;D,\beta,\lambda,H):z\in\mathcal Z\}.
-\end{equation}
-تمام اعضای این مجموعه در بازه‌های ضروری رابطه~\eqref{cmp:eq:ch3-center-component-upper} قرار می‌گیرند. نه دست‌یافتنی‌بودن هدف بیزی در یک داده به همهٔ داده‌ها تعمیم دارد و نه برابرشدن مراکز بیزی و گشت، برابری پسین‌های نمونه‌ای یا بهبود دقت متوازن را تضمین می‌کند.
-
-برای هدف $p=\mathcal V_c^\star$، اگر مختصهٔ $u$ بیرون بازهٔ $[L_{c,u},\overline U_{c,u}]$ باشد، برای هر مرکز مجاز $q$ از نامساوی داده‌پردازی و کران پینسکر با لگاریتم طبیعی نتیجه می‌شود
-$\operatorname{JSD}(p,q)\ge \frac12\operatorname{dist}(p_u,[L_{c,u},\overline U_{c,u}])^2$.
-صورت دقیق‌تر برنولی در پیوست اثبات شده است و \emph{کران‌های یک سطر را نمی‌توان بدون برهان روی مختصات جمع کرد.}
-این قضیه در حساب دقیق برقرار است؛ تفسیر خروجی محاسبات شناور به‌عنوان گواه قطعی، مستلزم محصورسازی مستقل خطای هسته، ضرایب، بازگشت‌ها و هدف است. صرف شکست حلگر یا مشاهده شکاف در \lr{float64} چنین گواهی نیست.
 
 \paragraph{بلمن در جهت‌های عمومی و تابع تکیه‌گاه.}
 محدودیت آزمون مؤلفه‌ای از انتخاب پاداش‌های یک‌مختصه‌ای ناشی می‌شود، نه از خود بازگشت بلمن. برای بردار دلخواه $w\in\mathbb R^K$، پاداش گام $t$ را برابر $\alpha_t^{(H)}w_{y_i}$ قرار می‌دهیم. با شرط $G^+_{s,w,H+1}=0$، بازگشت بیشینه عبارت است از
@@ -313,7 +294,7 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
 \end{equation}
 که $\mathfrak C_{\mathrm{flow},c}$ تصویر $\mathfrak C_{\mathrm{flow}}$ روی سطر $c$ است. چون سیاست‌های مبدأهای متفاوت در خانوادهٔ رهاسازی‌شده مستقل‌اند، $\mathfrak C_{\mathrm{flow}}=\prod_c\mathfrak C_{\mathrm{flow},c}$ نیز برقرار است. طبق قضیهٔ جداسازی مجموعه‌های محدب بسته، داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-support-characterization}
-\boxed{\mathcal V^\star\in\mathfrak C_{\mathrm{flow}}\iff\forall c,\ \forall w\in\mathbb R^K:\ \langle w,\mathcal V_c^\star\rangle\le h_c(w).}
+\boxed{\mathcal V^{\mathrm{tar}}\in\mathfrak C_{\mathrm{flow}}\iff\forall c,\ \forall w\in\mathbb R^K:\ \langle w,\mathcal V_c^{\mathrm{tar}}\rangle\le h_c(w).}
 \end{equation}
 اگر هدف به یکی از مجموعه‌های محدب سطری تعلق نداشته باشد، قضیهٔ جداسازی وجود جهتی را تضمین می‌کند که نامساوی فوق را نقض می‌کند. در جهت دیگر، هر عضو مجموعه مطابق تعریف تابع تکیه‌گاه تمام نامساوی‌ها را رعایت می‌کند. کران‌های قبلی بلمن با محدود کردن $w$ به جهت‌های $\pm e_u$ حاصل می‌شوند. افزودن جهت‌های بیشتر، مجموعهٔ بیرونی را تنگ‌تر می‌کند و بررسی تمام جهت‌ها دقیقاً همان فضای جریان را توصیف می‌کند. بدین ترتیب برنامه‌ریزی خطی جریان و بلمن در جهت‌های عمومی دو نمایش مکمل از یک هندسهٔ محدب‌اند: اولی برای بررسی هم‌زمان یک هدف و استخراج سیاست رهاسازی‌شده مناسب است و دومی برای محاسبهٔ مرز در جهت‌های مشخص.
 
@@ -345,9 +326,9 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
 
 \paragraph{جمع‌بندی کران‌های دست‌یابی.}
 برای ساخت یک کران داخلی، یک یا چند سیاست میانی مجاز را ثابت نگه می‌داریم و برای هر یک از آن‌ها فضای دست‌یافتنی از طریق تغییر سیاست آغاز را طبق رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski} تعیین می‌کنیم. اجتماع این فضاها (با درون نسبی آن‌ها در قرارداد اصلی) را با $\mathfrak C_{\mathrm{in}}$ نشان می‌دهیم. برخلاف هر چندوجهی حاصل از تثبیت یک سیاست میانی، این اجتماع الزاماً محدب نیست و گرفتن پوش محدب آن بدون اثبات اضافی مجاز نیست؛ زیرا میانگین مراکز دو سیاست متفاوت ممکن است تحت یک سیاست ثابت در طول گشت دست‌یافتنی نباشد.
-\begin{equation}\label{cmp:eq:ch3-geometry-attainability-sandwich}
+\[
 \boxed{\mathfrak C_{\mathrm{in}}\subseteq\mathfrak C\subseteq\mathfrak C_{\mathrm{flow}}\subseteq\mathfrak C_{\mathrm{Bellman}}.}
-\end{equation}
+\]
 در نتیجه، اگر هدف در کران داخلی قرار گیرد، دست‌یابی به آن اثبات شده است. اگر هدف خارج از فضای جریان قرار گیرد، دست‌نیافتنی بودن آن در خانوادهٔ اصلی اثبات می‌شود؛ خارج بودن از کران بلمن نیز برای این حکم کافی است. برای اهدافی که در فضای جریان قرار دارند ولی عضویت آن‌ها در فضای واقعی معلوم نیست، به بررسی قیود سیاست یا حل مسئلهٔ معکوس نیاز داریم. اگر از یک تابع زیان نامنفی مانند مجموع وزن‌دار JSD با وزن‌های مثبت استفاده شود، کمینهٔ آن روی چندوجهی جریان، کران پایین خطای بهینهٔ خانوادهٔ اصلی است. این کمینه روی مجموعهٔ فشردهٔ جریان حاصل می‌شود و برای هدف خارج از آن اکیداً مثبت است. بدین ترتیب می‌توان میان شکست یک حلگر نامحدب و عدم امکان ساختاری دست‌یابی تمایز قائل شد.
 
 از نظر نظری، با افق متناهی و ضرایب جبری معلوم، مسئلهٔ دست‌یابی در خانوادهٔ گره‌محور را می‌توان به امکان‌پذیری دستگاهی از معادلات و نامعادلات چندجمله‌ای تبدیل کرد: یا مستقیماً از نگاشت چندجمله‌ای احتمال‌ها، یا از دستگاه جریان به همراه قیود درجهٔ دوم رابطه~\eqref{cmp:eq:ch3-geometry-flow-policy-sharing} استفاده می‌کنیم. امکان تصمیم‌گیری نظری برای چنین دستگاه‌هایی، به معنای وجود حلگر کارآمد برای ابعاد مسئلهٔ حاضر نیست. در این پژوهش به توصیف کران‌های فوق اکتفا می‌کنیم؛ تنگ‌تر کردن فضای بیرونی، نزدیک کردن کران‌های داخلی و بیرونی، و طراحی روش‌های محاسباتی کارآمد برای گواهی دست‌یابی، موضوع پژوهش‌های آینده‌اند.
@@ -399,13 +380,13 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
 در افق $H=1$ حلقهٔ پس‌رونده اجرا نمی‌شود و کران‌ها فقط از نخستین انتقال به دست می‌آیند. برای بلمن چندجهتی نیز کافی است در همین روند، به جای بردار پاداش $Y_{i,:}$ مقدار اسکالر $w_{y_i}$ قرار گیرد. در این صورت کران بالای طبقه همان $h_c(w)$ در رابطه~\eqref{cmp:eq:ch3-geometry-support-function} و کران پایین برابر $-h_c(-w)$ خواهد بود. در گراف تنک، هزینهٔ هر گام پس‌رونده برای مبدأ $s$ از مرتبهٔ $O(K\Delta m_s)$ و هزینهٔ کل روند، بدون هزینهٔ ساخت اولیهٔ گراف، از مرتبهٔ $O(nHK\Delta m)$ است. دو لایهٔ زمانی کافی‌اند؛ آرایه‌های موقت از مرتبهٔ $O(K(n+m))$ و حافظهٔ سطرهای اصلاح‌شده حداکثر $O(\Delta m)$ است. محاسبات مبدأهای متفاوت مستقل و قابل موازی‌سازی‌اند.
 
 \paragraph{آزمون خطی دست‌یابی به مراکز هدف.}
-الگوریتم~\ref{cmp:alg:ch3-geometry-flow-attainability} از جریان تجمیع‌شدهٔ رابطه~\eqref{cmp:eq:ch3-geometry-aggregated-flow} استفاده می‌کند. همهٔ متغیرهای $p,x,g$ نامنفی‌اند؛ $p$ فقط برای ویژگی‌های موجود مبدأ، $x$ فقط برای نمونه‌های غیرمبدأ و $g$ فقط برای ویژگی‌های موجود نمونه‌های غیرمبدأ تعریف می‌شوند. در شبه‌کد، افزودن قیود به معنی ساخت دستگاه خطی است، نه انتساب مقدار عددی به متغیر مجهول. برای مراکز هدف، قید برابری برای تمام طبقه‌ها و برچسب‌ها به دستگاه افزوده می‌شود. از حلگر برنامه‌ریزی خطی با تابع هدف صفر برای آزمون امکان‌پذیری استفاده می‌کنیم.
+الگوریتم~\ref{cmp:alg:ch3-geometry-flow-attainability} از جریان تجمیع‌شدهٔ رابطه~\eqref{cmp:eq:ch3-geometry-aggregated-flow} استفاده می‌کند. همهٔ متغیرهای آغاز، $x$ و $g$ نامنفی‌اند؛ $\boldsymbol\pi_{s,\bot}$ فقط برای ویژگی‌های موجود مبدأ، $x$ فقط برای نمونه‌های غیرمبدأ و $g$ فقط برای ویژگی‌های موجود نمونه‌های غیرمبدأ تعریف می‌شوند. در شبه‌کد، افزودن قیود به معنی ساخت دستگاه خطی است، نه انتساب مقدار عددی به متغیر مجهول. برای مراکز هدف، قید برابری برای تمام طبقه‌ها و برچسب‌ها به دستگاه افزوده می‌شود. از حلگر برنامه‌ریزی خطی با تابع هدف صفر برای آزمون امکان‌پذیری استفاده می‌کنیم.
 
 \begin{algorithm}[!htbp]
 \caption{روند $\operatorname{FlowAttainability}$: آزمون خطی دست‌یابی و بازسازی سیاست رهاسازی‌شده}
 \label{cmp:alg:ch3-geometry-flow-attainability}
 \begin{algorithmic}[1]
-\REQUIRE $D,Y$؛ $N_b^{(\Delta)},\widetilde q_b$؛ $\boldsymbol\alpha^{(H)}$؛ مراکز هدف $\mathcal V^\star$
+\REQUIRE $D,Y$؛ $N_b^{(\Delta)},\widetilde q_b$؛ $\boldsymbol\alpha^{(H)}$؛ مراکز هدف $\mathcal V^{\mathrm{tar}}$
 \ENSURE وضعیت امکان‌پذیری و در صورت وجود، سیاست رهاسازی‌شده
 \STATE $\mathcal C\gets\varnothing$؛ مجموعهٔ قیود خطی
 \FOR{$s=1,\ldots,n$}
@@ -413,10 +394,10 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
     \FORALL{$i\ne s$ و $b\in A_{X_i}$}
         \STATE $(\mathcal J_{i,b}^{(s)},\bar q_b^{(s)})\gets\operatorname{VerticalRow}(i,b,s;N,\widetilde q,\mathcal C_s)$
     \ENDFOR
-    \STATE تعریف متغیرهای نامنفی $p_{s,b},x_{s,t}(i),g_{s,t}(i,b)$
-    \STATE افزودن $\sum_{b\in A_{X_s}}p_{s,b}=1$ به $\mathcal C$
+    \STATE تعریف متغیرهای نامنفی $[\boldsymbol\pi_{s,\bot}]_b,x_{s,t}(i),g_{s,t}(i,b)$
+    \STATE افزودن $\sum_{b\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_b=1$ به $\mathcal C$
     \FORALL{$j\ne s$}
-        \STATE افزودن $x_{s,1}(j)=\sum_{\substack{b\in A_{X_s}\\X_j\in N_b^{(\Delta)}(s)}}p_{s,b}\widetilde q_b(j\mid s)$
+        \STATE افزودن $x_{s,1}(j)=\sum_{\substack{b\in A_{X_s}\\X_j\in N_b^{(\Delta)}(s)}}[\boldsymbol\pi_{s,\bot}]_b\widetilde q_b(j\mid s)$
     \ENDFOR
     \FOR{$t=1,\ldots,H-1$}
         \FORALL{$i\ne s$}
@@ -429,13 +410,13 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
     \STATE $\mathscr Y_s\gets\sum_{t=1}^H\alpha_t^{(H)}\sum_{i\ne s}x_{s,t}(i)Y_{i,:}$ \COMMENT{عبارت خطی}
 \ENDFOR
 \FOR{$c=1,\ldots,K$}
-    \STATE افزودن $\sum_{s\in C_c}\mathscr Y_s=|C_c|\mathcal V_c^\star$ به $\mathcal C$
+    \STATE افزودن $\sum_{s\in C_c}\mathscr Y_s=|C_c|\mathcal V_c^{\mathrm{tar}}$ به $\mathcal C$
 \ENDFOR
-\STATE $(\mathrm{status},p,x,g)\gets\operatorname{SolveLP}(\min 0;\mathcal C)$
+\STATE $(\mathrm{status},\{\boldsymbol\pi_{s,\bot}\},x,g)\gets\operatorname{SolveLP}(\min 0;\mathcal C)$
 \IF{$\mathrm{status}\ne\mathrm{FEASIBLE}$}
     \STATE \textbf{بازگردان} $\mathrm{status}$ \COMMENT{ناسازگار یا نامعین}
 \ENDIF
-\STATE $\pi(b\mid s,\bot)\gets p_{s,b}$ برای تمام $s,b\in A_{X_s}$
+\STATE $\pi(b\mid s,\bot)\gets [\boldsymbol\pi_{s,\bot}]_b$ برای تمام $s,b\in A_{X_s}$
 \FORALL{$s,\ 1\le t<H,\ i\ne s,\ b\in A_{X_i}$}
     \STATE $\pi_{s,t}(b\mid i,a)\gets\begin{cases}g_{s,t}(i,b)/x_{s,t}(i)&x_{s,t}(i)>0,\\1/d_i&x_{s,t}(i)=0\end{cases}$ برای هر $a\in A_{X_i}$
 \ENDFOR
@@ -457,62 +438,27 @@ h_c(w)=\frac1{|C_c|}\sum_{s\in C_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G
 \label{app:geometry-margin-dual}
 
 \paragraph{مسئلهٔ مستقل.}
-برای هر $p_s\in\Delta_{d_s}$، کمینهٔ مؤلفه‌های $p_sQ_s$ با کمینهٔ $p_sQ_sw_s^\top$ روی $w_s\in\Delta_{K-1}$ برابر است؛ زیرا کمینهٔ تابع خطی روی سیمپلکس در یکی از رأس‌ها حاصل می‌شود. دو مجموعهٔ احتمال فشرده و محدب و عبارت حاصل دوخطی است. با دوگانگی قوی برنامه‌ریزی خطی، ترتیب بیشینه و کمینه قابل جابه‌جایی است؛ بیشینه‌گیری روی سیمپلکس آغاز نیز به بیشینه‌گیری روی ویژگی‌های موجود تقلیل می‌یابد. بدین‌ترتیب رابطه~\eqref{cmp:eq:ch3-geometry-individual-margin-dual} به دست می‌آید. برای هر دو شاهد مجاز اولیه و دوگان،
+برای هر $\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}$، کمینهٔ مؤلفه‌های $\boldsymbol\pi_{s,\bot} Q_s$ با کمینهٔ $\boldsymbol\pi_{s,\bot} Q_sw_s^\top$ روی $w_s\in\Delta_{K-1}$ برابر است؛ زیرا کمینهٔ تابع خطی روی سیمپلکس در یکی از رأس‌ها حاصل می‌شود. دو مجموعهٔ احتمال فشرده و محدب و عبارت حاصل دوخطی است. با دوگانگی قوی برنامه‌ریزی خطی، ترتیب بیشینه و کمینه قابل جابه‌جایی است؛ بیشینه‌گیری روی سیمپلکس آغاز نیز به بیشینه‌گیری روی ویژگی‌های موجود تقلیل می‌یابد. بدین‌ترتیب رابطه~\eqref{cmp:eq:ch3-geometry-individual-margin-dual} به دست می‌آید. برای هر دو شاهد مجاز اولیه و دوگان،
 \begin{equation}\label{app:eq:geometry-margin-independent-certificate}
-\min_{r\ne y_s}[p_sQ_s]_r
-\le\alpha_s^\star\le
+\min_{r\ne y_s}[\boldsymbol\pi_{s,\bot} Q_s]_r
+\le\alpha_s^{\mathrm{opt}}\le
 \max_{b\in A_{X_s}}[Q_sw_s^\top]_b.
 \end{equation}
 در حساب دقیق، منفی بودن کران بالا برای تشخیص اصلاح‌ناپذیری و مثبت بودن کران پایین برای تشخیص امکان تصمیم صحیح اکید کافی است. قرار گرفتن صفر در بازهٔ کران‌ها لزوماً به معنی صفر بودن بهینه نیست.
 
 \paragraph{مسئلهٔ هم‌مرکز.}
-برای استخراج رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-centered-dual}، لاگرانژ مسئلهٔ بیشینه‌سازی را با ضرایب نامنفی $w_{s,r}$ برای قیود $[p_sQ_s]_r-\alpha\ge0$ و ضرایب آزاد $\mu_c^{\mathrm{ctr}}$ برای قیود حفظ مجموع بازنمایی‌ها تشکیل می‌دهیم. با نگه داشتن قید سیمپلکس احتمال‌ها در دامنه، لاگرانژ برابر است با
+برای استخراج رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-centered-dual}، لاگرانژ مسئلهٔ بیشینه‌سازی را با ضرایب نامنفی $w_{s,r}$ برای قیود $[\boldsymbol\pi_{s,\bot} Q_s]_r-\alpha\ge0$ و ضرایب آزاد $\mu_c^{\mathrm{ctr}}$ برای قیود حفظ مجموع بازنمایی‌ها تشکیل می‌دهیم. با نگه داشتن قید سیمپلکس احتمال‌ها در دامنه، لاگرانژ برابر است با
 \begin{align*}
 &\alpha\left(1-\sum_s\sum_{r\ne y_s}w_{s,r}\right)
-+\sum_c |C_c|\mathcal V_c^\star{\mu_c^{\mathrm{ctr}}}^\top\\
-&\qquad+\sum_s p_s(Q_sw_s^\top-\mathsf U_s{\mu_{y_s}^{\mathrm{ctr}}}^\top).
++\sum_c |C_c|\mathcal V_c^{\mathrm{ref}}{\mu_c^{\mathrm{ctr}}}^\top\\
+&\qquad+\sum_s \boldsymbol\pi_{s,\bot}(Q_sw_s^\top-\mathsf U_s{\mu_{y_s}^{\mathrm{ctr}}}^\top).
 \end{align*}
-چون $\alpha$ آزاد است، متناهی بودن سوپریمم مستلزم مجموع واحد وزن‌های حاشیه است. بیشینهٔ جملهٔ مربوط به هر $p_s$ روی سیمپلکس آن در یک رأس حاصل می‌شود. با دوگانگی قوی و وجود جواب مجاز اولیه با بهینهٔ متناهی، کمینهٔ عبارت دوگان برابر بهینهٔ اولیه است. بردارهای $\mu_c^{\mathrm{ctr}}$ الزاماً یکتا نیستند: افزودن یک مضرب از بردار همه‌یک به هر $\mu_c^{\mathrm{ctr}}$، مقدار هدف دوگان را تغییر نمی‌دهد، زیرا سطرهای $\mathsf U_s$ و مراکز نرمال‌اند. می‌توان در پیاده‌سازی یکی از مؤلفه‌های قید مرکز هر طبقه را حذف کرد و ضریب متناظر را صفر گرفت.
+چون $\alpha$ آزاد است، متناهی بودن سوپریمم مستلزم مجموع واحد وزن‌های حاشیه است. بیشینهٔ جملهٔ مربوط به هر $\boldsymbol\pi_{s,\bot}$ روی سیمپلکس آن در یک رأس حاصل می‌شود. با دوگانگی قوی و وجود جواب مجاز اولیه با بهینهٔ متناهی، کمینهٔ عبارت دوگان برابر بهینهٔ اولیه است. بردارهای $\mu_c^{\mathrm{ctr}}$ الزاماً یکتا نیستند: افزودن یک مضرب از بردار همه‌یک به هر $\mu_c^{\mathrm{ctr}}$، مقدار هدف دوگان را تغییر نمی‌دهد، زیرا سطرهای $\mathsf U_s$ و مراکز نرمال‌اند. می‌توان در پیاده‌سازی یکی از مؤلفه‌های قید مرکز هر طبقه را حذف کرد و ضریب متناظر را صفر گرفت.
 
-در خانوادهٔ ثابت، بردار $p_s$ در هر گروه $G\in\mathcal G$ مشترک است. بنابراین ابتدا عبارت‌های خطی در این بردار را برای تمام نمونه‌های گروه جمع می‌کنیم و سپس روی سیمپلکس مشترک بیشینه می‌گیریم. این کار دقیقاً جملهٔ جایگزین رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term} را می‌دهد. بقیهٔ دوگان بدون تغییر باقی می‌ماند.
+در خانوادهٔ ثابت، بردار $\boldsymbol\pi_{s,\bot}$ در هر گروه $G\in\mathcal G$ مشترک است. بنابراین ابتدا عبارت‌های خطی در این بردار را برای تمام نمونه‌های گروه جمع می‌کنیم و سپس روی سیمپلکس مشترک بیشینه می‌گیریم. این کار دقیقاً جملهٔ جایگزین رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term} را می‌دهد. بقیهٔ دوگان بدون تغییر باقی می‌ماند.
 
 \paragraph{اعتبار عددی.}
 هر نقطهٔ مجاز دوگان یک کران بالای معتبر در حساب دقیق فراهم می‌کند؛ برای مسئلهٔ هم‌مرکز، کران بالای یک نیز از بقای میانگین حاشیه حاصل می‌شود. در مقابل، کران پایین از کمینهٔ حاشیهٔ یک آرایش واقعاً مجاز حاصل می‌شود. در مسئلهٔ هم‌مرکز، صرف کوچک بودن باقیماندهٔ قیود مرکز در محاسبات ممیز شناور، گواه مجاز بودن دقیق آرایش نیست. بنابراین باقیماندهٔ نرمال‌سازی، باقیماندهٔ قیود مرکز، شکاف اولیه--دوگان و عدم قطعیت علامت باید جداگانه ثبت شوند. بدون حساب دقیق یا کران معتبر خطای گردکردن، نتایج به‌عنوان گواه عددی با تلرانس مشخص گزارش می‌شوند، نه گواه حساب دقیق. این کنترل‌ها مستقل از موفقیت اسمی حلگر ضروری‌اند.
-
-\subsection{رابطهٔ قدر مطلق و کسری حاشیه با حفظ مراکز}
-\label{app:geometry-relative-margin-deficit}
-
-در تکمیل بحث حاشیهٔ امن دست‌یافتنی بخش~\ref{cmp:subsec:ch3-geometry-relative-margin}، با همان سیاست میانی و مراکز شاهد ثابت و برای سطح هدف $\alpha$، رابطهٔ زیر را بررسی می‌کنیم. هدف این تحلیل تکمیلی، نمایش ساختار جبری مسئله است، نه معرفی تابع زیان آموزشی جدید.
-
-با وزن‌های مثبت طبقه‌ها و $\sum_c\omega_c=1$، می‌توان اختلاف حاشیه‌ها با سطح مطلوب را به صورت زیر کمینه کرد:
-\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-absolute}
-F_\alpha=\sum_c\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}\sum_{r\ne c}|\widetilde m_{s,r}-\alpha|.
-\end{equation}
-از همانی $|x|=x+2\max(0,-x)$ و رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-normalized}، روی مجموعهٔ هم‌مرکز داریم:
-\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit}
-\begin{aligned}
-F_\alpha&=(K-1)(1-\alpha)+2L_\alpha,\\
-L_\alpha&=\sum_c\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}\sum_{r\ne c}\max(0,\alpha-\widetilde m_{s,r}).
-\end{aligned}
-\end{equation}
-بنابراین کمینه‌سازی مجموع قدر مطلق انحراف حاشیه‌ها از سطح هدف، با حفظ مراکز، دقیقاً معادل کمینه‌سازی کسری حاشیهٔ امن است. زیان صفر برای $L_\alpha$ معادل برقراری تمام قیود حاشیهٔ مطلوب است. این زیان مستقیماً بر نمونه‌هایی متمرکز می‌شود که حاشیهٔ کافی ندارند.
-
-در خانوادهٔ گره‌محور آزاد، با اجازهٔ احتمال صفر، مسئلهٔ اصلاح سیاست آغاز به برنامه‌ریزی خطی زیر تبدیل می‌شود:
-\begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit-LP}
-\begin{aligned}
-\min_{\{p_s\},\{t_{s,r}\}}\quad&
-\sum_c\frac{\omega_c}{|C_c|}\sum_{s\in C_c}\sum_{r\ne c}t_{s,r}\\
-\text{با قیود}\quad&
-t_{s,r}\ge\alpha-[p_sQ_s]_r,\quad t_{s,r}\ge0,\quad s\in C_c,\ r\ne c,\\
-&\sum_{s\in C_c}p_s\mathsf U_s=|C_c|\mathcal V_c^\star,\quad c=1,\ldots,K,\\
-&p_s\in\Delta_{d_s},\quad s=1,\ldots,n.
-\end{aligned}
-\end{equation}
-در خانوادهٔ ثابت ماتریسی با مجموعهٔ ویژگی‌های یکسان تمام نمونه‌ها، می‌توان $p_s$ را به یک بردار مشترک یا یک بردار مستقل برای هر طبقه مقید کرد؛ مسئله همچنان خطی است. با ماسک‌های متفاوت، نرمال‌سازی وابسته به نمونه این ساختار خطی را در حالت عمومی از بین می‌برد. در خانوادهٔ پارامتری عمومی، می‌توان از زیان لولایی مربعی $L_\alpha^{(2)}$ (جایگزینی هر جملهٔ $\max(0,\alpha-\widetilde m_{s,r})$ با مربع آن) و تحلیل مشتق‌پذیر پیوست هندسه استفاده کرد؛ این جایگزینی مجموعهٔ جواب‌های با زیان صفر را حفظ می‌کند، اما لزوماً کمینه‌ساز زیان غیرصفر را حفظ نمی‌کند. این صورت‌بندی تنها یک رابطهٔ تکمیلی برای تحلیل ظرفیت است و به‌عنوان تابع زیان تازه برای آموزش مدل پیشنهاد نمی‌شود.
-
-برای $\alpha_0\in[0,1]$، کمینهٔ $L_{\alpha_0}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-deficit-LP} صفر است اگر و تنها اگر $\alpha_0\le\alpha^\star_{\mathrm{relaxed}}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP}.
 
 \section{درجات آزادی و چندگانگی سیاست: تحلیل تکمیلی}
 \label{cmp:subsec:ch3-geometry-parametric-fibers}
@@ -531,18 +477,18 @@ t_{s,r}\ge\alpha-[p_sQ_s]_r,\quad t_{s,r}\ge0,\quad s\in C_c,\ r\ne c,\\
 
 برای سیاست مشترک، احتمال‌های آغاز از رابطه~\eqref{cmp:eq:ch3-fixed-policy-softmax} با محدودسازی به ویژگی‌های موجود نمونه حاصل می‌شوند:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-probs}
-p_{s,b}(\theta_\bot):=\pi(b\mid s,\bot;\theta_\bot)
+[\boldsymbol\pi_{s,\bot}]_b(\theta_\bot):=\pi(b\mid s,\bot;\theta_\bot)
 =\frac{\exp(z_{\bot,b}(X_s;\theta_\bot))}
 {\sum_{a\in A_{X_s}}\exp(z_{\bot,a}(X_s;\theta_\bot))},
 \qquad b\in A_{X_s}.
 \end{equation}
 برای خانوادهٔ طبقه‌محور، در گشت آموزشی از عضو متناظر با طبقهٔ واقعی مبدأ استفاده می‌شود؛ در صورت استقلال بلوک‌های پارامترهای طبقه‌ها، تحلیل به هر بلوک نیز اعمال می‌شود. در صورت اشتراک پارامتر میان طبقه‌ها، همهٔ بلوک‌های بازنمایی و مراکز باید هم‌زمان بررسی شوند.
 
-با ثابت بودن سیاست میانی، نقاط $u_{s,b}^{(H)}$ در رابطه~\eqref{cmp:eq:ch3-geometry-initial-feature-points} ثابت‌اند. اگر سطرهای ماتریس $\mathsf U_s\in\mathbb R^{d_s\times K}$ را به‌ترتیب ویژگی‌های موجود، همین نقاط قرار دهیم و $p_s$ را بردار سطری احتمال‌های آغاز بگیریم، مطابق رابطه~\eqref{cmp:eq:ch3-geometry-origin-representation} داریم:
+با ثابت بودن سیاست میانی، نقاط $u_{s,b}^{(H)}$ در رابطه~\eqref{cmp:eq:ch3-geometry-initial-feature-points} ثابت‌اند. اگر سطرهای ماتریس $\mathsf U_s\in\mathbb R^{d_s\times K}$ را به‌ترتیب ویژگی‌های موجود، همین نقاط قرار دهیم و $\boldsymbol\pi_{s,\bot}$ را بردار سطری احتمال‌های آغاز بگیریم، مطابق رابطه~\eqref{cmp:eq:ch3-geometry-origin-representation} داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-representation}
-\mathscr Y_s(\theta_\bot)=p_s(\theta_\bot)\mathsf U_s,
+\mathscr Y_s(\theta_\bot)=\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathsf U_s,
 \qquad
-\mathcal V_c(\theta_\bot)=\frac{1}{|C_c|}\sum_{s\in C_c}p_s(\theta_\bot)\mathsf U_s.
+\mathcal V_c(\theta_\bot)=\frac{1}{|C_c|}\sum_{s\in C_c}\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathsf U_s.
 \end{equation}
 هرچند بازنمایی نسبت به احتمال‌های آغاز خطی است، نگاشت پارامترها به احتمال‌ها عموماً غیرخطی است. به‌ویژه، اشتراک پارامترها و تفاوت مجموعه‌های $A_{X_s}$ مانع از آن می‌شوند که احتمال‌های آغاز نمونه‌ها را مستقل از یکدیگر تغییر دهیم. بنابراین جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، در حالت سیاست میانی ثابت، برای این خانوادهٔ مقید یک کران بیرونی است و لزوماً فضای دقیق مراکز دست‌یافتنی نیست. محدب بودن فضای جواب‌های خانوادهٔ گره‌محور آزاد نیز به خانوادهٔ پارامتری تعمیم داده نمی‌شود.
 
@@ -555,17 +501,17 @@ p_{s,b}(\theta_\bot):=\pi(b\mid s,\bot;\theta_\bot)
 \end{equation}
 دو نگاشت آخر خطی‌اند؛ نگاشت مراکز از بازنمایی‌ها همان رابطه~\eqref{cmp:eq:ch3-class-centers-matrix} است.
 
-فرض کنیم $\theta_\bot^\star$ پارامتر شاهد و $\mathscr Y^\star,\mathcal V^\star,\pi_\bot^\star$ خروجی‌های متناظر با آن باشند. مجموعه‌های پارامترهای هم‌سیاست، هم‌بازنمایی و هم‌مرکز را به‌ترتیب تعریف می‌کنیم:
+فرض کنیم $\theta_\bot^{\mathrm{ref}}$ پارامتر شاهد و $\mathscr Y^{\mathrm{ref}},\mathcal V^{\mathrm{ref}},\pi_\bot^{\mathrm{ref}}$ خروجی‌های متناظر با آن باشند. مجموعه‌های پارامترهای هم‌سیاست، هم‌بازنمایی و هم‌مرکز را به‌ترتیب تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-fiber-sets}
 \begin{aligned}
-\mathfrak F_\pi^\bot&=\{\theta_\bot:\pi_\bot(\theta_\bot)=\pi_\bot^\star\},\\
-\mathfrak F_{\mathscr Y}^\bot&=\{\theta_\bot:\mathscr Y(\theta_\bot)=\mathscr Y^\star\},\\
-\mathfrak F_{\mathcal V}^\bot&=\{\theta_\bot:\mathcal V(\theta_\bot)=\mathcal V^\star\}.
+\mathfrak F_\pi^\bot&=\{\theta_\bot:\pi_\bot(\theta_\bot)=\pi_\bot^{\mathrm{ref}}\},\\
+\mathfrak F_{\mathscr Y}^\bot&=\{\theta_\bot:\mathscr Y(\theta_\bot)=\mathscr Y^{\mathrm{ref}}\},\\
+\mathfrak F_{\mathcal V}^\bot&=\{\theta_\bot:\mathcal V(\theta_\bot)=\mathcal V^{\mathrm{ref}}\}.
 \end{aligned}
 \end{equation}
 وابستگی این مجموعه‌ها به نقطهٔ شاهد و پارامترهای ثابت میانی در نمادگذاری ضمنی است. مجموعهٔ آخر همتای پارامتری مجموعهٔ هم‌مرکز رابطه~\eqref{cmp:eq:ch3-fixed-center-fiber} با محدود کردن تغییرات به پارامترهای آغاز است. هر سه مجموعه ناتهی‌اند و
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-fiber-inclusion}
-\theta_\bot^\star\in\mathfrak F_\pi^\bot
+\theta_\bot^{\mathrm{ref}}\in\mathfrak F_\pi^\bot
 \subseteq\mathfrak F_{\mathscr Y}^\bot\subseteq\mathfrak F_{\mathcal V}^\bot.
 \end{equation}
 این شمول سراسری است؛ اما هیچ حکم عمومی دربارهٔ محدب بودن، اتصال‌پذیری یا تک‌عضوی بودن این مجموعه‌ها از آن نتیجه نمی‌شود.
@@ -573,11 +519,11 @@ p_{s,b}(\theta_\bot):=\pi(b\mid s,\bot;\theta_\bot)
 \paragraph{ژاکوبین نگاشت‌ها.}
 گرادیان هر امتیاز نسبت به $\theta_\bot$ را بردار ستونی می‌گیریم و برای خروجی‌ها نیز قرارداد برداری ستونی را به کار می‌بریم. با مشتق‌گیری از رابطه~\eqref{cmp:eq:ch3-geometry-parametric-start-probs} داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-prob-gradient}
-\nabla_{\theta_\bot}p_{s,b}=p_{s,b}\left(\nabla_{\theta_\bot}z_{\bot,b}(X_s;\theta_\bot)-\sum_{a\in A_{X_s}}p_{s,a}\nabla_{\theta_\bot}z_{\bot,a}(X_s;\theta_\bot)\right).
+\nabla_{\theta_\bot}[\boldsymbol\pi_{s,\bot}]_b=[\boldsymbol\pi_{s,\bot}]_b\left(\nabla_{\theta_\bot}z_{\bot,b}(X_s;\theta_\bot)-\sum_{a\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_a\nabla_{\theta_\bot}z_{\bot,a}(X_s;\theta_\bot)\right).
 \end{equation}
 با جایگذاری در مشتق رابطه~\eqref{cmp:eq:ch3-geometry-parametric-start-representation} به دست می‌آید:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-Jsample}
-\boxed{J_{\mathscr Y_s}=\sum_{b\in A_{X_s}}p_{s,b}
+\boxed{J_{\mathscr Y_s}=\sum_{b\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_b
 \bigl(u_{s,b}^{(H)}-\mathscr Y_s\bigr)^\top
 \bigl(\nabla_{\theta_\bot}z_{\bot,b}(X_s;\theta_\bot)\bigr)^\top.}
 \end{equation}
@@ -647,15 +593,15 @@ r_{\mathcal V}&\le\min\{r_{\mathscr Y},K(K-1)\}.
 \paragraph{از فضای پوچ تا مجموعه‌های دقیق هم‌ارزش.}
 صفر شدن مشتق در یک جهت لزوماً به معنی وجود مسیر غیرثابتی از جواب‌های دقیق نیست. برای مثال، نگاشت حقیقی $x\mapsto x^2$ در صفر مشتق صفر دارد، ولی پیش‌تصویر صفر تنها یک عضو دارد. بنابراین برای عبور از تحلیل خطی موضعی به مجموعهٔ دقیق جواب‌ها، به شرطی اضافی نیاز است.
 
-فرض کنیم رتبهٔ $J_{\mathscr Y}$ در یک همسایگی باز از $\theta_\bot^\star$ ثابت باشد. طبق قضیهٔ رتبهٔ ثابت، در یک همسایگی به‌اندازهٔ کافی کوچک، مجموعهٔ $\mathfrak F_{\mathscr Y}^\bot$ خمینه‌ای هموار از ردهٔ $C^1$ است، با
+فرض کنیم رتبهٔ $J_{\mathscr Y}$ در یک همسایگی باز از $\theta_\bot^{\mathrm{ref}}$ ثابت باشد. طبق قضیهٔ رتبهٔ ثابت، در یک همسایگی به‌اندازهٔ کافی کوچک، مجموعهٔ $\mathfrak F_{\mathscr Y}^\bot$ خمینه‌ای هموار از ردهٔ $C^1$ است، با
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-Y-fiber-dimension}
 \dim_{\mathrm{local}}\mathfrak F_{\mathscr Y}^\bot=|\theta_\bot|-r_{\mathscr Y},
 \qquad
-T_{\theta_\bot^\star}\mathfrak F_{\mathscr Y}^\bot=\ker J_{\mathscr Y}(\theta_\bot^\star).
+T_{\theta_\bot^{\mathrm{ref}}}\mathfrak F_{\mathscr Y}^\bot=\ker J_{\mathscr Y}(\theta_\bot^{\mathrm{ref}}).
 \end{equation}
 اگر در نقطهٔ شاهد $r_\pi>r_{\mathscr Y}$ باشد، بنا بر رابطه~\eqref{cmp:eq:ch3-geometry-parametric-freedom-decomposition} بردار $v$ وجود دارد که $J_{\mathscr Y}v=0$ ولی $J_\pi v\ne0$. چون $v$ در فضای مماس خمینه است، مسیری مشتق‌پذیر $\theta_\bot(t)$ بر روی آن وجود دارد که در $t=0$ از نقطهٔ شاهد می‌گذرد و مشتق آن $v$ است. در یک بازهٔ باز کوچک حول صفر داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-exact-Y-path}
-\mathscr Y(\theta_\bot(t))=\mathscr Y^\star,
+\mathscr Y(\theta_\bot(t))=\mathscr Y^{\mathrm{ref}},
 \qquad
 \left.\frac{\mathrm d\pi_\bot(\theta_\bot(t))}{\mathrm dt}\right|_{t=0}=J_\pi v\ne0.
 \end{equation}
@@ -665,11 +611,11 @@ T_{\theta_\bot^\star}\mathfrak F_{\mathscr Y}^\bot=\ker J_{\mathscr Y}(\theta_\b
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-V-fiber-dimension}
 \dim_{\mathrm{local}}\mathfrak F_{\mathcal V}^\bot=|\theta_\bot|-r_{\mathcal V},
 \qquad
-T_{\theta_\bot^\star}\mathfrak F_{\mathcal V}^\bot=\ker J_{\mathcal V}(\theta_\bot^\star).
+T_{\theta_\bot^{\mathrm{ref}}}\mathfrak F_{\mathcal V}^\bot=\ker J_{\mathcal V}(\theta_\bot^{\mathrm{ref}}).
 \end{equation}
 اگر در نقطهٔ شاهد $r_{\mathscr Y}>r_{\mathcal V}$ باشد، برداری $v$ با $J_{\mathcal V}v=0$ و $J_{\mathscr Y}v\ne0$ وجود دارد و روی خمینهٔ هم‌مرکز مسیری خواهیم داشت که
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-exact-V-path}
-\mathcal V(\theta_\bot(t))=\mathcal V^\star,
+\mathcal V(\theta_\bot(t))=\mathcal V^{\mathrm{ref}},
 \qquad
 \left.\frac{\mathrm d\operatorname{vec}(\mathscr Y(\theta_\bot(t)))}{\mathrm dt}\right|_{t=0}=J_{\mathscr Y}v\ne0.
 \end{equation}
@@ -691,7 +637,7 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 
 شرط کافی قوی‌تری برای یکتایی خود پارامترهای آغاز عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-rank-unique}
-\operatorname{rank}J_{\mathcal V}(\theta_\bot^\star)=|\theta_\bot|.
+\operatorname{rank}J_{\mathcal V}(\theta_\bot^{\mathrm{ref}})=|\theta_\bot|.
 \end{equation}
 در این صورت می‌توان $|\theta_\bot|$ مؤلفهٔ خروجی را با ژاکوبین مربعی وارون‌پذیر انتخاب کرد؛ قضیهٔ تابع معکوس برای این زیرنگاشت، یک‌به‌یک بودن نگاشت کامل مراکز را در همسایگی نقطهٔ شاهد نتیجه می‌دهد. شرط لازم برای رتبهٔ ستونی کامل، $|\theta_\bot|\le K(K-1)$ است. در حضور ناوردایی پارامترسازی (مانند انتقال هم‌زمان همهٔ امتیازهای یک سطر)، باید ابتدا افزونگی را با یک قرارداد شناسایی مناسب حذف کرد؛ رتبهٔ کامل در فضای خام الزاماً امکان‌پذیر نیست. برای نگاشت بازنمایی و سیاست نیز استدلال رتبهٔ ستونی کامل به‌طور مشابه برقرار است.
 
@@ -704,42 +650,42 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 \paragraph{حالت خاص سیاست ثابت ماتریسی: یکتایی و چندگانگی سراسری.}
 برای شناخت دقیق‌تر شرایط یکتایی، خانوادهٔ ثابت ماتریسی رابطه~\eqref{cmp:eq:ch3-fixed-policy-matrix} را با تثبیت سیاست میانی بررسی می‌کنیم. ابتدا حالت طبقه‌محور با سطر آغاز مستقل برای هر طبقه و بدون ویژگی ناموجود را در نظر می‌گیریم. تعداد امتیازهای آغاز هر طبقه $d$ است و به دلیل ناوردایی نرمال‌سازی با بیشینهٔ هموار نسبت به جمع یک ثابت، تعداد درجات آزادی مؤثر آن $d-1$ است. تعداد طبقه‌ها $K$ لزوماً برابر $d$ نیست.
 
-چون همهٔ نمونه‌ها مجموعهٔ یکسانی از ویژگی‌ها دارند، بردار احتمال آغاز $p^{(c)}\in\operatorname{relint}(\Delta_d)$ در تمام نمونه‌های طبقهٔ $c$ یکسان است. با ترتیب ثابت ویژگی‌ها، تعریف می‌کنیم:
+چون همهٔ نمونه‌ها مجموعهٔ یکسانی از ویژگی‌ها دارند، بردار احتمال آغاز $\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d)$ در تمام نمونه‌های طبقهٔ $c$ یکسان است. با ترتیب ثابت ویژگی‌ها، تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-average-U}
 \overline{\mathsf U}_c:=\frac{1}{|C_c|}\sum_{s\in C_c}\mathsf U_s,\qquad
-\mathcal V_c=p^{(c)}\overline{\mathsf U}_c.
+\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c.
 \end{equation}
-در خانوادهٔ طبقه‌محور، $\mathsf U_s$ با استفاده از سیاست میانی همان طبقه ساخته می‌شود. برای یک مرکز دست‌یافتنی $\mathcal V_c^\star$، مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ آن برابر است با
+در خانوادهٔ طبقه‌محور، $\mathsf U_s$ با استفاده از سیاست میانی همان طبقه ساخته می‌شود. برای یک مرکز دست‌یافتنی $\mathcal V_c^{\mathrm{ref}}$، مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ آن برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-fiber}
-\{p^{(c)}\in\operatorname{relint}(\Delta_d):p^{(c)}\overline{\mathsf U}_c=\mathcal V_c^\star\}.
+\{\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d):\boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c=\mathcal V_c^{\mathrm{ref}}\}.
 \end{equation}
-این مجموعه محدب است. چون $\overline{\mathsf U}_c\mathbf1_K=\mathbf1_d$، شرط $\delta p^{(c)}\overline{\mathsf U}_c=0$ نرمال ماندن احتمال‌ها را نیز نتیجه می‌دهد. برای شاهد اکیداً مثبت، حرکت‌های کافی کوچک در تمام جهت‌های پوچ ممکن‌اند؛ بنابراین بعد آفین مجموعهٔ جواب‌ها دقیقاً برابر است با
+این مجموعه محدب است. چون $\overline{\mathsf U}_c\mathbf1_K=\mathbf1_d$، شرط $\delta \boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c=0$ نرمال ماندن احتمال‌ها را نیز نتیجه می‌دهد. برای شاهد اکیداً مثبت، حرکت‌های کافی کوچک در تمام جهت‌های پوچ ممکن‌اند؛ بنابراین بعد آفین مجموعهٔ جواب‌ها دقیقاً برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-dim}
 \boxed{d-\operatorname{rank}(\overline{\mathsf U}_c).}
 \end{equation}
 از این رابطه سه نتیجه حاصل می‌شود: اگر $d>K$ باشد، به دلیل $\operatorname{rank}(\overline{\mathsf U}_c)\le K$، چندگانگی احتمال‌های آغاز تضمین می‌شود؛ اگر $d\le K$ باشد، شرط لازم و کافی یکتایی برای هر شاهد اکیداً مثبت، رتبهٔ سطری کامل $\operatorname{rank}(\overline{\mathsf U}_c)=d$ است. در حالت خاص $d=K$ و رتبهٔ کامل، احتمال آغاز یکتا به شکل
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-inverse}
-p^{(c)}=\mathcal V_c^\star\overline{\mathsf U}_c^{-1}
+\boldsymbol\pi_\bot^{(c)}=\mathcal V_c^{\mathrm{ref}}\overline{\mathsf U}_c^{-1}
 \end{equation}
 به دست می‌آید. این یکتایی سراسری و در فضای احتمال‌هاست، نه در فضای امتیازهای خام. برای هدفی که دست‌یافتنی بودن آن معلوم نیست، باید اعتبار بردار حاصل از وارون‌سازی نیز بررسی شود.
 
-برای حفظ تمام بازنمایی‌های طبقه، ماتریس‌ها را به‌صورت افقی کنار هم قرار می‌دهیم: $\mathsf U_c^{\mathrm{cat}}=[\mathsf U_s]_{s\in C_c}\in\mathbb R^{d\times (K|C_c|)}$. شرط حفظ تمام بازنمایی‌ها $\delta p^{(c)}\mathsf U_c^{\mathrm{cat}}=0$ است و بعد مجموعهٔ احتمال‌های هم‌بازنمایی برابر $d-\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})$ خواهد بود. از آنجا که $\overline{\mathsf U}_c$ ترکیبی خطی از بلوک‌های $\mathsf U_c^{\mathrm{cat}}$ است، اختلاف $\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})-\operatorname{rank}(\overline{\mathsf U}_c)$ دقیقاً بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در این حالت است. بنابراین حتی در صورت چندگانگی سیاست‌های هم‌مرکز، امکان تغییر هندسه به اختلاف این دو رتبه بستگی دارد.
+برای حفظ تمام بازنمایی‌های طبقه، ماتریس‌ها را به‌صورت افقی کنار هم قرار می‌دهیم: $\mathsf U_c^{\mathrm{cat}}=[\mathsf U_s]_{s\in C_c}\in\mathbb R^{d\times (K|C_c|)}$. شرط حفظ تمام بازنمایی‌ها $\delta \boldsymbol\pi_\bot^{(c)}\mathsf U_c^{\mathrm{cat}}=0$ است و بعد مجموعهٔ احتمال‌های هم‌بازنمایی برابر $d-\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})$ خواهد بود. از آنجا که $\overline{\mathsf U}_c$ ترکیبی خطی از بلوک‌های $\mathsf U_c^{\mathrm{cat}}$ است، اختلاف $\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})-\operatorname{rank}(\overline{\mathsf U}_c)$ دقیقاً بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در این حالت است. بنابراین حتی در صورت چندگانگی سیاست‌های هم‌مرکز، امکان تغییر هندسه به اختلاف این دو رتبه بستگی دارد.
 
-اگر سیاست ثابت میان همهٔ طبقه‌ها مشترک باشد، یک بردار احتمال آغاز مشترک داریم؛ شرط حفظ همهٔ مراکز به‌صورت دستگاه خطی با ماتریس افقی $[\overline U_1,\ldots,\overline U_K]$ نوشته می‌شود. در این حالت نیز یکتایی معادل رتبهٔ سطری کامل این ماتریس (برای شاهد مثبت) است، اما شرط $d>K$ به‌تنهایی برای چندگانگی کافی نیست، زیرا قیدهای همهٔ مراکز بر همان بردار احتمال مشترک اعمال می‌شوند.
+اگر سیاست ثابت میان همهٔ طبقه‌ها مشترک باشد، یک بردار احتمال آغاز مشترک داریم؛ شرط حفظ همهٔ مراکز به‌صورت دستگاه خطی با ماتریس افقی $[\overline{\mathsf U}_1,\ldots,\overline{\mathsf U}_K]$ نوشته می‌شود. در این حالت نیز یکتایی معادل رتبهٔ سطری کامل این ماتریس (برای شاهد مثبت) است، اما شرط $d>K$ به‌تنهایی برای چندگانگی کافی نیست، زیرا قیدهای همهٔ مراکز بر همان بردار احتمال مشترک اعمال می‌شوند.
 
 \paragraph{بعد مجموعهٔ هم‌بازنمایی یک نمونه و کران سیاست مشترک.}
 از $\mathsf U_s\mathbf1_K=\mathbf1_{d_s}$ نتیجه می‌شود که فضای پوچ چپ $\mathsf U_s$ در فضای جهت‌های سیمپلکس احتمال آغاز قرار دارد. با قضیهٔ رتبه و پوچی بعد آن $d_s-\operatorname{rank}(\mathsf U_s)$ است. چون شاهد اکیداً مثبت است، حرکت کافی کوچک در هر جهت این فضا در هر دو سو مجاز است؛ پس همین بعد، بعد آفین مجموعهٔ هم‌بازنمایی است. سطرهای $\mathsf U_s$ در ابرصفحهٔ مجموع واحد واقع‌اند، بنابراین بعد آفین پوش محدب آن‌ها یک واحد کمتر از رتبهٔ سطری است. این دو مشاهده رابطه~\eqref{cmp:eq:ch3-geometry-sample-start-null-dim} را نتیجه می‌دهند.
 
-در سیاست مشترک با ماسک یکسان، ماتریس $[\overline U_1,\ldots,\overline U_K]$ دارای $K^2$ ستون است. مجموع ستون‌های هر بلوک، بردار همه‌یک یکسان است؛ پس $K-1$ رابطهٔ خطی مستقل میان ستون‌ها برقرار است و رتبه حداکثر $K^2-K+1$ است. بعد مجموعهٔ هم‌مرکز با شاهد مثبت برابر شمار سطرها منهای رتبه است؛ بنابراین رابطه~\eqref{cmp:eq:ch3-geometry-fixed-shared-freedom-bound} به دست می‌آید. اگر ماسک یکسان ولی شامل ویژگی‌های ناموجود باشد، شمار سطرها همان شمار ویژگی‌های مشترک موجود است، نه شمار اسمی ستون‌ها.
+در سیاست مشترک با ماسک یکسان، ماتریس $[\overline{\mathsf U}_1,\ldots,\overline{\mathsf U}_K]$ دارای $K^2$ ستون است. مجموع ستون‌های هر بلوک، بردار همه‌یک یکسان است؛ پس $K-1$ رابطهٔ خطی مستقل میان ستون‌ها برقرار است و رتبه حداکثر $K^2-K+1$ است. بعد مجموعهٔ هم‌مرکز با شاهد مثبت برابر شمار سطرها منهای رتبه است؛ بنابراین رابطه~\eqref{cmp:eq:ch3-geometry-fixed-shared-freedom-bound} به دست می‌آید. اگر ماسک یکسان ولی شامل ویژگی‌های ناموجود باشد، شمار سطرها همان شمار ویژگی‌های مشترک موجود است، نه شمار اسمی ستون‌ها.
 
 \paragraph{اثر ماسک در سیاست ثابت.}
 اگر نمونه‌ها مجموعه‌های متفاوتی از ویژگی‌ها داشته باشند، حتی با امتیازهای ثابت مشترک، احتمال‌های نرمال‌شدهٔ آغاز میان نمونه‌ها یکسان نیستند. برای یک عضو ثابت خانواده، $p$ را بردار احتمال‌های مثبت نرمال‌شده روی اجتماع ویژگی‌های مورد استفادهٔ آن عضو می‌گیریم؛ بُعد این بردار را در این بند با $d'$ نشان می‌دهیم. در سیاست طبقه‌محور می‌توان آن را فقط روی اجتماع ویژگی‌های اعضای همان طبقه تعریف کرد. در این صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-masked-start}
 \mathscr Y_s(p)=\frac{\sum_{b\in A_{X_s}}p_b u_{s,b}^{(H)}}{\sum_{b\in A_{X_s}}p_b}.
 \end{equation}
-برای حفظ بازنمایی معلوم $\mathscr Y_s^\star$، با ضرب در مخرج مثبت، رابطهٔ خطی زیر حاصل می‌شود:
+برای حفظ بازنمایی معلوم $\mathscr Y_s^{\mathrm{ref}}$، با ضرب در مخرج مثبت، رابطهٔ خطی زیر حاصل می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-masked-representation-fiber}
-\sum_{b\in A_{X_s}}p_b\bigl(u_{s,b}^{(H)}-\mathscr Y_s^\star\bigr)=0.
+\sum_{b\in A_{X_s}}p_b\bigl(u_{s,b}^{(H)}-\mathscr Y_s^{\mathrm{ref}}\bigr)=0.
 \end{equation}
 با کنار هم قرار دادن این قیود برای همهٔ نمونه‌های مربوط، دستگاه $Mp^\top=0$ به دست می‌آید. با توجه به وجود شاهد مثبت و قید $p\mathbf1_{d'}=1$، مجموعهٔ جواب‌ها در فضای $p$ محدب است و بعد آفین آن برابر $d'-1-\operatorname{rank}(M)$ است. قید نرمال بودن از سطرهای $M$ مستقل است، زیرا یک شاهد در فضای پوچ $M$ وجود دارد که مجموع مؤلفه‌های آن یک است. توجه شود که در حضور ماسک‌ها، تغییر $p$ لزوماً به تغییر سیاست مؤثر روی دادهٔ مرجع نمی‌انجامد (برای مثال اگر گروه‌هایی از ویژگی‌ها هرگز در یک نمونه با هم ظاهر نشوند، مقیاس نسبی آن گروه‌ها ممکن است قابل شناسایی نباشد). بنابراین این بعد را نباید بدون بررسی افزونگی، بعد فضای سیاست‌های مؤثر دانست.
 
@@ -763,14 +709,14 @@ p^{(c)}=\mathcal V_c^\star\overline{\mathsf U}_c^{-1}
 از چندوجهی $\mathcal P_s$ در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، برای یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای خطی جهت‌های بالقوه را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-direction-space}
 E_s=\operatorname{span}\{u_{s,b}^{(H)}-u_{s,b_0}^{(H)}:b\in A_{X_s}\},
-\quad r_s=\dim E_s=\dim\operatorname{aff}(\mathcal P_s).
+\quad r_s^{\mathrm{rep}}=\dim E_s=\dim\operatorname{aff}(\mathcal P_s).
 \end{equation}
-انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_s\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
+انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_s^{\mathrm{rep}}\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-rank-bound}
 \operatorname{Im}J_{\mathscr Y}\subseteq\prod_{s=1}^n E_s,\qquad
-r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s\}.
+r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s^{\mathrm{rep}}\}.
 \end{equation}
-با استفاده از جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، بعد آفین فضای مراکز هر طبقه در خانوادهٔ گره‌محور آزاد برابر است با $r_c:=\dim(\sum_{s\in C_c}E_s)$. چون عملگر میانگین‌گیری در هر طبقه تصویر $\prod_{s\in C_c}E_s$ را روی همین مجموع خطی می‌فرستد، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_c\}$.
+با استفاده از جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، بعد آفین فضای مراکز هر طبقه در خانوادهٔ گره‌محور آزاد برابر است با $r_c^{\mathrm{ctr}}:=\dim(\sum_{s\in C_c}E_s)$. چون عملگر میانگین‌گیری در هر طبقه تصویر $\prod_{s\in C_c}E_s$ را روی همین مجموع خطی می‌فرستد، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_c^{\mathrm{ctr}}\}$.
 
 فضای بالقوهٔ جهت‌های حافظ مراکز را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
@@ -778,19 +724,19 @@ r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s\}.
 \end{equation}
 بر اساس قضیهٔ رتبه و پوچی برای محدودسازی $\mathsf A$ به حاصل‌ضرب فضاها،
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-dim}
-\dim\mathcal E=\sum_{s=1}^n r_s-\sum_{c=1}^K r_c,\qquad
+\dim\mathcal E=\sum_{s=1}^n r_s^{\mathrm{rep}}-\sum_{c=1}^K r_c^{\mathrm{ctr}},\qquad
 \mathcal T_{\mathscr Y}\subseteq\mathcal E.
 \end{equation}
 ازاین‌رو اختلاف ابعاد
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-gap}
 \dim\mathcal E-\dim\mathcal T_{\mathscr Y}
-=\sum_s r_s-\sum_c r_c-r_{\mathscr Y}+r_{\mathcal V}\ge0
+=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}}-r_{\mathscr Y}+r_{\mathcal V}\ge0
 \end{equation}
 شمار جهت‌های بالقوهٔ حافظ مراکز را که به‌صورت مستقل در مرتبهٔ اول توسط خانوادهٔ پارامتری قابل ایجاد نیستند، مشخص می‌کند. این مقدار یک اختلاف بعد است، نه فاصلهٔ متریکی یا کران خطای تراکم. تمامی رتبه‌ها و فضاهای بالا به داده و سیاست میانی ثابت وابسته‌اند.
 
 اگر شرط
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-saturation}
-r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s-\sum_c r_c
+r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}}
 \end{equation}
 برقرار باشد، به دلیل شمول و برابری ابعاد، $\mathcal T_{\mathscr Y}=\mathcal E$. این شرط را در این تحلیل اشباع ظرفیت هندسی حافظ مراکز می‌نامیم. اشباع فقط به فضای جهت‌های حافظ مراکز مربوط است و لزوماً مستلزم بیشینه بودن رتبهٔ ژاکوبین بازنمایی در همهٔ جهت‌ها نیست. شرط فوق قابل آزمون است؛ تحقق آن برای خانواده‌های پارامتری دلخواه یا نقاط حاصل از آموزش تضمین نشده است.
 
@@ -801,7 +747,7 @@ r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s-\sum_c r_c
 \le r_\pi-r_{\mathcal V}
 \le|\theta_\bot|-r_{\mathcal V}.
 \end{equation}
-به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_s=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_c=K-1$ خواهد بود. در نتیجه
+به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_s^{\mathrm{rep}}=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_c^{\mathrm{ctr}}=K-1$ خواهد بود. در نتیجه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-base-dimension}
 \dim\mathcal E=(n-K)(K-1).
 \end{equation}
@@ -809,197 +755,15 @@ r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s-\sum_c r_c
 
 برای نمونهٔ صرفاً نظری، اگر $n=300$، $K=3$ و $d=10$ باشند و تمام چندوجهی‌ها بعد آفین کامل داشته باشند، ظرفیت بالقوهٔ هندسی حافظ مراکز برابر $594$ است، درحالی‌که کل درجات آزادی مؤثر سیاست آغاز ثابت طبقه‌محور حداکثر $27$ است؛ حتی پیش از اعمال قید حفظ مراکز، اشباع ناممکن است. این مثال از شمار ابعاد به دست آمده و اندازه‌گیری رتبه‌های واقعی آزمایش فصل چهارم نیست. برای یک معماری با شمار ثابت پارامترهای آغاز، در صورت رشد تعداد نمونه‌ها و تداوم فرض بعد کامل، اشباع نهایتاً ناممکن خواهد شد. در داده‌های دارای چندوجهی‌های کم‌بعد، باید بعد واقعی $\mathcal E$ را محاسبه کرد.
 
-\subsection{اهداف محدب و هندسهٔ هم‌مرکز}
-\label{app:geometry-convex-center-objectives}
-
-\paragraph{جمع‌بندی و زمینهٔ بهینه‌سازی هندسی.}
-نتایج بالا نشان می‌دهند که بسته به خانوادهٔ سیاست، داده و نقطهٔ شاهد، هم یکتایی و هم چندگانگی واقعی سیاست‌ها یا آرایش‌های هندسی ممکن‌اند. در حالت عمومی، شمول هسته‌ها و اختلاف رتبه‌ها اطلاعات مرتبهٔ اول را به دست می‌دهند؛ برای عبور به مسیرهای دقیق، شرط رتبهٔ ثابت یا استدلال دیگری دربارهٔ مجموعهٔ جواب‌ها ضروری است. در حالت خاص سیاست ثابت بدون ماسک، ساختار خطی امکان نتیجه‌گیری سراسری را نیز فراهم می‌آورد.
-
-اگر تابع هدف آموزش صرفاً به بازنمایی‌ها و مراکز وابسته باشد و جمله‌ای وابسته به خود پارامترها یا سیاست نداشته باشد، روی مسیر هم‌بازنمایی مقدار آن ثابت خواهد ماند. اگر نقطهٔ شاهد کمینهٔ محلی چنین تابعی باشد، نقاط کافی نزدیک و هم‌ارزش در همان همسایگی نیز کمینهٔ محلی‌اند؛ زیرا هر یک همسایگی کوچکی درون همسایگی کمینهٔ اولیه دارند. البته وجود این نقاط، فرار از کمینهٔ محلی یا بهبود زیان را تضمین نمی‌کند. برای چنین نتیجه‌ای باید رفتار تابع هدف در جهت‌های دیگر، از جمله جهت تغییر سیاست میانی، جداگانه بررسی شود.
-
-از سوی دیگر، وجود مسیر هم‌مرکز با بازنمایی‌های متغیر، صرفاً امکان تغییر هندسه را اثبات می‌کند. برای معیار هندسی $f$، با قرارداد مطلوب بودن مقدار کمتر، می‌توان مسئلهٔ زیر را مطرح کرد:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-center-constrained-objective}
-\inf_{\theta_\bot\in\mathfrak F_{\mathcal V}^\bot}
- f\bigl(\mathscr Y(\theta_\bot),\mathcal V^\star\bigr).
-\end{equation}
-وجود شاهد تضمین می‌کند این اینفیمم از مقدار هدف در نقطهٔ شاهد بیشتر نیست؛ اما بهبود اکید، تحقق اینفیمم و محدب بودن مسئله در پارامترهای مشترک به‌طور کلی تضمین نمی‌شوند. در ادامه شرایط نظری بهبود معیار تراکم بررسی می‌شوند؛ این تحلیل مستلزم تعریف الگوریتم اصلاح سیاست نیست.
-
-\paragraph{بهبود تراکم با حفظ دقیق مراکز.}
-اکنون مسئلهٔ رابطه~\eqref{cmp:eq:ch3-geometry-parametric-center-constrained-objective} را برای معیارهای تراکم مرکزی معرفی‌شده در رابطه‌های~\eqref{cmp:eq:ch3-compactness-general} و~\eqref{cmp:eq:ch3-compactness-general-weighted} بررسی می‌کنیم. در این تحلیل $\psi\in\{\mathrm{KL},\mathrm{JS}\}$ است؛ منظور از سنجهٔ دوم خود واگرایی جنسن--شنون، نه جذر آن، و جهت KL از بازنمایی به مرکز است. وزن‌های طبقه‌ها ثابت و مثبت‌اند. در تمام روابط این بند، تابع هدف حتی خارج از مجموعهٔ هم‌مرکز نسبت به مراکز شاهد ثابت تعریف می‌شود:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-fixed-center-R}
-R_\psi(\mathscr Y;\mathcal V^\star)
-=\sum_{c=1}^K\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}d_\psi(\mathscr Y_s,\mathcal V_c^\star).
-\end{equation}
-روی مجموعهٔ هم‌مرکز، این تابع دقیقاً همان معیار تراکم مرکزی فصل است. مشتق آن در جهت مماس نیز با مشتق معیار با مراکز متغیر یکسان است، زیرا مشتق مراکز در چنین جهتی صفر است.
-
-برای هر نمونه، تکیه‌گاه ثابت $S_s^{\rm lab}:=\bigcup_{b\in A_{X_s}}\operatorname{supp}(u_{s,b}^{(H)})$ را در نظر می‌گیریم. در این بند، این نماد مجموعه‌ای از اندیس‌های برچسب است و با فضای حالت کاهش‌یافتهٔ $\mathcal S_s$ تفاوت دارد. به دلیل مثبت بودن احتمال‌های آغاز با امتیازهای متناهی، بازنمایی هر نمونه روی این تکیه‌گاه اکیداً مثبت و در خارج از آن صفر است. مرکز شاهد طبقه روی اجتماع تکیه‌گاه‌های اعضای آن طبقه مثبت است. ازاین‌رو مشتق‌گیری فقط نسبت به مؤلفه‌های $u\in S_s^{\rm lab}$ انجام می‌شود؛ مؤلفه‌های ساختاراً صفر در بردار گرادیان مورد استفاده در جهت‌های دست‌یافتنی، صفر قرار داده می‌شوند. این قرارداد به معنی مشتق‌پذیری واگرایی نسبت به خروج از یک وجه سیمپلکس نیست.
-
-برای اختصار در فرمول مشتق‌ها، $x=\mathscr Y_s$ و $q=\mathcal V_c^\star$ را می‌گیریم، که $s\in C_c$. داریم:
-\begin{equation}\label{cmp:eq:ch3-geometry-R-coordinate-gradient}
-\begin{aligned}
-\frac{\partial D_{\rm KL}(x\|q)}{\partial x_u}
-&=1+\log\frac{x_u}{q_u},\\
-\frac{\partial\operatorname{JSD}(x,q)}{\partial x_u}
-&=\frac12\log\frac{2x_u}{x_u+q_u}.
-\end{aligned}
-\end{equation}
-مشتق‌های متقاطع صفر و درایه‌های قطری هسین برابرند با
-\begin{equation}\label{cmp:eq:ch3-geometry-R-coordinate-hessian}
-\begin{aligned}
-\frac{\partial^2 D_{\rm KL}(x\|q)}{\partial x_u^2}
-&=\frac1{x_u},\\
-\frac{\partial^2\operatorname{JSD}(x,q)}{\partial x_u^2}
-&=\frac{q_u}{2x_u(x_u+q_u)}.
-\end{aligned}
-\end{equation}
-هر دو در مؤلفه‌های فعال مثبت‌اند. در نتیجه این دو واگرایی نسبت به بازنمایی، با مرکز ثابت، روی وجه مجاز اکیداً محدب‌اند. این خاصیت با امتداد پیوستهٔ جمله‌های آنتروپی در صفر به وجه بسته نیز برقرار است: هر جملهٔ تک‌متغیره روی بازهٔ مثبت اکیداً محدب و در صفر پیوسته است و هر دو نقطهٔ متمایز دست‌کم در یک مؤلفه تفاوت دارند. بنابراین $R_\psi$ با وزن‌های مثبت روی حاصل‌ضرب وجوه مجاز اکیداً محدب است. این نتیجه برای جذر JSD یا وزن صفر طبقه به همان صورت ادعا نمی‌شود و نیز محدب بودن ترکیب آن با نگاشت پارامتری سیاست را نتیجه نمی‌دهد.
-
-\paragraph{شرط لازم و کافی وجود جهت کاهشی مرتبهٔ اول.}
-تمام ژاکوبین‌ها در نقطهٔ شاهد $\theta_\bot^\star$ ارزیابی می‌شوند، مگر آنکه خلاف آن تصریح شود. گرادیان ستونی معیار نسبت به بازنمایی‌های برداری‌شده را با $g_\psi$ و گرادیان آن نسبت به پارامترهای آغاز را با $g_\theta=J_{\mathscr Y}^{\top}g_\psi$ نشان می‌دهیم. در این قرارداد، فرافکن متعامد روی فضای پوچ ژاکوبین مراکز، همتای فرافکن رابطه~\eqref{cmp:eq:ch3-fixed-center-projection}، برابر است با
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-center-projector}
-\Pi_{\mathcal V}
-=I_{|\theta_\bot|}-J_{\mathcal V}^{\dagger}J_{\mathcal V}.
-\end{equation}
-در اینجا $\dagger$ وارون مور--پنروز است و برداری‌سازی مراکز با ژاکوبین قبلی سازگار است. جهت $v=-\Pi_{\mathcal V}g_\theta$ دارای خواص زیر است:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-descent}
-J_{\mathcal V}v=0,\qquad
-g_\theta^\top v=-\|\Pi_{\mathcal V}g_\theta\|_2^2.
-\end{equation}
-به علاوه، برای هر $v\in\ker J_{\mathcal V}$ داریم $g_\theta^\top v=(\Pi_{\mathcal V}g_\theta)^\top v$. بنابراین
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-descent-iff}
-\exists v\in\ker J_{\mathcal V}:\ g_\theta^\top v<0
-\quad\Longleftrightarrow\quad
-\Pi_{\mathcal V}g_\theta\ne0.
-\end{equation}
-جهت فرافکنی‌شده در صورت ناصفر بودن، پس از نرمال‌سازی، بیشترین کاهش مشتق جهتی را میان بردارهای واحد فضای پوچ فراهم می‌کند؛ این تعبیر به متریک اقلیدسی انتخاب‌شده برای پارامترها وابسته است.
-
-اگر علاوه بر این، رتبهٔ $J_{\mathcal V}$ در همسایگی شاهد ثابت باشد، طبق رابطه~\eqref{cmp:eq:ch3-geometry-parametric-V-fiber-dimension}، جهت $v$ مماس بر خمینهٔ دقیق هم‌مرکز است. پس مسیر $C^1$ مانند $\theta_\bot(t)$ روی این خمینه وجود دارد که $\theta_\bot(0)=\theta_\bot^\star$ و $\theta_\bot'(0)=v$. در نتیجه برای $t>0$ به‌اندازهٔ کافی کوچک، به شرط ناصفر بودن گرادیان فرافکنی‌شده،
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-exact-R-improvement}
-\mathcal V(\theta_\bot(t))=\mathcal V^\star,\qquad
-R_\psi(\mathscr Y(\theta_\bot(t));\mathcal V^\star)
-<R_\psi(\mathscr Y^\star;\mathcal V^\star).
-\end{equation}
-این نتیجه دربارهٔ وجود مسیر دقیق است و به معنی حفظ دقیق مرکز با یک گام مستقیم $t v$ نیست. اگر گرادیان فرافکنی‌شده صفر باشد، فقط نبود جهت کاهشی مرتبهٔ اول نتیجه می‌شود؛ بهینگی موضعی یا سراسری در حالت نامحدب عمومی از آن نتیجه نمی‌شود. جهت‌های کاهشی مرتبهٔ بالاتر نیز نفی نمی‌شوند.
-
-\paragraph{جهت‌های انقباض کلی و زوجی.}
-وجود جهت کاهشی مرتبهٔ اول معادل ناصفر بودن فرافکنی $g_\psi$ بر $\mathcal T_{\mathscr Y}$ است.
-
-در فضای محیط، جهت انقباض کلی با مؤلفه‌های $h_s=\mathcal V_c^\star-\mathscr Y_s^\star$ برای $s\in C_c$ را در نظر می‌گیریم. چون $\sum_{s\in C_c}h_s=0$، مسیر مستقیم فرضی $\mathscr Y_s(t)=(1-t)\mathscr Y_s^\star+t\mathcal V_c^\star$ برای $0\le t\le1$ مرکز را ثابت نگه می‌دارد. با محدب بودن واگرایی و صفر بودن ناهمانندی مرکز با خودش:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-contraction}
-R_\psi(\mathscr Y(t);\mathcal V^\star)
-\le(1-t)R_\psi(\mathscr Y^\star;\mathcal V^\star).
-\end{equation}
-این مسیر در سیمپلکس معتبر است، اما لزوماً در فضای بازنمایی‌های دست‌یافتنی قرار ندارد. به‌ویژه ممکن است جهت $h_s$ در مؤلفه‌ای که برای نمونه ساختاراً صفر است، ناصفر باشد. اگر دستگاه
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-contraction-lift}
-J_{\mathscr Y}v=\operatorname{vec}(h)
-\end{equation}
-جواب داشته باشد، آن جهت با تکیه‌گاه‌های ثابت سازگار است، $J_{\mathcal V}v=0$ و با مشتق گرفتن از کران~\eqref{cmp:eq:ch3-geometry-parametric-R-contraction} در صفر داریم $g_\theta^\top v\le-R_\psi(\mathscr Y^\star;\mathcal V^\star)$. بنابراین برای تراکم غیرصفر، جهت کاهشی وجود دارد و تحت شرط رتبهٔ ثابت مراکز، بهبود دقیق رابطه~\eqref{cmp:eq:ch3-geometry-parametric-exact-R-improvement} حاصل می‌شود.
-
-حتی دست‌یافتنی بودن یک جهت انقباض زوجی کافی است. برای دو عضو $i,j$ از یک طبقه با بازنمایی‌های متمایز، بردار $h$ را با $h_i=\mathscr Y_j^\star-\mathscr Y_i^\star$، $h_j=-h_i$ و صفر برای سایر اعضا تعریف می‌کنیم. این جهت میانگین طبقه را ثابت نگه می‌دارد. اگر در $\mathcal T_{\mathscr Y}$ قرار گیرد، تفاوت دو بازنمایی در تکیه‌گاه‌های مجاز هر دو نمونه قرار دارد. با اکیداً محدب بودن واگرایی با مرکز ثابت و یکنوایی اکید گرادیان روی تکیه‌گاه مشترک، برای گرادیان‌های ستونی $g_i,g_j$ واگرایی‌های دو نمونه داریم:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-pair-contraction}
-g_\psi^\top\operatorname{vec}(h)
-=-\frac{\omega_c}{|C_c|}
-(g_i-g_j)^\top(\mathscr Y_i^\star-\mathscr Y_j^\star)^\top<0.
-\end{equation}
-در اینجا بردارهای $\mathscr Y_s$ سطری‌اند و $h$ به قرارداد برداری‌سازی قبلی تبدیل می‌شود. در صورت نبود تکیه‌گاه مشترک مناسب، انقباض فرضی را نباید جهت مجاز پارامتری فرض کرد.
-
-وجود فضای غیرصفر $\mathcal T_{\mathscr Y}$ به تنهایی کاهش اکید تراکم را تضمین نمی‌کند. برای نمونهٔ هندسی در یک طبقه با سه بازنمایی دو مؤلفه‌ای $(0.3+t,0.7-t)$، $(0.3-t,0.7+t)$ و $(0.9,0.1)$، مرکز $(0.5,0.5)$ مستقل از $t$ است. در $t=0$ دو بازنمایی نخست منطبق‌اند و به دلیل تقارن و محدب بودن اکید، معیار تراکم KL یا JSD برای هر $t\ne0$ مجاز بیشتر از مقدار آن در صفر است. بنابراین با وجود تراکم غیرصفر و یک جهت هندسی آزاد، آرایش اولیه در این خانواده بهترین است. این مثال صرفاً هندسی است و تحقق آن توسط یک گراف مشخص IMC در اینجا ادعا نمی‌شود.
-
-\paragraph{بهینگی هندسی در صورت اشباع ظرفیت.}
-مجموعهٔ زیر را در قرارداد بستهٔ خانوادهٔ گره‌محور آزاد، با همان سیاست میانی، تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements}
-\mathcal A(\mathcal V^\star)=
-\{\mathscr Y:\mathscr Y_s\in\mathcal P_s\ \forall s,\ 
-\mathsf A\operatorname{vec}(\mathscr Y)=\operatorname{vec}(\mathcal V^\star)\}.
-\end{equation}
-این مجموعه ناتهی، فشرده و محدب است. از آنجا که شاهد از احتمال‌های مثبت حاصل شده، $\mathscr Y_s^\star\in\operatorname{relint}(\mathcal P_s)$ برای همهٔ نمونه‌ها و بنابراین شاهد در درون نسبی مجموعهٔ مقید قرار دارد. به‌طور دقیق، برای هر $h\in\mathcal E$، با انتخاب $\varepsilon>0$ کافی کوچک، $\mathscr Y^\star\pm\varepsilon h$ در همین مجموعه قرار می‌گیرند (با قرارداد سازگار برداری‌سازی). در نتیجه $\mathcal E$ فضای جهت‌های آفین این مجموعه است.
-
-با مثبت بودن همهٔ وزن‌های طبقه‌ها، پیوستگی و محدب بودن اکید معیار~\eqref{cmp:eq:ch3-geometry-parametric-fixed-center-R} روی این مجموعه، وجود و یکتایی آرایش
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-relaxed-R-optimum}
-\widehat{\mathscr Y}
-=\arg\min_{\mathscr Y\in\mathcal A(\mathcal V^\star)}
-R_\psi(\mathscr Y;\mathcal V^\star)
-\end{equation}
-را نتیجه می‌دهد. این کمینه‌ساز در فضای رهاسازی‌شده تعریف شده است و لزوماً با امتیازهای متناهی یا خانوادهٔ پارامتری مقید دست‌یافتنی نیست. به‌ویژه یکتایی آرایش به معنی یکتایی سیاست تولیدکنندهٔ آن نیست.
-
-فرض کنیم شرط اشباع~\eqref{cmp:eq:ch3-geometry-parametric-capacity-saturation} در نقطهٔ شاهد برقرار باشد. اگر $\mathscr Y^\star\ne\widehat{\mathscr Y}$، بردار $h=\operatorname{vec}(\widehat{\mathscr Y}-\mathscr Y^\star)$ عضوی از $\mathcal E=\mathcal T_{\mathscr Y}$ خواهد بود. بنابراین $v\in\ker J_{\mathcal V}$ وجود دارد که $J_{\mathscr Y}v=h$. با نامساوی مرتبهٔ اول تابع محدب، حتی اگر کمینه‌ساز روی مرز مجموعهٔ بسته واقع شده باشد،
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-saturated-descent}
-g_\theta^\top v=g_\psi^\top h
-\le R_\psi(\widehat{\mathscr Y};\mathcal V^\star)
--R_\psi(\mathscr Y^\star;\mathcal V^\star)<0.
-\end{equation}
-پس گرادیان فرافکنی‌شده ناصفر است. برعکس، اگر $\mathscr Y^\star=\widehat{\mathscr Y}$، چون درون نسبی مجموعهٔ مقید است، مشتق معیار در هر دو جهت $\pm h$ از فضای $\mathcal E$ باید صفر باشد. در نتیجه $g_\psi$ بر $\mathcal T_{\mathscr Y}$ عمود است و $g_\theta$ بر $\ker J_{\mathcal V}$ عمود خواهد بود. بنابراین
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-saturated-stationarity}
-\boxed{\Pi_{\mathcal V}g_\theta=0
-\quad\Longleftrightarrow\quad
-\mathscr Y^\star=\widehat{\mathscr Y}}
-\end{equation}
-تحت شرط اشباع و فرض‌های مشتق‌پذیری و وزن‌های مثبت برقرار است. این هم‌ارزی مرتبهٔ اول به‌خودی‌خود به ثابت بودن رتبه در همسایگی نیاز ندارد. برای نتیجه‌گیری وجود مسیر دقیق کاهشی در صورت نابرابری دو آرایش، شرط رتبهٔ ثابت ژاکوبین مراکز همچنان شرط کافی مورد استفاده است.
-
-در نتیجه در هر نقطهٔ منظم از مجموعهٔ هم‌مرکز که ظرفیت هندسی اشباع شده است، کمینهٔ محلی نامطلوب نسبت به کمینهٔ مسئلهٔ محدب رهاسازی‌شده نمی‌تواند وجود داشته باشد. این حکم صرفاً دربارهٔ معیار منتخب با سیاست میانی و مراکز ثابت است؛ دربارهٔ کمینه‌های محلی کل مسئلهٔ آموزش یا نقاط تکین حکمی صادر نمی‌کند. اگر کمینهٔ رهاسازی‌شده دست‌یافتنی نباشد، هم‌ارزی بالا به معنای تضمین تحقق آن توسط سیاست پارامتری نیست.
-
-\paragraph{حالت خاص سیاست ثابت بدون ماسک و نتیجهٔ کاربردی.}
-در خانوادهٔ ثابت ماتریسی بدون تفاوت ماسک‌ها، با تثبیت سیاست میانی، بازنمایی‌ها نسبت به بردار احتمال آغاز مشترک (یا بردارهای مستقل طبقه‌ای) خطی‌اند و قیود حفظ مراکز خطی هستند. بنابراین کمینه‌سازی معیار~\eqref{cmp:eq:ch3-geometry-parametric-fixed-center-R} در فضای همین احتمال‌های آغاز یک مسئلهٔ محدب است و هر کمینهٔ محلی آن، کمینهٔ سراسری همان زیرمسئله است. در قرارداد بسته به دلیل فشردگی مجموعهٔ مجاز و پیوستگی هدف، کمینه محقق می‌شود؛ در قرارداد احتمال‌های مثبت ممکن است فقط اینفیمم وجود داشته باشد. در فضای بازنمایی‌های مجاز همین خانواده، آرایش بهینه در صورت تحقق یکتاست، اما سیاست لزوماً یکتا نیست. این نتیجه به معنی دست‌یابی به کمینهٔ خانوادهٔ آزاد گره‌محور نیست. با ماسک‌های متفاوت یا پارامترهای عمومی مشترک، این استدلال محدب بودن بدون فرض اضافی قابل تعمیم نیست.
-
-به عنوان زمینهٔ پژوهشی برای ادامه، می‌توان آموزش نامحدب را با بهبود تراکم در زیرمسئلهٔ هم‌مرکز ترکیب کرد: ابتدا سیاست میانی و مراکز حاصل را ثابت نگه داریم، سپس سیاست آغاز را با قید مراکز بهبود دهیم و در پایان دوباره امکان تغییر سیاست میانی را فراهم کنیم. در خانوادهٔ عمومی، فرافکنی گرادیان فقط جهت مماس می‌دهد و یک روند محاسباتی حفظ مراکز به اصلاح غیرخطی یا کنترل باقیماندهٔ قیود نیاز دارد؛ در خانوادهٔ ثابت بدون ماسک، حل مستقیم مسئلهٔ محدب در فضای احتمال‌ها امکان‌پذیر است. بهبود تراکم با حفظ مراکز، بهبود قطعی زیان آموزشی، دقت برون‌نمونه‌ای یا خروج از یک کمینهٔ محلی واقعی تابع هدف اولیه را تضمین نمی‌کند. تحلیل حاشیهٔ امن با مراکز ثابت در متن اصلی فصل سوم پیگیری می‌شود. طراحی روندهای عمومی اصلاح غیرخطی و تغییر سیاست میانی بر اساس هندسهٔ دست‌یافتنی می‌تواند موضوع پژوهش آینده باشد.
-
-\paragraph{صورت عمومی قضیهٔ ایستایی و بهینگی.}
-استدلال رابطه~\eqref{cmp:eq:ch3-geometry-parametric-saturated-stationarity} به ساختار خاص KL یا JSD وابسته نیست. فرض کنیم $f$ تابعی محدب روی مجموعهٔ رهاسازی‌شدهٔ رابطه~\eqref{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements} باشد و در همسایگی نسبی شاهد در پوش آفین این مجموعه مشتق‌پذیر باشد. گرادیان آن در مختصات برداری بازنمایی‌ها را با $g_f$ نشان می‌دهیم؛ برای تابعی که فقط روی پوش آفین تعریف شده، می‌توان مشتق را با هر نمایندهٔ اقلیدسی سازگار روی فضای جهت‌های $\mathcal E$ نمایش داد. فرض می‌کنیم مشتق ترکیب با نگاشت سیاست نیز برای محاسبهٔ گرادیان پارامتری، با ثابت نگه داشتن مرکز شاهد، موجود باشد؛ برای نمونه، یک امتداد مشتق‌پذیر از $f$ به همسایگی شاهد در حاصل‌ضرب پوش‌های آفین $\mathcal P_s$ کافی است. در این صورت $g_{\theta,f}=J_{\mathscr Y}^{\top}g_f$ و، طبق تعریف فرافکن و رابطه~\eqref{cmp:eq:ch3-geometry-parametric-geometric-tangent}،
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-general-stationarity}
-\begin{aligned}
-\Pi_{\mathcal V}g_{\theta,f}=0
-&\Longleftrightarrow
-g_f^\top J_{\mathscr Y}v=0
-\quad\forall v\in\ker J_{\mathcal V}\\
-&\Longleftrightarrow g_f\perp\mathcal T_{\mathscr Y}.
-\end{aligned}
-\end{equation}
-این هم‌ارزی صرفاً جبری است و به محدب بودن تابع هدف یا ثابت بودن رتبه در همسایگی نیاز ندارد.
-
-شاهد، به دلیل مثبت بودن احتمال‌های آغاز، در درون نسبی مجموعهٔ مقید قرار دارد و $\mathcal E$ فضای جهت‌های پوش آفین این مجموعه است. ازاین‌رو شرط لازم و کافی کمینه بودن یک تابع محدب و مشتق‌پذیر در شاهد، تعامد گرادیان آن بر $\mathcal E$ است. ضرورت از امکان حرکت کافی کوچک در هر دو جهت $h$ و $-h$ برای $h\in\mathcal E$، و کفایت از نامساوی مرتبهٔ اول محدب بودن برای هر آرایش مجاز نتیجه می‌شود. در صورت اشباع ظرفیت هندسی حافظ مراکز، یعنی $\mathcal T_{\mathscr Y}=\mathcal E$، بنابراین داریم:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-general-optimality}
-\boxed{
-\Pi_{\mathcal V}g_{\theta,f}=0
-\quad\Longleftrightarrow\quad
-\mathscr Y^\star\in
-\operatorname*{argmin}_{\mathscr Y\in\mathcal A(\mathcal V^\star)}
-f(\mathscr Y).
-}
-\end{equation}
-اگر $f$ پیوسته روی مجموعهٔ بسته باشد، فشردگی مجموعه وجود کمینه را تضمین می‌کند. محدب بودن اکید، شرط کافی یکتایی آرایش بهینه است، نه شرط لازم برای اصل هم‌ارزی. برای KL و JSD با وزن‌های مثبت، فرض‌های پیوستگی و محدب بودن اکید در بندهای پیشین اثبات شده‌اند. ازاین‌رو رابطه~\eqref{cmp:eq:ch3-geometry-parametric-saturated-stationarity} حالت خاص قضیهٔ اخیر است. این صورت عمومی می‌تواند در بررسی دیگر اهداف هندسی، از جمله برخی اهداف مبتنی بر حاشیه، به کار رود؛ اما محدب بودن و مشتق‌پذیری هر هدف باید جداگانه اثبات شوند.
-
-باید بین دو حکم تمایز قائل شد: نخست، هم‌ارزی جبری ایستایی خطی‌شده و بهینگی سراسری هندسی، که به رتبهٔ ثابت موضعی نیاز ندارد؛ دوم، تبدیل جهت کاهشی به مسیر دقیق روی مجموعهٔ هم‌مرکز، که در اثبات فعلی با شرط رتبهٔ ثابت $J_{\mathcal V}$ در همسایگی شاهد حاصل می‌شود. در نقاط تکین، نبود بهینگی هندسی لزوماً به معنی وجود مسیر واقعی بهبود با حفظ دقیق مراکز نیست. در مقابل، رسیدن به کمینهٔ رهاسازی‌شده، صرف‌نظر از رتبهٔ موضعی، بهینگی سراسری در زیرمسئلهٔ پارامتری هم‌مرکز را نیز نتیجه می‌دهد، زیرا مجموعهٔ پارامتری زیرمجموعهٔ مجموعهٔ رهاسازی‌شده است.
-
-\paragraph{شرط ضعیف‌تر وابسته به تابع هدف.}
-لزومی ندارد خانوادهٔ سیاست همهٔ جهت‌های هندسی بالقوه را پوشش دهد تا بتوان برای یک هدف مشخص به نتیجهٔ بهینگی رسید. فرافکن‌های متعامد اقلیدسی بر $\mathcal E$ و $\mathcal T_{\mathscr Y}$ را به‌ترتیب با $\Pi_{\mathcal E}$ و $\Pi_{\mathcal T_{\mathscr Y}}$ نشان می‌دهیم. شرط کافی ضعیف‌تر، در نقطهٔ مورد بررسی، عبارت است از
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-coverage}
-\Pi_{\mathcal E}g_f\in\mathcal T_{\mathscr Y}.
-\end{equation}
-اگر $\Pi_{\mathcal V}g_{\theta,f}=0$، از رابطه~\eqref{cmp:eq:ch3-geometry-parametric-general-stationarity}، $g_f\perp\mathcal T_{\mathscr Y}$؛ با شرط بالا نتیجه می‌شود:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-proof}
-0=g_f^\top\Pi_{\mathcal E}g_f
-=\|\Pi_{\mathcal E}g_f\|_2^2.
-\end{equation}
-بنابراین $g_f\perp\mathcal E$ و با فرض محدب بودن و مشتق‌پذیری ذکرشده، شاهد بهینهٔ سراسری هندسی است. جهت عکس، یعنی بهینگی هندسی مستلزم ایستایی خطی‌شده، حتی بدون شرط پوشش برقرار است. شرط~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} شرط کافی و وابسته به هدف و نقطهٔ شاهد است، نه شرط لازم برای وجود جهت کاهشی. در واقع، اگر $\Pi_{\mathcal E}g_f\ne0$، هر مؤلفهٔ ناصفر گرادیان روی $\mathcal T_{\mathscr Y}$ برای وجود جهت کاهشی مرتبهٔ اول کافی است؛ با شرط رتبهٔ ثابت مراکز می‌توان از این جهت وجود مسیر دقیق بهبود را نتیجه گرفت.
-
-برای سنجش میزان پوشش جهت مفید، پیشنهاد می‌کنیم در صورت ناصفر بودن مخرج، کمیت زیر بررسی شود:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-coverage-ratio}
-\eta_f=
-\frac{\|\Pi_{\mathcal T_{\mathscr Y}}g_f\|_2^2}
-{\|\Pi_{\mathcal E}g_f\|_2^2}.
-\end{equation}
-به دلیل شمول $\mathcal T_{\mathscr Y}\subseteq\mathcal E$ و خاصیت فرافکن متعامد، $\Pi_{\mathcal T_{\mathscr Y}}g_f=\Pi_{\mathcal T_{\mathscr Y}}\Pi_{\mathcal E}g_f$ و $0\le\eta_f\le1$. مقدار صفر به معنی نبود جهت کاهشی خطی‌شده در خانوادهٔ سیاست، با وجود جهت کاهشی در هندسهٔ رهاسازی‌شده، است. مقدار یک دقیقاً معادل شرط پوشش~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} در حالت مخرج ناصفر است. مقادیر میانی نسبت مربع نرم مؤلفهٔ قابل ایجاد به مربع نرم کل جهت گرادیان مجاز را بیان می‌کنند. برای نمونه، اگر مقدار $1/2$ باشد، نسبت نرم‌ها $1/\sqrt{2}$ است، نه $1/2$. در صورت صفر بودن مخرج، این نسبت تعریف نمی‌شود و برای هدف محدب، شاهد خود بهینهٔ هندسی است. این سنجه به متریک اقلیدسی انتخاب‌شده در فضای بازنمایی‌ها وابسته است و برای معیار تراکم می‌توان $\eta_R$ را به‌عنوان حالت خاص آن در نظر گرفت. مقدار بزرگ این نسبت دربارهٔ اندازهٔ گام پارامتری لازم، کیفیت شرطی ژاکوبین، همگرایی سراسری حلگر یا تعمیم تضمینی نمی‌دهد. این کمیت فعلاً یک پیشنهاد تحلیلی برای بررسی بعدی است، نه معیاری با نتایج تجربی گزارش‌شده.
-
 \subsection{ظرفیت، شرطی بودن و تعمیم}
 \label{app:geometry-capacity-generalization}
 
 \paragraph{ظرفیت هندسی، پیچیدگی خانواده و تعمیم.}
 افزایش ظرفیت خانوادهٔ پارامتری ممکن است محدودیت جهت‌های هندسی را کاهش دهد؛ اما اشباع ظرفیت روی دادهٔ مرجع هدفی مستقل از کیفیت تعمیم است و به‌خودی‌خود آن را تضمین نمی‌کند. در خانواده‌ای که بتواند احتمال‌های آغاز نمونه‌های مرجع را به‌طور مستقل تعیین کند، اگر برای هر طبقه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-zero-dispersion-condition}
-\mathcal V_c^\star\in\bigcap_{s\in C_c}\operatorname{relint}(\mathcal P_s)
+\mathcal V_c^{\mathrm{ref}}\in\bigcap_{s\in C_c}\operatorname{relint}(\mathcal P_s)
 \end{equation}
-برقرار باشد، در قرارداد احتمال‌های مثبت آرایش $\mathscr Y_s=\mathcal V_c^\star$ برای همهٔ اعضای طبقه در خانوادهٔ گره‌محور آزاد قابل تحقق است. برای خانوادهٔ پارامتری لازم است تحقق هم‌زمان انتخاب‌های آغاز نیز ممکن باشد؛ اشباع مرتبهٔ اول در یک نقطه به تنهایی این دست‌یابی سراسری را تضمین نمی‌کند. در چنین آرایشی $R_{\mathrm{KL}}=R_{\mathrm{JS}}=0$ و در صورت متمایز بودن مراکز، قاعدهٔ نزدیک‌ترین مرکز بر بازنمایی‌های آموزشی بدون خطاست. این نتیجه به معنی بی‌خطا بودن قاعدهٔ استنتاج طبقه‌محور روی دادهٔ جدید نیست، زیرا در آن قاعده بازنمایی‌های حاصل از فرضیه‌های طبقه‌ای دیگر نیز ممکن است متفاوت باشند. همچنین صفر شدن تراکم آموزشی هیچ تضمین عمومی دربارهٔ بازنمایی یا دقت طبقه‌بندی نمونه‌های خارج از مرجع نمی‌دهد.
+برقرار باشد، در قرارداد احتمال‌های مثبت آرایش $\mathscr Y_s=\mathcal V_c^{\mathrm{ref}}$ برای همهٔ اعضای طبقه در خانوادهٔ گره‌محور آزاد قابل تحقق است. برای خانوادهٔ پارامتری لازم است تحقق هم‌زمان انتخاب‌های آغاز نیز ممکن باشد؛ اشباع مرتبهٔ اول در یک نقطه به تنهایی این دست‌یابی سراسری را تضمین نمی‌کند. در چنین آرایشی $R_{\mathrm{KL}}=R_{\mathrm{JS}}=0$ و در صورت متمایز بودن مراکز، قاعدهٔ نزدیک‌ترین مرکز بر بازنمایی‌های آموزشی بدون خطاست. این نتیجه به معنی بی‌خطا بودن قاعدهٔ استنتاج طبقه‌محور روی دادهٔ جدید نیست، زیرا در آن قاعده بازنمایی‌های حاصل از فرضیه‌های طبقه‌ای دیگر نیز ممکن است متفاوت باشند. همچنین صفر شدن تراکم آموزشی هیچ تضمین عمومی دربارهٔ بازنمایی یا دقت طبقه‌بندی نمونه‌های خارج از مرجع نمی‌دهد.
 
 برای روشن شدن عدم شناسایی رفتار خارج از مرجع، یک تابع امتیاز آغاز $z_{\bot,b}(X;\theta_\bot)$ و تابع حقیقی $h$ را در نظر می‌گیریم که $h(X_s)=0$ برای همهٔ نمونه‌های مرجع و $h(X_\star)\ne0$ برای نمونه‌ای خارج از مرجع باشد. در صورت امکان نمایش تابع تغییر یافته در خانوادهٔ مورد بررسی، تعریف
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-out-of-sample-ambiguity}

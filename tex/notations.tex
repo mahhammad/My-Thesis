@@ -293,7 +293,7 @@
 \notationrowalg{\theta^{(t)}}{پارامترهای سیاست در گام $t$ فرایند آموزش}{cmp:alg:ch3-learn-feature-policy}
 \notationrowalg{\mathsf{cfg},\ \mathsf{loss}}{قرارداد امتیازدهی و نوع تابع هدف آموزش}{cmp:alg:ch3-learn-feature-policy}
 \notationrowalg{\chi_{\mathrm{opt}}}{حالت بهینه‌ساز آموزش؛ ممان‌ها و شمار گام در Adam}{cmp:alg:ch3-learn-feature-policy}
-\notationrowalg{\theta^{\mathrm{fit}},\ \mathcal V^{\mathrm{fit}}}{پارامتر و مراکز بازبرآوردشده پس از پایان آموزش؛ متمایز از مراکز هدف معکوس $\mathcal V^\star$}{cmp:alg:ch3-learn-feature-policy}
+\notationrowalg{\theta^{\mathrm{fit}},\ \mathcal V^{\mathrm{fit}}}{پارامتر و مراکز بازبرآوردشده پس از پایان آموزش؛ متمایز از مراکز هدف معکوس $\mathcal V^{\mathrm{tar}}$}{cmp:alg:ch3-learn-feature-policy}
 \notationrowalg{\mathcal M_{\mathrm{tr}}}{بستهٔ مدل آموخته‌شده، شامل سیاست و مراکز، مرجع آموزش و قرارداد امتیاز}{cmp:alg:ch3-learn-feature-policy}
 \notationgroup{استنتاج برون‌نمونه‌ای و اعتبارسنجی}
 \notationrow{\mathscr Y_x^{[c]}}{بازنمایی پرس‌وجوی بدون برچسب $x$ با سیاست نامزد $c$؛ مراکز آموزش در آزمون ثابت‌اند}{cmp:eq:ch3-new-sample-representation}
@@ -307,9 +307,9 @@
 \notationrow{B^{(H)},\ B_s^{(H)}}{هندسهٔ پایهٔ رأس‌ها با سیاست مشترک، در گراف کامل و گراف کاهش‌یافتهٔ مبدأ}{cmp:eq:ch3-geometry-origin-B}
 \notationrow{u_{s,b}^{(H)}}{بازنمایی نمونه با انتخاب قطعی ویژگی آغازین و سیاست میانی ثابت}{cmp:eq:ch3-geometry-initial-feature-points}
 \notationrow{\mathcal P_s,\ \mathcal P_c^{\mathrm{ctr}}}{چندوجهی بازنمایی‌های نمونه و مراکز طبقه با سیاست میانی ثابت؛ قرارداد بسته}{cmp:eq:ch3-geometry-center-minkowski}
-\notationrow{p_s,\ \mathsf U_s,\ d_s}{احتمال‌های آغاز، ماتریس نقاط آغاز قطعی و شمار ویژگی‌های موجود نمونه در تحلیل حاشیه}{cmp:eq:ch3-geometry-origin-representation}
+\notationrow{\boldsymbol\pi_{s,\bot},\ \boldsymbol\pi_{s,\bot}^{\mathrm{ref}},\ \mathsf U_s,\ d_s}{احتمال‌های آغاز متغیر و شاهد، ماتریس نقاط آغاز قطعی و شمار ویژگی‌های موجود نمونه در تحلیل حاشیه}{cmp:eq:ch3-geometry-origin-representation}
 \notationrow{\widetilde m_{s,r},\ Q_s}{حاشیهٔ نسبی زوجی و ماتریس ضرایب حاشیه برای نمونه}{cmp:eq:ch3-geometry-relative-margin-Q}
-\notationrow{E_s,\ r_s,\ r_c}{فضای جهت‌های هندسی نمونه، بعد آفین چندوجهی نمونه و بعد آفین چندوجهی مرکز طبقه در تحلیل سیاست}{cmp:eq:ch3-geometry-individual-polytope-dimension}
+\notationrow{E_s,\ r_s^{\mathrm{rep}},\ r_c^{\mathrm{ctr}}}{فضای جهت‌های هندسی نمونه، بعد آفین چندوجهی نمونه و بعد آفین چندوجهی مرکز طبقه در تحلیل سیاست}{cmp:eq:ch3-geometry-individual-polytope-dimension}
 \notationrow{\mathsf A,\ \mathcal E}{عملگر خطی میانگین‌گیری طبقه‌ای و فضای جهت‌های بالقوهٔ حافظ مراکز}{cmp:eq:ch3-geometry-free-dimension-summary}
 \notationrow{\theta_\bot,\ \theta_{\mathrm{mid}},\ \pi_\bot}{بلوک پارامترهای آغاز و میانی و احتمال‌های مؤثر آغاز روی مرجع}{cmp:eq:ch3-geometry-parametric-start-split}
 \notationrow{\mathfrak F_\pi^\bot,\ \mathfrak F_{\mathscr Y}^\bot,\ \mathfrak F_{\mathcal V}^\bot}{مجموعه‌های پارامترهای آغاز هم‌سیاست، هم‌بازنمایی و هم‌مرکز}{cmp:eq:ch3-geometry-parametric-fiber-sets}
@@ -317,29 +317,30 @@
 \notationrow{r_\pi,\ r_{\mathscr Y},\ r_{\mathcal V}}{رتبهٔ ژاکوبین‌های متناظر در تحلیل موضعی درجات آزادی}{cmp:eq:ch3-geometry-freedom-summary}
 \notationrow{\overline{\mathsf U}_c,\ \mathsf U_c^{\mathrm{cat}}}{میانگین و کنارهم‌گذاری افقی ماتریس‌های نقاط آغاز اعضای طبقه در سیاست ثابت با ماسک یکسان}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
 \notationrow{\mathcal T_{\mathscr Y}}{فضای جهت‌های هندسی حافظ مراکز قابل ایجاد در مرتبهٔ اول توسط خانوادهٔ پارامتری}{cmp:eq:ch3-geometry-saturation-summary}
-\notationrow{\alpha_s,\ \alpha_s^\star}{حاشیهٔ کمینهٔ فعلی نمونه و بیشترین حاشیهٔ نسبی مستقل آن؛ متمایز از ضرایب گشت}{cmp:eq:ch3-geometry-individual-margin-optimum}
-\notationrow{\alpha_{\mathrm{current}},\ \alpha^\star_{\mathrm{fixed}},\ \alpha^\star_{\mathrm{relaxed}},\ \alpha^\star_{\mathrm{independent}}}{حاشیه‌های سراسری فعلی، ثابت هم‌مرکز، آزاد هم‌مرکز و مستقل بدون قید هم‌مرکزی}{cmp:eq:ch3-geometry-independent-margin-hierarchy}
+\notationrow{\alpha_s,\ \alpha_s^{\mathrm{opt}}}{حاشیهٔ کمینهٔ فعلی نمونه و بیشترین حاشیهٔ نسبی مستقل آن؛ متمایز از ضرایب گشت}{cmp:eq:ch3-geometry-individual-margin-optimum}
+\notationrow{\alpha_{\mathrm{current}},\ \alpha^{\mathrm{opt}}_{\mathrm{fixed}},\ \alpha^{\mathrm{opt}}_{\mathrm{relaxed}},\ \alpha^{\mathrm{opt}}_{\mathrm{independent}}}{حاشیه‌های سراسری فعلی، ثابت هم‌مرکز، آزاد هم‌مرکز و مستقل بدون قید هم‌مرکزی}{cmp:eq:ch3-geometry-independent-margin-hierarchy}
 \notationrow{\mathcal D_c(t)}{ناحیهٔ حاشیهٔ نسبی دست‌کم $t$ برای طبقهٔ $c$}{cmp:eq:ch3-geometry-individual-safe-region}
 \notationrow{w_{s,r},\ \mu_c^{\mathrm{ctr}},\ \mathcal G,\ A_G}{وزن نامنفی قید حاشیه، ضریب آزاد قید مجموع بازنمایی طبقه، افراز نمونه‌ها به گروه‌های آغاز مشترک و مجموعهٔ ویژگی‌های موجود مشترک گروه در دوگان حاشیه}{cmp:eq:ch3-geometry-relative-margin-centered-dual}
 \notationrow{F_\alpha,\ L_\alpha}{مجموع وزنی قدر مطلق انحراف حاشیه و کسری حاشیه از سطح هدف در تحلیل هم‌مرکز}{cmp:eq:ch3-geometry-relative-margin-deficit}
-\notationrow{\Pi_{\mathcal V},\ \mathcal A(\mathcal V^\star)}{فرافکن متعامد روی فضای پوچ ژاکوبین مراکز و مجموعهٔ آرایش‌های رهاسازی‌شدهٔ هم‌مرکز}{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements}
+\notationrow{\Pi_{\mathcal V},\ \mathcal A(\mathcal V^{\mathrm{ref}})}{فرافکن متعامد روی فضای پوچ ژاکوبین مراکز و مجموعهٔ آرایش‌های رهاسازی‌شدهٔ هم‌مرکز}{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements}
 \notationrow{g_f,\ g_{\theta,f}}{گرادیان معیار هندسی نسبت به بازنمایی‌های برداری‌شده و پارامترهای آغاز با مرکز شاهد ثابت}{cmp:eq:ch3-geometry-parametric-general-stationarity}
 \notationrow{\Pi_{\mathcal E},\ \Pi_{\mathcal T_{\mathscr Y}},\ \eta_f}{فرافکن‌های هندسهٔ بالقوه و قابل ایجاد و نسبت مربع نرم گرادیان پوشش‌داده‌شده}{cmp:eq:ch3-geometry-parametric-objective-coverage-ratio}
 \notationrow{M_{\mathcal V}}{ژاکوبین مؤثر تغییر بازنمایی در جهت‌های مرتبهٔ اول حافظ مراکز}{cmp:eq:ch3-geometry-parametric-feasible-Jacobian}
 \notationrow{E_{\mathrm{unattainable}},\ E_{\mathrm{unattainable}}^{\mathrm{bal}}}{نسبت معمول و متوازن نمونه‌های هندسی اصلاح‌ناپذیر با مرزهای ثابت}{cmp:eq:ch3-geometry-unattainable-fraction}
-\notationrow{P(t),\ P^\star(t)}{پوشش حاشیهٔ نسبی فعلی و دست‌یافتنی مستقل در سطح $t$}{cmp:eq:ch3-geometry-individual-margin-coverage}
+\notationrow{P(t),\ P^{\mathrm{opt}}(t)}{پوشش حاشیهٔ نسبی فعلی و دست‌یافتنی مستقل در سطح $t$}{cmp:eq:ch3-geometry-individual-margin-coverage}
 \notationrow{a_{c,r},\ \alpha}{بردار ضرایب خطی حاشیهٔ KL زوجی و سطح هدف حاشیهٔ نسبی؛ $\alpha$ وزن گام گشت نیست}{cmp:eq:ch3-geometry-relative-margin-normalized}
 \notationrow{\mathfrak C}{فضای مراکز دست‌یافتنی خانوادهٔ گره‌محور مشترک}{cmp:eq:ch3-geometry-attainability-sandwich}
+\notationrow{\mathcal V^{\mathrm{ref}},\ \mathscr Y^{\mathrm{ref}},\ \theta_\bot^{\mathrm{ref}},\ \pi_\bot^{\mathrm{ref}}}{مراکز، بازنمایی‌ها، پارامتر آغاز و احتمال‌های مؤثر آغاز سیاست شاهد}{cmp:eq:ch3-geometry-relative-margin-conservation}
 \notationrow{\mathfrak P}{فضای سیاست‌های مؤثر مجاز در تحلیل هندسه}{cmp:eq:ch3-geometry-target-feasibility}
 \notationrow{f_{s,t}(i,a,b)}{جریان احتمال انتخاب ویژگی در سیاست رهاسازی‌شده}{cmp:eq:ch3-geometry-flow-definition}
 \notationrow{\mathfrak C_{\mathrm{in}},\ \mathfrak C_{\mathrm{flow}},\ \mathfrak C_{\mathrm{Bellman}}}{کران داخلی، فضای جریان رهاسازی‌شده و کران بیرونی مختصه‌ای بلمن}{cmp:eq:ch3-geometry-attainability-sandwich}
 \notationgroup{مسئلهٔ معکوس سیاست}
 \notationrow{z=\operatorname{vec}(Z)}{بردار پارامترهای سیاست}{cmp:eq:ch3-center-forward-map}
 \notationrow{\mathcal F_{\beta,\lambda,H}}{نگاشت سیاست به مراکز}{cmp:eq:ch3-center-forward-map}
-\notationrow{\mathcal V^\star}{مراکز هدف}{cmp:eq:ch3-center-inverse-loss}
+\notationrow{\mathcal V^{\mathrm{tar}}}{مراکز هدف}{cmp:eq:ch3-center-inverse-loss}
 \notationrow{\mathcal L_{\mathrm{inv}}}{تابع هدف بازیابی سیاست}{cmp:eq:ch3-center-inverse-loss}
 \notationrow{\mathfrak C_{\beta,\lambda,H}}{مجموعهٔ مراکز دست‌یافتنی در داده و خانوادهٔ سیاست ثابت}{cmp:eq:ch3-attainable-centers}
-\notationrow{\mathfrak F(\mathcal V^\star)}{مجموعهٔ سیاست‌های هم‌مرکز با مرکز هدف دست‌یافتنی}{cmp:eq:ch3-fixed-center-fiber}
+\notationrow{\mathfrak F(\mathcal V^{\mathrm{tar}})}{مجموعهٔ سیاست‌های هم‌مرکز با مرکز هدف دست‌یافتنی}{cmp:eq:ch3-fixed-center-fiber}
 \notationrow{\mathfrak R(D;\beta,\lambda,H,\mathcal Z)}{همان مجموعه با نمایش صریح وابستگی به داده و خانوادهٔ سیاست}{cmp:eq:ch3-attainable-centers-data-explicit}
 \notationrow{G^-_{s,u,t},\ G^+_{s,u,t}}{توابع ارزش کران‌ساز پایین و بالای بلمن}{cmp:eq:ch3-bellman-value-recursion}
 \notationrow{B_b(s,j)}{هستهٔ انتقال نخست از مبدأ با ویژگی انتخابی b}{cmp:eq:ch3-bellman-origin-bounds}
