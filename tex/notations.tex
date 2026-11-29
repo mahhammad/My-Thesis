@@ -190,6 +190,17 @@
 \notationrow{\gamma_{i,y_i}^{(\psi)}}{حاشیهٔ تعلق بازنمایی آموزشی نمونهٔ $i$ به طبقهٔ واقعی آن؛ برای شباهت شناسهٔ $s$ به کار می‌رود}{cmp:eq:ch3-training-true-class-margin}
 \notationrow{\gamma_{\star,c}^{(\psi)}}{حاشیهٔ تعلق نمونهٔ جدید به طبقهٔ $c$؛ از بازنمایی مشترک یا بازنمایی تحت فرضیهٔ همان طبقه به دست می‌آید؛ برای شباهت شناسهٔ $s$ به کار می‌رود}{cmp:eq:ch3-shared-inference-margin}
 \notationrow{\widehat y_\star}{برچسب پیش‌بینی‌شدهٔ نمونهٔ جدید بر اساس بیشترین حاشیه}{cmp:eq:ch3-class-hypothesis-inference}
+% Reviewed: Section 3.4.5 (N20/N21/A59).
+\notationgroup{بردار احتمال تخمینی و مقیاس حاشیه‌ها}
+\notationrow{\boldsymbol\gamma^{(\psi)}(P)}{بردار حاشیه‌های تعلق بازنمایی ثابت به تمام طبقه‌ها}{cmp:eq:ch3-fixed-margin-vector}
+\notationrow{\widehat p_c^{(\psi)}(P),\ \widehat{\boldsymbol p}^{(\psi)}(P)}{احتمال و بردار احتمال تخمینی بازنمایی ثابت با دمای یک}{cmp:eq:ch3-fixed-margin-softmax}
+\notationrow{\gamma_{i,c}^{(\psi)},\ \boldsymbol\gamma_i^{(\psi)}}{حاشیهٔ تعلق نمونه به طبقهٔ $c$ و بردار همهٔ حاشیه‌ها؛ برای نمونهٔ جدید $i=\star$، حاشیه مطابق خانوادهٔ سیاست محاسبه می‌شود}{cmp:eq:ch3-all-class-margin-vector}
+\notationrow{\widehat p_{i,c}^{(\psi)},\ \widehat{\boldsymbol p}_i^{(\psi)}}{احتمال و بردار احتمال تخمینی نمونه با دمای یک}{cmp:eq:ch3-margin-softmax-unit}
+\notationrow{\widehat p_{i,c}^{(\psi,\tau_\psi)},\ \widehat{\boldsymbol p}_i^{(\psi,\tau_\psi)}}{احتمال تخمینی طبقه و بردار احتمال تخمینی مبتنی بر حاشیه برای نمونهٔ آموزشی یا جدید؛ در حالت دوم $i=\star$}{cmp:eq:ch3-margin-softmax}
+\notationrow{\overline\gamma_i^{(\psi)},\ \boldsymbol v_i^{(\psi)}}{میانگین حاشیه‌ها و بردار حاشیه‌های مرکز‌شده}{cmp:eq:ch3-centered-margin-vector}
+\notationrow{\widetilde{\boldsymbol\gamma}_i^{(\psi,q)}}{بردار حاشیه‌های مرکز‌شده با نرم $q\in\{1,2\}$ ثابت؛ بردار صفر در حالت حاشیه‌های برابر}{cmp:eq:ch3-margin-norm-scaling}
+\notationrow{\widehat p_{i,c}^{(\psi,\tau_\psi,q)}}{احتمال تخمینی حاصل از تثبیت نرم $q$ حاشیه‌ها و دمای مثبت}{cmp:eq:ch3-norm-margin-softmax}
+\notationrow{\widehat p_{i,c}^{\,\mathrm{dist}}}{احتمال تخمینی در صورت مقایسه‌ای مبتنی بر منفی ناهمانندی}{cmp:eq:ch3-NLL-softmax}
 \end{longtable}
 \endgroup
 \cleardoublepage
