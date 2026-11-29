@@ -164,11 +164,11 @@ $|C_c|>0$ است.
 دو عبارت حاصل، با تغییر علامت جملهٔ نخست، به‌ترتیب همان آنتروپی شانون و واگرایی کولبک--لایبلر هستند. برای بیان فشردهٔ این رابطه، دو تابع شناخته‌شدهٔ نظریهٔ اطلاعات را معرفی می‌کنیم \cite{CoverThomas2006}:
 \begin{equation}\label{eq:app-pd-kl}
 \boxed{\begin{aligned}
-H(P)&=-\sum_{u=1}^{K}P(u)\log P(u),\\
-D_{\mathrm{KL}}(P\|Q)&=\sum_{u=1}^{K}P(u)\log\frac{P(u)}{Q(u)}.
+H(P)&=-\sum_{u=1}^{k}P(u)\log P(u),\\
+D_{\mathrm{KL}}(P\|Q)&=\sum_{u=1}^{k}P(u)\log\frac{P(u)}{Q(u)}.
 \end{aligned}}
 \end{equation}
-در این تعریف‌ها $P,Q\in\Delta_K$ و لگاریتم طبیعی است. قرارداد $0\log 0=0$ و $0\log(0/q)=0$ برای $q\ge0$ برقرار است؛ اگر $p>0$ و $q=0$ باشد، $p\log(p/q)=+\infty$. تکیه‌گاه توزیع $P$ مجموعهٔ $\operatorname{supp}(P)=\{u:P(u)>0\}$ است. بنابراین KL دقیقاً هنگامی متناهی است که $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$. آنتروپی $H(\cdot)$ را نباید با سقف عددی طول گشت $H$ اشتباه گرفت. با این قراردادها، رابطهٔ درست‌نمایی را می‌توان به‌صورت زیر خلاصه کرد:
+در این تعریف‌ها $P,Q\in\Delta_k$ برای هر عدد صحیح $k\ge1$ هستند و لگاریتم طبیعی است؛ در مقایسهٔ بازنمایی‌های برچسبی $k=K$ است. قرارداد $0\log 0=0$ و $0\log(0/q)=0$ برای $q\ge0$ برقرار است؛ اگر $p>0$ و $q=0$ باشد، $p\log(p/q)=+\infty$. تکیه‌گاه توزیع $P$ مجموعهٔ $\operatorname{supp}(P)=\{u:P(u)>0\}$ است. بنابراین KL دقیقاً هنگامی متناهی است که $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$. آنتروپی $H(\cdot)$ را نباید با سقف عددی طول گشت $H$ اشتباه گرفت. با این قراردادها، رابطهٔ درست‌نمایی را می‌توان به‌صورت زیر خلاصه کرد:
 \begin{equation}\label{cmp:eq:ch3-mixture-log-likelihood}
 \boxed{\mathcal L(Q)=-H(\overline P)-D_{\mathrm{KL}}(\overline P\|Q).}
 \end{equation}
@@ -196,23 +196,25 @@ $D_{\mathrm{KL}}(\overline P\|\overline P)=0$ داریم:
 را به‌عنوان نمایندهٔ مشترک انتخاب کنیم، میانگین منفی
 لگاریتم درست‌نمایی مورد انتظار به اندازهٔ
 $D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
-این هزینه برای هر $Q\ne\overline P$ اکیداً مثبت است
-و در صورت ناسازگاری تکیه‌گاه می‌تواند نامتناهی باشد.
+این هزینه برای هر $Q\ne\overline P$ اکیداً مثبت است و در صورت ناسازگاری تکیه‌گاه می‌تواند نامتناهی باشد. در حالت تک‌گروهی با توزیع مولد $P$، همین رابطه نشان می‌دهد که $D_{\mathrm{KL}}(P\|Q)$ افزایش مورد انتظار منفی لگاریتم درست‌نمایی به‌ازای هر مشاهده در اثر جایگزینی مدل واقعی $P$ با مدل $Q$ است. تعبیر آماری برای نمونه‌های تصادفی متعدد در پیوست~\ref{app:probability-dissimilarity} و حالت چندگروهی در بخش~\ref{app:ch3-mixture-likelihood} بررسی شده‌اند.
 
 ابتدا هزینهٔ مدل‌سازی مشترک را در حالت عمومی بررسی می‌کنیم. برای هر گروه دارای وزن مثبت، $\operatorname{supp}(P_r)\subseteq\operatorname{supp}(\overline P)$ و در نتیجه واگرایی آن از مخلوط متناهی است. با جداکردن لگاریتم نسبت و استفاده از تعریف مخلوط، برای $Q$ دارای تکیه‌گاه کافی داریم:
 \begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
 \begin{aligned}
 \sum_r\eta_r D_{\mathrm{KL}}(P_r\|Q)
-&=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}
-+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
+&=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}\\
+&\quad+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
 \end{aligned}
 \end{equation}
 بنابراین هویت تجزیهٔ واگرایی به صورت زیر است:
 \begin{equation}\label{eq:app-ch3-mixture-KL-general}
-\boxed{\sum_r\eta_rD_{\mathrm{KL}}(P_r\|Q)
-=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)+D_{\mathrm{KL}}(\overline P\|Q).}
+\boxed{\begin{aligned}
+\sum_r\eta_rD_{\mathrm{KL}}(P_r\|Q)
+&=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)\\
+&\quad+D_{\mathrm{KL}}(\overline P\|Q).
+\end{aligned}}
 \end{equation}
-اگر $Q$ روی تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
+اگر $Q$ در دست‌کم یک مؤلفهٔ تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
 
 \begin{proposition}\label{prop:app-ch3-entropy-mixture}
 برای همان توزیع‌ها و وزن‌ها، هویت آنتروپی مخلوط برقرار است:
