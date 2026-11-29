@@ -1230,7 +1230,7 @@ $r$، اختلاف $v_c-w_c$ مستقل از $c$ است. عکس گزاره
 \begin{equation}\label{eq:app-ch3-softmax-equality}
 \operatorname{Softmax}(v)=\operatorname{Softmax}(w)\iff\exists b\in\mathbb R:\ v-w=b\mathbf1.
 \end{equation}
-با جایگذاری $w=av$ برای $a>0$، شرط رابطه~\eqref{cmp:eq:ch3-score-softmax-scale-equality} حاصل می‌شود:
+با جایگذاری $w=av$ برای $a>0$، شرط برابری خروجی در تغییر مقیاس به دست می‌آید:
 \begin{equation}\label{eq:app-ch3-softmax-scale-equality}
 \operatorname{Softmax}(av)=\operatorname{Softmax}(v)\iff (a=1)\ \lor\
 (v\in\operatorname{span}\{\mathbf1\}).
@@ -1243,7 +1243,7 @@ $r$، اختلاف $v_c-w_c$ مستقل از $c$ است. عکس گزاره
 حفظ می‌کند که آن بردار ثابت باشد.
 
 \paragraph{کران احتمال و رفتار حدی دما.}
-برای اثبات کران‌های روابط~\eqref{cmp:eq:ch3-margin-softmax-unit-ceiling} و~\eqref{cmp:eq:ch3-margin-softmax-ceiling}، اگر $|v_c|\le B$ برای تمام $c$، با $B\ge0$ و
+برای اثبات کران عمومی رابطه~\eqref{cmp:eq:ch3-margin-softmax-ceiling}، اگر $|v_c|\le B$ برای تمام $c$، با $B\ge0$ و
 $\tau>0$ داریم:
 \begin{equation}\label{eq:app-ch3-margin-softmax-box-bound}
 \operatorname{Softmax}(v/\tau)_c
@@ -1256,7 +1256,7 @@ $v_r=-B$ برای تمام $r\ne c$ رخ می‌دهد؛ برای $B=0$
 تنها بردار مجاز صفر است و تساوی برقرار است.
 این کران در مکعب امتیازها تیز است و دست‌یافتنی
 بودن آن برای بازنمایی‌های مدل را تضمین نمی‌کند.
-برای اثبات رابطه~\eqref{cmp:eq:ch3-margin-temperature-limits}، $m=\max_r v_r$ و
+برای بررسی رفتار حدی دما، $m=\max_r v_r$ و
 $M=\arg\max_r v_r$ را در نظر می‌گیریم و با ناوردایی
 انتقال، $\operatorname{Softmax}(v/\tau)_c=e^{(v_c-m)/\tau}/\sum_r
 e^{(v_r-m)/\tau}$ می‌نویسیم. هنگام $\tau\downarrow0$
@@ -1283,7 +1283,7 @@ e^{(v_r-m)/\tau}$ می‌نویسیم. هنگام $\tau\downarrow0$
 باید در همهٔ نمونه‌ها یکسان باشد.
 
 \paragraph{نرمال‌سازی نرم بردار حاشیه‌ها.}
-برای اثبات خواص روابط~\eqref{cmp:eq:ch3-margin-norm-scaling} و~\eqref{cmp:eq:ch3-binary-margin-norm}، برای بردار متناهی $g$، مرکزکردن را با
+برای اثبات خواص نرمال‌سازی نرم در رابطه~\eqref{cmp:eq:ch3-margin-norm-scaling}، برای بردار متناهی $g$، مرکزکردن را با
 $v=g-\overline g\mathbf1$ و
 $\overline g=K^{-1}\sum_cg_c$ تعریف می‌کنیم.
 اگر $g'=ag+b\mathbf1$ با $a>0$، داریم
