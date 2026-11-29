@@ -29,7 +29,6 @@
 \notationgroup{داده، ویژگی‌ها و گراف}
 \notationgroup{گشت تصادفی و بازنمایی همسایگی}
 \notationgroup{سیاست انتخاب ویژگی}
-\notationrowpage{c_s}{اندیس عضو سیاست طبقه‌محور در آموزش؛ $c_s=y_s$}{cmp:subsec:ch3-training-loss-contract}
 \notationgroup{گونه‌های نویز، افزونگی و فقدان ویژگی}
 \notationrow{X^{(a)},\ X^{(A_0)}}{متغیر تصادفیِ متناظر با ستون $a$ و بردار ستون‌های مجموعهٔ شرطی $A_0$}{cmp:eq:ch3-feature-conditional-information}
 \notationrow{I(C;X^{(a)}\mid X^{(A_0)})}{اطلاعات شرطیِ افزودهٔ ستون $a$ دربارهٔ برچسب در حضور سایر ویژگی‌ها}{cmp:eq:ch3-feature-conditional-information}
@@ -72,7 +71,6 @@
 \notationrow{R_\psi,\ R_\psi^{\mathrm{pair}}}{تجمیع وزن‌دار پراکندگی مرکزی و زوجی طبقه‌ها}{cmp:eq:ch3-compactness-general-weighted}
 \notationrow{R_c}{هزینه تجمیع و تراکم درون‌طبقه‌ای مبتنی بر KL}{cmp:eq:ch3-R-entropy}
 \notationrow{R}{معیار KL تجمیع‌شده}{cmp:eq:ch3-R-average}
-\notationrow{\Omega,\ \omega_c}{بردار وزن طبقه‌ها و وزن طبقهٔ $c$ در تجمیع زیان}{cmp:eq:ch3-training-weighted-loss}
 \notationrow{R_{\mathrm{KL}}}{هزینهٔ تراکم مبتنی بر KL دقیق؛ همان $R$}{cmp:eq:ch3-R-average}
 \notationrow{R_{\mathrm{JS}},\ R_{\sqrt{\mathrm{JS}}}}{میانگین JSD و میانگین متریک جذر JSD، به‌ترتیب}{cmp:eq:ch3-R-JS-forms}
 \notationrowpage{R_{\mathrm{KL}}^{\mathrm{legacy,clip}}}{قرارداد عددی قدیمیِ دارای کف مثبت؛ متفاوت از KL دقیق}{cmp:par:ch3-KL-legacy-clip}
@@ -107,7 +105,6 @@
 \notationrow{d_{\mathrm{KL}}(P,Q)}{ناهمانندی مبتنی بر KL با جهت $P\|Q$}{cmp:eq:ch3-NLL-distance}
 \notationrow{\ell_i^{(\psi,\tau_\psi)},\ NLL_\Omega^{(\psi,\tau_\psi)}}{زیان‌های نرمال‌سازی با بیشینهٔ هموار برای ناهمانندی منتخب و مقیاس $\tau_\psi>0$}{cmp:eq:ch3-NLL-distance-family}
 \notationrow{z_{i,c}^{(\psi)}}{امتیاز نرمال‌شدهٔ طبقهٔ $c$ برای ناهمانندی منتخب $\psi$}{cmp:eq:ch3-normalized-distance-family}
-\notationrow{\ell_i}{زیان نمونهٔ آموزشی؛ نوع زیان در صورت نیاز با بالانویس مشخص می‌شود}{cmp:eq:ch3-training-weighted-loss}
 \notationrow{NLL_\Omega}{NLL وزن‌دار روی طبقه‌ها}{cmp:eq:ch3-NLL-balanced}
 \notationrow{\gamma}{ضریب مقیاس ورودی نرمال‌سازی با بیشینهٔ هموار}{cmp:eq:ch3-NLL-scaled-softmax}
 \notationrow{\overline d_i,\ \sigma_i}{میانگین و انحراف معیار فاصله‌ها}{cmp:eq:ch3-distance-statistics}
@@ -134,9 +131,7 @@
 \notationrow{h_{c,r}(P)}{فاصلهٔ علامت‌دار تصویر بازنمایی از ابرصفحهٔ تساوی دو مرکز در فضای محیط هیلبرت}{cmp:eq:ch3-js-signed-hyperplane-distance}
 \notationrow{\vartheta_{P,Q}}{زاویهٔ میان تصاویر دو توزیع احتمال در فضای هیلبرت}{cmp:eq:ch3-js-angular-geometry}
 \notationrow{\gamma_{i,c,r},\ \gamma_i}{حاشیهٔ اختلاف فاصله‌های متریک در برابر رقیب و کمینهٔ آن میان رقبا}{cmp:eq:ch3-metric-robust-margin}
-\notationrow{\tau}{پهنای گذار زیان سیگموئیدی}{cmp:eq:ch3-training-sigmoid-sample}
 \notationrow{\ell_\tau(m)}{نماد تابع سیگموئیدی در تحلیل‌های بعدی؛ $m$ آرگومان حاشیه است}{cmp:eq:ch3-js-sigmoid-loss}
-\notationrow{g_\tau(\gamma_{i,y_i}^{(\psi)})}{حساسیت نرمال‌شدهٔ زیان سیگموئیدی نسبت به حاشیه با بیشینهٔ یک؛ نه گرادیان سیاست}{cmp:eq:ch3-training-sigmoid-sensitivity}
 \notationrow{\mathcal L_{\mathrm{sig}}}{تابع هدف سیگموئیدی در تحلیل‌های بعدی}{cmp:eq:ch3-js-sigmoid-balanced-objective}
 \notationrow{g_{i,c}^{(\psi)},\ g_{i,c}^{(s)}}{حساسیت علامت‌دار تابع هدف آموزش نسبت به ناهمانندی بازنمایی نمونهٔ $i$ تا مرکز طبقهٔ $c$ و حساسیت متناظر نسبت به خود شباهت}{cmp:eq:ch3-gradient-loss-distance-coefficient}
 \notationrow{\mathbf g_s}{بردار ستونی $K$ مؤلفه‌ای گرادیان کل تابع هدف آموزش نسبت به بازنمایی نمونهٔ مبدأ $X_s$، شامل مسیر مستقیم و مسیر وابسته به مرکز طبقهٔ واقعی}{cmp:eq:ch3-gradient-representation-total}
@@ -145,8 +140,6 @@
 \notationrow{z_{s;i,a,b},\ z_{s;s,\bot,b}}{امتیاز خام موضعی انتخاب ویژگی در گشت مبدأ $X_s$، برای انتقال میانی و نخستین انتخاب؛ نه لزوماً پارامتر مستقل}{cmp:eq:ch3-gradient-masked-softmax}
 \notationrow{g_{s;i,a,b}^{(z)},\ g_{s;s,\bot,b}^{(z)}}{حساسیت تابع هدف آموزش نسبت به کاربرد موضعی امتیاز خام در انتقال میانی و نخستین انتخاب، پیش از تجمیع پارامترهای مشترک}{cmp:eq:ch3-gradient-local-score}
 \notationrow{r_i(c)}{اندیس نزدیک‌ترین مرکز رقیب طبقهٔ $c$ برای نمونهٔ $i$، در صورت یکتایی}{cmp:eq:ch3-gradient-nearest-rival}
-\notationrow{\tau_{\mathrm{SP}}}{پارامتر مثبت مقیاس زیان سافت‌پلاس}{cmp:eq:ch3-training-softplus-sample}
-\notationrowsec{\ell_i^{\mathrm{SP}},\ \ell_i^{\mathrm{NLL}}}{زیان سافت‌پلاس و زیان لگاریتمی مبتنی بر حاشیه‌های تعلق، هنگام مقایسهٔ دو صورت}{cmp:subsec:ch3-training-softplus-loss}
 \notationrow{S_{i,r},\ w_{i,r}^{\mathrm{SP}}}{امتیاز تعلق به طبقه و وزن متناظر در تحلیل بعدی گرادیان سافت‌پلاس--JS؛ نه احتمال انتخاب ویژگی}{cmp:eq:ch3-softplus-js-score-weights}
 \notationrow{U_i,\ V_r}{بازنمایی یگانهٔ آموزشی و مرکز طبقهٔ $r$؛ هر دو وابسته به سیاست}{cmp:eq:ch3-softplus-js-score-chain}
 \notationrow{\mathcal L_{\mathrm{SP},\Omega}}{نماد تابع هدف سافت‌پلاس با وزن‌دهی طبقه‌ها در تحلیل‌های بعدی؛ در حالت وزن‌های یکسان با $\mathcal L_{\mathrm{SP},U}$ نشان داده می‌شود}{cmp:eq:ch3-softplus-js-policy-gradient}
@@ -154,12 +147,9 @@
 \notationrow{m^{(t)},\ v^{(t)},\ \beta_1,\ \beta_2,\ \varepsilon_{\mathrm A}}{ممان‌های مرتبهٔ اول/دوم Adam، ضرایب ممان و ثابت عددی مخرج}{cmp:eq:ch3-adam-logit-update}
 \notationrowsec{\mathcal I_{\mathrm{tr}}}{مجموعهٔ اندیس نمونه‌های آموزش در شبه‌کد یادگیری}{cmp:subsec:ch3-policy-training-pseudocode}
 \notationrowalg{N_{\mathrm{ep}}}{شمار اپوک‌های آموزش تمام‌دسته‌ای؛ در هر اپوک تمام نمونه‌ها پردازش و سیاست یک‌بار به‌روزرسانی می‌شود}{cmp:alg:ch3-learn-feature-policy}
-\notationrowsec{\theta}{پارامترهای قابل‌آموزش سیاست انتخاب ویژگی، در صورت پارامتری یا ناپارامتری؛ با بردارسازی در $\mathbb R^{|\theta|}$}{cmp:subsec:ch3-training-loss-contract}
-\notationrow{|\theta|}{شمار مؤلفه‌های اسکالر قابل‌آموزش سیاست پس از بردارسازی؛ نه نرم بردار یا لزوماً شمار درجات آزادی مؤثر}{cmp:eq:ch3-trainable-parameter-count}
 \notationrowsec{\mathrm{PC}}{ظرفیت پردازش موازی؛ در تقسیم مبدأها شمار واحدهای پردازشی هم‌زمان}{cmp:subsec:ch3-gradient-complexity}
 \notationrow{M_{\mathrm{mem}}}{حجم حافظهٔ موردنیاز در محاسبهٔ یک گرادیان تمام‌دسته‌ای}{cmp:eq:ch3-gradient-sequential-memory}
 \notationrowsec{T_{\mathrm{PC}},\ C_{\mathrm{comm}}}{زمان محاسبات با ظرفیت پردازش موازی مشخص و حجم ارتباطات اجرای موازی یا توزیع‌شده}{cmp:subsec:ch3-gradient-complexity}
-\notationrow{\mathcal L_{\mathrm{tr}}(\theta)}{تابع زیان وزن‌دار کل آموزش؛ با وزن یکسان طبقه‌ها متوازن است}{cmp:eq:ch3-training-weighted-loss}
 \notationrowalg{\theta^{(t)}}{پارامترهای سیاست در گام $t$ فرایند آموزش}{cmp:alg:ch3-learn-feature-policy}
 \notationrowalg{\mathsf{cfg},\ \mathsf{loss}}{قرارداد امتیازدهی و نوع تابع هدف آموزش}{cmp:alg:ch3-learn-feature-policy}
 \notationrowalg{\chi_{\mathrm{opt}}}{حالت بهینه‌ساز آموزش؛ ممان‌ها و شمار گام در Adam}{cmp:alg:ch3-learn-feature-policy}
