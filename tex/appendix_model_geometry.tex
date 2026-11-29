@@ -337,45 +337,7 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 \end{equation}
 این همان تفاوت متوسط لگاریتم درست‌نمایی مدل آگاه از مبدأ و مدل مشترک است. چنانچه $Q$ در مؤلفه‌ای که توزیع مخلوط به آن احتمال مثبت می‌دهد، صفر باشد، مدل مشترک برای مشاهده آن مؤلفه درست‌نمایی صفر خواهد داشت و زیان لگاریتمی آن نامتناهی می‌شود.
 
-اکنون میانگین توزیع‌ها را با $\overline P=\sum_r\eta_rP_r$ تعریف می‌کنیم.
-
-هویت تجزیه میانگین KL که در صورت درون‌طبقه‌ای متن اصلی به کار می‌رود، برای هر توزیع مشترک $Q$ چنین است؛ گروه‌های با وزن صفر از جمع‌ها حذف می‌شوند:
-\begin{equation}\label{eq:app-ch3-mixture-KL-general}
-\boxed{
-\begin{aligned}
-\sum_{r=1}^{g}\eta_rD_{\mathrm{KL}}(P_r\|Q)
-&=\sum_{r=1}^{g}\eta_rD_{\mathrm{KL}}(P_r\|\overline P)\\
-&\quad+D_{\mathrm{KL}}(\overline P\|Q).
-\end{aligned}}
-\end{equation}
- با افزودن و کاستن $\log\overline P(d)$ در عبارت آخر و جابه‌جا کردن جمع‌ها داریم:
-\begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
-\begin{aligned}
-\sum_r\eta_rD_{\mathrm{KL}}(P_r\|Q)
-&=\sum_r\eta_r\sum_dP_r(d)
-\log\frac{P_r(d)}{\overline P(d)}
-+\sum_r\eta_r\sum_dP_r(d)
-\log\frac{\overline P(d)}{Q(d)}\\
-&=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)
-+\sum_d\overline P(d)\log\frac{\overline P(d)}{Q(d)}\\
-&=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)
-+D_{\mathrm{KL}}(\overline P\|Q).
-\end{aligned}
-\end{equation}
-در مؤلفه‌های صفر از قراردادهای متداول KL استفاده می‌کنیم. این محاسبه در حالت متناهی انجام شده است. اگر $Q$ روی تکیه‌گاه $\overline P$ صفر باشد، هر دو طرف هویت نامتناهی‌اند؛ جملهٔ نخست سمت راست همیشه متناهی است. این هویت همان رابطه~\eqref{cmp:eq:ch3-center-excess-average-kl} را برای وزن‌های برابر نتیجه می‌دهد. عبارت نخست مستقل از $Q$ و عبارت دوم نامنفی است؛ بنابراین کمترین زیان درست‌نماییِ حاصل از استفاده از یک توزیع مشترک، دقیقاً در $Q=\overline P$ به‌دست می‌آید. برابری فقط در همین حالت رخ می‌دهد.
-
-همچنین می‌توان مستقیماً متوسط لگاریتم درست‌نمایی مدل مشترک را محاسبه کرد:
-\begin{equation}\label{eq:app-ch3-mixture-MLE-proof}
-\begin{aligned}
-\mathcal L(Q)
-&=\sum_r\eta_r\sum_dP_r(d)\log Q(d)\\
-&=\sum_d\overline P(d)\log Q(d)\\
-&=-H(\overline P)-D_{\mathrm{KL}}(\overline P\|Q).
-\end{aligned}
-\end{equation}
-بنابراین بیشینه‌کننده $\mathcal L(Q)$ همان $\overline P$ است. این گزاره مبنای \emph{درست‌نمایی} انتخاب میانگین است؛ تجزیه KL فقط راه اثبات آن را فراهم می‌کند.
-
-برای طبقه $c$ در روش پیشنهادی، با قرار دادن $P_r=\mathscr Y_i$ برای $i\in C_c$ و وزن‌های $\eta_r=1/|C_c|$، نتیجه می‌شود که بهترین توزیع مشترک برای مدل‌کردن مشاهدات برچسب همسایگی نمونه‌های این طبقه، همان $\mathcal V_c$ است. این نتیجه نه به تعریف $R_c$ وابسته است و نه لزوماً به معنای کمینه‌کننده بودن همین نماینده برای هر فاصله یا متریک دیگری مانند جذر واگرایی جنسن--شنون است.
+توزیع مخلوط، تجزیهٔ KL و درست‌نمایی مورد انتظار مدل مشترک در روابط~\eqref{cmp:eq:ch3-mixture-distribution}، \eqref{eq:app-ch3-mixture-KL-general} و \eqref{cmp:eq:ch3-mixture-log-likelihood} از متن اصلی معرفی شده‌اند. از آنجا که میانگین وزن‌دار نمایندهٔ یکتای بهینه از دید درست‌نمایی مورد انتظار است، برای اعضای طبقه با وزن‌های برابر همان مرکز حسابی به دست می‌آید. این نتیجه به انتخاب سنجهٔ تصمیم وابسته نیست و بهینگی مرکز برای تمام سنجه‌ها را ادعا نمی‌کند.
 
 \paragraph{مقدار بهینه منفی لگاریتم درست‌نمایی و تفسیر هزینه تجمیع.}
 برای توزیع مشترک $Q$، منفی لگاریتم درست‌نمایی مورد انتظار برابر $-\mathcal L(Q)$ است؛ بنابراین با استفاده از رابطه~\eqref{eq:app-ch3-mixture-MLE-proof}، کمترین مقدار آن در $Q=\overline P$ برابر $H(\overline P)$ خواهد بود. اگر به‌جای یک مدل مشترک، مدل جداگانه $Q_r$ برای مشاهده‌های گروه $r$ در اختیار داشته باشیم، هزینه هر گروه از رابطه
@@ -582,74 +544,9 @@ D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)$
 ویژگی‌های خام.
 
 
-\section{هویت آنتروپی مخلوط و تعبیر معیارهای R و I}
+\section{کاربرد هویت آنتروپی مخلوط در معیارهای R و I}
 \label{app:ch3-entropy-mixture}
-هویت زیر مبنای مشترک تفسیر آنتروپی
-$R_{\mathrm{KL}}$ و $I$ و نیز اختلاف هزینه
-درست‌نماییِ مدل مشترک و مدل اختصاصی در
-رابطه~\eqref{eq:app-ch3-NLL-compression-gap} است.
-برای جلوگیری از تلقی این کاربردها به‌عنوان
-چند فرض مستقل، ابتدا هویت را در حالت عمومی
-اثبات و سپس دو جایگذاری مربوط به معیارها را
-مشخص می‌کنیم.
-
-\begin{proposition}\label{prop:app-ch3-entropy-mixture}
-فرض کنیم $P_1,\ldots,P_m$ توزیع‌های احتمال روی
-یک فضای متناهی مشترک و $a_1,\ldots,a_m$ وزن‌های
-نامنفی با مجموع یک باشند. اگر
-$\overline P=\sum_{r=1}^{m}a_rP_r$ و
-$H(P)=-\sum_dP(d)\log P(d)$، آنگاه:
-\begin{equation}\label{eq:app-ch3-mixture-entropy}
-\boxed{
-\sum_{r=1}^{m}a_rD_{\mathrm{KL}}(P_r\|\overline P)
-=H(\overline P)-\sum_{r=1}^{m}a_rH(P_r).
-}
-\end{equation}
-در جمع وزن‌دار واگرایی‌ها، جمله‌های دارای وزن صفر
-حذف می‌شوند. هر دو طرف هویت متناهی و نامنفی‌اند.
-\end{proposition}
-\begin{proof}
-ابتدا تکیه‌گاه مخلوط را در نظر می‌گیریم. برای هر
-$r$ با $a_r>0$ و هر مؤلفهٔ $d$ داریم
-$\overline P(d)\ge a_rP_r(d)$. بنابراین،
-$P_r(d)>0$ مستلزم $\overline P(d)>0$ است و
-\[
-\operatorname{supp}(\overline P)
-=\bigcup_{r:\,a_r>0}\operatorname{supp}(P_r).
-\]
-پس واگرایی هر توزیع دارای وزن مثبت از مخلوط
-متناهی است. خارج از تکیه‌گاه مخلوط، تمام
-توزیع‌های دارای وزن مثبت نیز صفرند و سهم آن
-مؤلفه‌ها با قرارداد $0\log0=0$ صفر است.
-
-اکنون در جمع‌های زیر، اندیس $r$ را به وزن‌های
-مثبت و اندیس $d$ را به تکیه‌گاه مخلوط محدود
-می‌کنیم. با بسط تعریف KL و جدا کردن لگاریتم
-صورت و مخرج داریم:
-\begin{equation}\label{eq:app-ch3-mixture-entropy-proof}
-\begin{aligned}
-\sum_r a_rD_{\mathrm{KL}}(P_r\|\overline P)
-&=\sum_r a_r\sum_d P_r(d)
-\log\frac{P_r(d)}{\overline P(d)}\\
-&=\sum_r a_r\sum_dP_r(d)\log P_r(d)\\
-&\quad-\sum_r a_r\sum_dP_r(d)\log\overline P(d)\\
-&=-\sum_r a_r H(P_r)\\
-&\quad-\sum_d\left(\sum_r a_rP_r(d)\right)
-\log\overline P(d)\\
-&=-\sum_r a_rH(P_r)
--\sum_d\overline P(d)\log\overline P(d)\\
-&=H(\overline P)-\sum_r a_rH(P_r).
-\end{aligned}
-\end{equation}
-در گام ماقبل آخر، از تعریف مخلوط استفاده شده
-است. افزودن مؤلفه‌های خارج از تکیه‌گاه و
-توزیع‌های دارای وزن صفر، در جمع‌های آنتروپی
-تغییری ایجاد نمی‌کند. نامنفی بودن طرف چپ
-نیز مستقیماً از نامنفی بودن KL نتیجه می‌شود.
-به‌علاوه، این مقدار دقیقاً زمانی صفر است که
-تمام توزیع‌های دارای وزن مثبت با مخلوط
-$\overline P$ یکسان باشند.
-\end{proof}
+هویت عمومی آنتروپی مخلوط در گزارهٔ~\ref{prop:app-ch3-entropy-mixture} و رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} از زیربخش~\ref{cmp:subsec:ch3-class-centers} اثبات شد. در اینجا فقط کاربرد آن در معیارهای هندسی مدل را بررسی می‌کنیم.
 
 برای معیار شعاع درون‌طبقه‌ای $R_c$، با انتخاب $P_r=\mathscr Y_i$ برای $i\in C_c$ و وزن $1/|C_c|$، مستقیماً رابطه~\eqref{cmp:eq:ch3-R-entropy} به‌دست می‌آید. در گام بعد، با میانگین‌گیری روی طبقه‌ها طبق وزن‌های $\Omega$، تعبیر آنتروپی میانگین $R$ در رابطه~\eqref{cmp:eq:ch3-R-average-entropy} حاصل می‌شود. همچنین با انتخاب $P_r=\mathcal V_c$ و $a_r=\omega_c$، همین گزاره رابطه~\eqref{cmp:eq:ch3-I-entropy} را نتیجه می‌دهد. به این ترتیب، تعبیر آنتروپی $R$ و $I$ دو کاربرد از یک هویت واحدند. صورت تجمیع‌شدهٔ هزینهٔ درون‌طبقه‌ای عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-R-average-entropy}
