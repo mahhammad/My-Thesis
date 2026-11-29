@@ -407,10 +407,7 @@ P_{X_s,t}Y
 \Delta_k=\{P\in\mathbb R_{\ge0}^{k}:\ \sum_{u=1}^{k}P(u)=1\}
 \end{equation}
 نشان می‌دهیم (بنگرید به رابطهٔ~\eqref{eq:app-pd-simplex} در پیوست ناهمانندی). بنابراین $P_{X_s,t}\in\Delta_n$ و $P_{X_s,t}Y\in\Delta_K$.
-اگر انتخاب ویژگی بعدی به ویژگی ورودی
-وابسته نباشد، با شرط کافی بیان‌شده در زیربخش~\ref{cmp:subsec:ch3-uniform-policy}، مانند سیاست یکنواخت در رابطه~\eqref{cmp:eq:ch3-uniform-T}
-فروکاست دقیقی به زنجیرهٔ نمونه‌ها وجود
-داشته باشد؛ در حالت عمومی تجمیع زودهنگام
+اگر انتخاب ویژگی بعدی به ویژگی ورودی وابسته نباشد، مطابق زیربخش~\ref{cmp:subsec:ch3-uniform-policy}، فروکاست دقیق به زنجیرهٔ نمونه‌ها برقرار است؛ رابطهٔ~\eqref{cmp:eq:ch3-uniform-T} حالت یکنواخت آن است. در حالت عمومی تجمیع زودهنگام
 حالت‌ها اطلاعات لازم برای ادامهٔ گشت
 را از بین می‌برد.
 
@@ -1011,9 +1008,7 @@ $\widetilde P_{\mathcal S}^{(c)}$
 \begin{equation}\label{cmp:eq:ch3-sparse-precompute-matrix}
 \boxed{
 \widetilde B^{(c,H)}
-=\sum_{t=1}^{H}\alpha_t^{(H)}
-(\widetilde P_{\mathcal S}^{(c)})^{t-1}
-\mathsf M^{(Y)}
+=\left.B^{(c,H)}\right|_{P_{\mathcal S}^{(c)}\mapsto\widetilde P_{\mathcal S}^{(c)}}
 \in\mathbb R^{m\times K}.
 }
 \end{equation}
