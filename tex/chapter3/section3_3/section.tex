@@ -1199,7 +1199,7 @@ q_b(\cdot\mid i),
 
 \subsection{زیرروال‌ها و روندهای محاسباتی}
 \label{cmp:subsec:ch3-computational-procedures}
-در این بخش، محاسبهٔ امید را به دو لایهٔ
+در این زیربخش، محاسبهٔ امید را به دو لایهٔ
 \emph{آماده‌سازی گراف} و \emph{انتشار با سیاست ثابت}
 تقسیم می‌کنیم. در لایهٔ نخست،
 زیرروال $\operatorname{BuildVertical}$ با ورودی
@@ -1229,7 +1229,7 @@ $\operatorname{QueryExactWalkExpectation}$ این اجزا
 سازگار است؛ هیچ ماتریس انتقال
 متراکمی در زیرروال‌ها ساخته نمی‌شود.
 در فراخوانی‌ها، $N$ و $\widetilde q$ به‌ترتیب
-مجموعهٔ فهرست‌های همسایگی و احتمال‌های عمودی پایه‌اند.
+مجموعهٔ فهرست‌های همسایگی و احتمال‌های عمودی پایه‌اند؛ به‌طور مشخص $N=\{N_b^{(\Delta)}(i)\}_{b\in A_D,\,X_i\in D_b}$ و $\widetilde q$ مجموعهٔ سطرهای احتمال متناظر است. در تمام روندها، $H$ از طول بردار ضرایب آماده تعیین می‌شود. ضرایب نامنفی با مجموع واحد و ترتیب حالت‌ها در همهٔ ورودی‌ها سازگارند. نگاشت‌های تنک فقط درایه‌های ناصفر را نگه می‌دارند و دسترسی به کلید ناموجود مقدار صفر می‌دهد.
 بردار $\boldsymbol\alpha^{(H)}$ معرفی‌شده پس از رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha}
 برای هر انتخاب ثابت $H,\beta,\lambda$ تنها یک‌بار
 با زیرروال $\operatorname{CappedWeights}$ ساخته
@@ -1299,11 +1299,11 @@ $\Delta$ نیاز دارد؛ برچسب‌ها و
             محدود و شکست تساوی ثابت
         \ENDFOR
         \STATE $\mathcal C_b\gets
-        \bigcup_{X_i\in D_b}
-        \{\{i,j\}:X_j\in\mathcal C_{i,b}\}
+        \left(\bigcup_{X_i\in D_b}
+        \{\{i,j\}:X_j\in\mathcal C_{i,b}\}\right)
         \setminus E_b^{(\Delta)}$
         به‌ترتیب نزولی $w_b$،
-        با حذف یال‌های تکراری
+        با حذف یال‌های تکراری و شکست تساوی ثابت
         \FORALL{$\{i,j\}\in\mathcal C_b$ به‌ترتیب}
             \IF{$\deg_{E_b^{(\Delta)}}(i)<\Delta$
             و $\deg_{E_b^{(\Delta)}}(j)<\Delta$}
@@ -1375,9 +1375,7 @@ $s$ حذف و همان سطر مجدداً
 موقت همان مبدأ نگه داشته می‌شوند تا در گام‌های
 بعدی دوباره نرمال نشوند. این حافظه در آغاز
 روند آموزشی تهی است و پس از پایان آن آزاد می‌شود.
-مخرج نرمال‌سازی از جمع احتمال‌های باقی‌مانده
-به دست می‌آید تا تفریق دو عدد نزدیک به یک
-انجام نشود.
+مخرج نرمال‌سازی از جمع احتمال‌های باقی‌مانده به دست می‌آید تا تفریق دو عدد نزدیک به یک انجام نشود. طبق شرط حداقل درجه و مثبت‌بودن وزن‌ها، این مجموع اکیداً مثبت است. $\mathcal C_s$ فقط برای گراف ثابت و همان مبدأ معتبر است؛ در حالت برون‌گراف به حافظهٔ موقت نیازی نیست.
 
 \begin{algorithm}[!htbp]
 \caption{زیرروال $\operatorname{VerticalRow}$: حذف مبدأ و نرمال‌سازی سطر}
@@ -1389,7 +1387,7 @@ $N_b^{(\Delta)}(i)$ و $\widetilde q_b(\cdot\mid i)$؛
 حافظهٔ موقت $\mathcal C_s$ برای مبدأ $s$
 (قابل به‌روزرسانی درجا، فقط برای مبدأ درون‌گراف)
 \ENSURE مجموعهٔ $\mathcal J_{i,b}^{(s)}$
-و احتمال‌های $\bar q_b^{(s)}$
+و احتمال‌های $\bar q_b^{(s)}(\cdot\mid i)$ روی همان مقصدها (در سایر مقصدها صفر)
 \IF{$s=\varnothing$ یا ($s\ne\varnothing$ و $X_s\notin N_b^{(\Delta)}(i)$)}
     \STATE \textbf{بازگردان}
     $(N_b^{(\Delta)}(i),\widetilde q_b(\cdot\mid i))$
@@ -1410,11 +1408,7 @@ $N_b^{(\Delta)}(i)$ و $\widetilde q_b(\cdot\mid i)$؛
 
 \paragraph{زیرروال ضرایب طول گشت.}
 الگوریتم~\ref{cmp:alg:ch3-capped-walk-weights}
-ضرایب سقف‌دار
-رابطه~\eqref{cmp:eq:ch3-capped-alpha}
-را با یک جمع پس‌رونده محاسبه می‌کند؛
-نیازی نیست مجموع‌های تودرتو
-برای هر $t$ جداگانه محاسبه شوند.
+ضرایب سقف‌دار رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha} را با یک جمع پس‌رونده در $O(H)$ عملیات و حافظهٔ $O(H)$ محاسبه می‌کند. متغیر محلی $r$ در آغاز تکرار $\ell$ برابر $\Pr(L\ge\ell)$ است، $u_\ell=\lambda^{\ell-1}$ و $v$ جمع پس‌روندهٔ $p_t^{(H)}/\mathcal N_t$ است. بنابراین حالات $H=1$ و $\beta=1$ بدون محاسبهٔ توان $0^0$ پوشش داده می‌شوند.
 \begin{algorithm}[!htbp]
 \caption{زیرروال $\operatorname{CappedWeights}$ برای ضرایب گشت}
 \label{cmp:alg:ch3-capped-walk-weights}
@@ -1510,10 +1504,7 @@ $\mathcal Q_\star\gets\varnothing$
 \ref{cmp:alg:ch3-first-state}
 این دو حالت را با حفظ تمایز
 فضای حالت‌هایشان پوشش می‌دهد.
-سیاست آغاز $\pi_\circ$ در هر
-فراخوانی از پیش برگزیده و،
-برای پرس‌وجو، مطابق قرارداد
-برون‌گراف معتبر است.
+سیاست آغاز $\pi_\circ$ در هر فراخوانی از پیش برگزیده می‌شود؛ برای پرس‌وجو، این نماد به سطر آغاز عضو مورد بررسی اشاره دارد و ممکن است طبق قرارداد زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy} تعریف‌نشده باشد. در این حالت زیرروال وضعیت نامعتبر بازمی‌گرداند. نرمال‌سازی تنها روی اشتراک تکیه‌گاه مجاز همان سطر با ویژگی‌های دارای مقصد معتبر انجام می‌شود و سطر سیاست آموخته‌شده تغییر نمی‌کند.
 
 \begin{algorithm}[!htbp]
 \caption{زیرروال $\operatorname{FirstState}$: توزیع نخستین گام}
@@ -1522,7 +1513,7 @@ $\mathcal Q_\star\gets\varnothing$
 \REQUIRE اندیس مبدأ $\circ\in\{s,\star\}$،
 که در آن $s\in\{1,\ldots,n\}$ برای $X_s\in D$
 و $\star$ برای نمونهٔ جدید $X_\star\notin D$ است؛
-سیاست آغاز $\pi_\circ$؛
+سیاست آغاز $\pi_\circ$ (برای پرس‌وجو ممکن است تعریف‌نشده باشد)؛
 مرجع $D$ و $N_b^{(\Delta)}$، $\widetilde q_b$؛
 برای $\circ=\star$، خروجی $(B_\star,\mathcal Q_\star)$
 زیرروال $\operatorname{QueryVertical}$
@@ -1532,27 +1523,25 @@ $\mathcal S_s$ یا $\mathcal S$، یا وضعیت نامعتبر؛
 \STATE $\nu_1\gets$ نگاشت تنک تهی
 \IF{$\circ=s$}
     \FORALL{$b\in A_{X_s}$}
-        \FORALL{$X_j\in N_b^{(\Delta)}(s)$}
+        \FORALL{$X_j\in N_b^{(\Delta)}(s)$ با $\pi_\circ(b\mid s,\bot)\widetilde q_b(j\mid s)>0$}
             \STATE $\nu_1(j,b)\gets
-            \pi_s(b\mid s,\bot)\widetilde q_b(j\mid s)$
+            \pi_\circ(b\mid s,\bot)\widetilde q_b(j\mid s)$
         \ENDFOR
     \ENDFOR
 \ELSE
     \IF{$B_\star=\varnothing$ یا سیاست آغازِ مجاز موجود نیست}
         \STATE \textbf{بازگردان} وضعیت نامعتبر
     \ENDIF
-    \STATE تعیین مجموعهٔ مجاز آغاز از $B_\star$
-    مطابق قرارداد سیاست در بخش~\ref{cmp:subsec:ch3-out-of-graph-policy}
-    \IF{مجموعهٔ مجاز آغاز تهی است}
+    \STATE $A\gets\{b\in B_\star:\pi_\circ(b\mid\star,\bot)>0\}$
+    (احتمال ویژگی نامجاز طبق قرارداد سیاست صفر است)
+    \STATE $z\gets\sum_{b\in A}\pi_\circ(b\mid\star,\bot)$
+    \IF{$z=0$}
         \STATE \textbf{بازگردان} وضعیت نامعتبر
     \ENDIF
-    \STATE محدودسازی و نرمال‌سازی سیاست آغاز
-    فقط روی همان مجموعه؛ در صورت صفر بودن
-    جرم مجاز، بازگردان وضعیت نامعتبر
-    \FORALL{$b\in B_\star$ با $\pi_\star(b\mid\star,\bot)>0$}
-        \FORALL{$X_j\in N_b^{(\Delta)}(\star)$}
+    \FORALL{$b\in A$}
+        \FORALL{$X_j\in N_b^{(\Delta)}(\star)$ با $\widetilde q_b(j\mid\star)>0$}
             \STATE $\nu_1(j,b)\gets
-            \pi_\star(b\mid\star,\bot)
+            \frac{\pi_\circ(b\mid\star,\bot)}{z}
             \widetilde q_b(j\mid\star)$
         \ENDFOR
     \ENDFOR
@@ -1586,9 +1575,9 @@ $s=\varnothing$ می‌گذاریم.
 \caption{زیرروال $\operatorname{Advance}$: انتشار یک گام کامل}
 \label{cmp:alg:ch3-advance-walk-state}
 \begin{algorithmic}[1]
-\REQUIRE توزیع حالت $\nu$ (مؤلفه‌های ذخیره‌نشده صفر)؛
+\REQUIRE توزیع معتبر حالت $\nu$ روی $\mathcal S_s$ برای مبدأ آموزشی یا $\mathcal S$ در حالت برون‌گراف (مؤلفه‌های ذخیره‌نشده صفر)؛
 $s\in\{1,\ldots,n\}\cup\{\varnothing\}$؛
-سیاست ثابتِ برگزیده $\pi$؛
+سیاست ثابتِ برگزیده $\pi$ (برای مبدأ آموزشی همان $\pi_s$)؛
 $N_b^{(\Delta)}$ و $\widetilde q_b$؛
 حافظهٔ موقت $\mathcal C_s$، در صورت $s\ne\varnothing$
 (قابل به‌روزرسانی درجا)
@@ -1638,10 +1627,10 @@ $c_s=y_s$ مطابق
 \begin{algorithmic}[1]
 \REQUIRE مبدأ $s\in\{1,\ldots,n\}$؛
 بردار آمادهٔ $\boldsymbol\alpha^{(H)}$؛ سیاست برگزیدهٔ $\pi_s$؛
-مرجع برچسب‌دار $D,Y$؛
+مرجع برچسب‌دار $D,Y$ با برچسب $y_j$ مشخص‌شده از سطر یک‌داغ $Y_{j,:}$؛
 $N_b^{(\Delta)}$ و $\widetilde q_b$
 \ENSURE بازنمایی نمونه‌ای $h_s$
-و بازنمایی برچسبی $\mathscr Y_s$
+و بازنمایی برچسبی $\mathscr Y_s$ (در فرض‌های مدل، آغاز آموزشی معتبر است)
 \STATE $\mathcal C_s\gets\varnothing$؛ حافظهٔ موقت سطرهای اصلاح‌شده
 \STATE $\nu\gets
 \operatorname{FirstState}(s;\pi_s,D,N,\widetilde q)$
@@ -1676,8 +1665,7 @@ $\widetilde P_{\mathcal S}^{(c)}$
 دقیقاً ماتریس
 $\widetilde B^{(c,H)}$ در
 رابطه~\eqref{cmp:eq:ch3-sparse-precompute-matrix}
-را می‌سازد. بردارهای $U_{i,b,:}$
-صرفاً متغیرهای موقت محاسبه‌اند؛
+را می‌سازد. بردارهای $U_{i,b,:}$ صرفاً متغیرهای موقت محاسبه‌اند و با ماتریس نقاط آغاز در تحلیل هندسهٔ سیاست یکسان نیستند؛ در هر تکرار ابتدا همهٔ مقادیر $U$ از $G$ قبلی و سپس همهٔ مقادیر $G^+$ از $U$ ساخته می‌شوند.
 هیچ ماتریس انتقالی در حافظه
 تشکیل نمی‌شود.
 
@@ -1685,9 +1673,9 @@ $\widetilde B^{(c,H)}$ در
 \caption{روند $\operatorname{PrecomputeLabels}$: بازگشت پس‌روندهٔ مشترک}
 \label{cmp:alg:ch3-precompute-labels}
 \begin{algorithmic}[1]
-\REQUIRE مرجع $D,Y$؛ سیاست ثابت $\pi^{(c)}$؛
+\REQUIRE مرجع $D,Y$؛ سیاست میانی ثابت $\pi^{(c)}$ (در خانوادهٔ مشترک $\pi$)؛
 بردار آمادهٔ $\boldsymbol\alpha^{(H)}$؛ $N_b^{(\Delta)}$، $\widetilde q_b$
-\ENSURE $\widetilde B^{(c,H)}\in\mathbb R^{m\times K}$
+\ENSURE $\widetilde B^{(c,H)}\in(\Delta_K)^m$
 \FORALL{$(X_i,a)\in\mathcal S$}
     \STATE $G_{(i,a),:}\gets\alpha_H^{(H)}Y_{i,:}$
 \ENDFOR
@@ -1743,8 +1731,8 @@ $\Delta_K$، یعنی فضای توزیع‌های احتمال روی $K$ بر�
 \label{cmp:alg:ch3-query-exact-walk}
 \begin{algorithmic}[1]
 \REQUIRE نمونهٔ جدید $X_\star$، سیاست فرضیهٔ
-برگزیدهٔ $\pi^{(c)}$ و سطر آغاز مجاز
-$\pi_\star^{(c)}$؛ مدل ثابت شامل
+برگزیدهٔ $\pi^{(c)}$ و سطر آغاز
+$\pi_\star^{(c)}$ (ممکن است تعریف‌نشده باشد)؛ مدل ثابت شامل
 $D,Y,\boldsymbol\alpha^{(H)},N_b^{(\Delta)},\widetilde q_b$؛
 خروجی مشترک $(B_\star,\mathcal Q_\star)$
 زیرروال $\operatorname{QueryVertical}$؛
@@ -1758,7 +1746,7 @@ B_\star,\mathcal Q_\star)$
     \STATE \textbf{بازگردان} وضعیت نامعتبر
 \ENDIF
 \IF{ماتریس $\widetilde B^{(c,H)}$ متناظر با گراف، برچسب‌ها،
-سیاست و ضرایب جاری موجود است}
+سیاست میانی، ترتیب حالت‌ها و ضرایب جاری موجود است}
     \STATE $\mathscr Y_\star^{(c)}\gets
     \sum_{(X_j,b)\in\operatorname{supp}(\nu)}
     \nu(j,b)\widetilde B_{(j,b),:}^{(c,H)}$
@@ -1801,7 +1789,5 @@ $N_b^{(\Delta)}$ و
 $\widetilde q_b$ ثابت می‌مانند.
 ماتریس $\widetilde B^{(c,H)}$
 نیز پس از هر تغییر سیاست،
-نیازمند بازسازی است و صرفاً
-برای سیاست ثابتِ استنتاج
-قابل استفادهٔ مشترک خواهد بود.
+نیازمند بازسازی است اگر تغییر سیاست به انتقال‌های میانی مربوط باشد؛ تغییر صرفِ سطر آغاز نیازمند بازسازی آن نیست. تغییر گراف، برچسب‌ها، ترتیب حالت‌ها یا ضرایب افق نیز اعتبار پیش‌محاسبه را از میان می‌برد. در خانوادهٔ مشترک اندیس طبقه در همهٔ این روندها حذف می‌شود. در خانوادهٔ طبقه‌محور، بازنمایی نامعتبر یک فرضیه به روند پیش‌بینی گزارش می‌شود؛ حذف آن فرضیه از مجموعهٔ نامزدها مجاز نیست (زیربخش~\ref{cmp:subsec:ch3-out-of-graph-policy}).
 
