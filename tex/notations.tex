@@ -303,11 +303,11 @@
 \notationrowalg{v_x}{نشانگر معتبر بودن پیش‌بینی یک پرس‌وجو؛ از این نماد در سنجش معیارها استفاده نمی‌شود مگر با مقدار یک}{cmp:alg:ch3-heldout-validation}
 \notationrowalg{\mathcal Q_{\mathrm{bad}}}{شناسه‌های پرس‌وجوهای فاقد پیش‌بینی معتبر}{cmp:alg:ch3-heldout-validation}
 \notationrowalg{\mathsf{Conf}^{\mathrm{val}},\ \mathcal R_{\mathrm{val}}}{ماتریس اغتشاش و گزارش معیارهای اعتبارسنجی با مدل ثابت}{cmp:alg:ch3-heldout-validation}
-\notationgroup{هندسهٔ سیاست و مسئله معکوس سیاست}
+\notationgroup{هندسهٔ سیاست}
 \notationrow{B^{(H)},\ B_s^{(H)}}{هندسهٔ پایهٔ رأس‌ها با سیاست مشترک، در گراف کامل و گراف کاهش‌یافتهٔ مبدأ}{cmp:eq:ch3-geometry-origin-B}
 \notationrow{u_{s,b}^{(H)}}{بازنمایی نمونه با انتخاب قطعی ویژگی آغازین و سیاست میانی ثابت}{cmp:eq:ch3-geometry-initial-feature-points}
 \notationrow{\mathcal P_s,\ \mathcal P_c^{\mathrm{ctr}}}{چندوجهی بازنمایی‌های نمونه و مراکز طبقه با سیاست میانی ثابت؛ قرارداد بسته}{cmp:eq:ch3-geometry-center-minkowski}
-\notationrow{p_s,\ U_s,\ d_s}{احتمال‌های آغاز، ماتریس نقاط آغاز قطعی و شمار ویژگی‌های موجود نمونه در تحلیل حاشیه}{cmp:eq:ch3-geometry-relative-margin-linear}
+\notationrow{p_s,\ \mathsf U_s,\ d_s}{احتمال‌های آغاز، ماتریس نقاط آغاز قطعی و شمار ویژگی‌های موجود نمونه در تحلیل حاشیه}{cmp:eq:ch3-geometry-origin-representation}
 \notationrow{\widetilde m_{s,r},\ Q_s}{حاشیهٔ نسبی زوجی و ماتریس ضرایب حاشیه برای نمونه}{cmp:eq:ch3-geometry-relative-margin-Q}
 \notationrow{E_s,\ r_s,\ r_c}{فضای جهت‌های هندسی نمونه، بعد آفین چندوجهی نمونه و بعد آفین چندوجهی مرکز طبقه در تحلیل سیاست}{cmp:eq:ch3-geometry-individual-polytope-dimension}
 \notationrow{\mathsf A,\ \mathcal E}{عملگر خطی میانگین‌گیری طبقه‌ای و فضای جهت‌های بالقوهٔ حافظ مراکز}{cmp:eq:ch3-geometry-free-dimension-summary}
@@ -315,12 +315,12 @@
 \notationrow{\mathfrak F_\pi^\bot,\ \mathfrak F_{\mathscr Y}^\bot,\ \mathfrak F_{\mathcal V}^\bot}{مجموعه‌های پارامترهای آغاز هم‌سیاست، هم‌بازنمایی و هم‌مرکز}{cmp:eq:ch3-geometry-parametric-fiber-sets}
 \notationrow{J_\pi,\ J_{\mathscr Y},\ J_{\mathcal V}}{ژاکوبین‌های احتمال‌های آغاز، بازنمایی‌ها و مراکز نسبت به پارامترهای آغاز}{cmp:eq:ch3-geometry-parametric-start-jacobians}
 \notationrow{r_\pi,\ r_{\mathscr Y},\ r_{\mathcal V}}{رتبهٔ ژاکوبین‌های متناظر در تحلیل موضعی درجات آزادی}{cmp:eq:ch3-geometry-freedom-summary}
-\notationrow{\overline U_c,\ \mathsf U_c}{میانگین و کنارهم‌گذاری افقی ماتریس‌های نقاط آغاز اعضای طبقه در سیاست ثابت با ماسک یکسان}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
+\notationrow{\overline{\mathsf U}_c,\ \mathsf U_c^{\mathrm{cat}}}{میانگین و کنارهم‌گذاری افقی ماتریس‌های نقاط آغاز اعضای طبقه در سیاست ثابت با ماسک یکسان}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
 \notationrow{\mathcal T_{\mathscr Y}}{فضای جهت‌های هندسی حافظ مراکز قابل ایجاد در مرتبهٔ اول توسط خانوادهٔ پارامتری}{cmp:eq:ch3-geometry-saturation-summary}
 \notationrow{\alpha_s,\ \alpha_s^\star}{حاشیهٔ کمینهٔ فعلی نمونه و بیشترین حاشیهٔ نسبی مستقل آن؛ متمایز از ضرایب گشت}{cmp:eq:ch3-geometry-individual-margin-optimum}
 \notationrow{\alpha_{\mathrm{current}},\ \alpha^\star_{\mathrm{fixed}},\ \alpha^\star_{\mathrm{relaxed}},\ \alpha^\star_{\mathrm{independent}}}{حاشیه‌های سراسری فعلی، ثابت هم‌مرکز، آزاد هم‌مرکز و مستقل بدون قید هم‌مرکزی}{cmp:eq:ch3-geometry-independent-margin-hierarchy}
 \notationrow{\mathcal D_c(t)}{ناحیهٔ حاشیهٔ نسبی دست‌کم $t$ برای طبقهٔ $c$}{cmp:eq:ch3-geometry-individual-safe-region}
-\notationrow{w_{s,r},\ \lambda_c,\ \mathcal G,\ A_G}{وزن نامنفی قید حاشیه، ضریب آزاد قید مجموع بازنمایی طبقه، افراز نمونه‌ها به گروه‌های آغاز مشترک و مجموعهٔ ویژگی‌های موجود مشترک گروه در دوگان حاشیه}{cmp:eq:ch3-geometry-relative-margin-centered-dual}
+\notationrow{w_{s,r},\ \mu_c^{\mathrm{ctr}},\ \mathcal G,\ A_G}{وزن نامنفی قید حاشیه، ضریب آزاد قید مجموع بازنمایی طبقه، افراز نمونه‌ها به گروه‌های آغاز مشترک و مجموعهٔ ویژگی‌های موجود مشترک گروه در دوگان حاشیه}{cmp:eq:ch3-geometry-relative-margin-centered-dual}
 \notationrow{F_\alpha,\ L_\alpha}{مجموع وزنی قدر مطلق انحراف حاشیه و کسری حاشیه از سطح هدف در تحلیل هم‌مرکز}{cmp:eq:ch3-geometry-relative-margin-deficit}
 \notationrow{\Pi_{\mathcal V},\ \mathcal A(\mathcal V^\star)}{فرافکن متعامد روی فضای پوچ ژاکوبین مراکز و مجموعهٔ آرایش‌های رهاسازی‌شدهٔ هم‌مرکز}{cmp:eq:ch3-geometry-parametric-relaxed-center-arrangements}
 \notationrow{g_f,\ g_{\theta,f}}{گرادیان معیار هندسی نسبت به بازنمایی‌های برداری‌شده و پارامترهای آغاز با مرکز شاهد ثابت}{cmp:eq:ch3-geometry-parametric-general-stationarity}
@@ -328,9 +328,12 @@
 \notationrow{M_{\mathcal V}}{ژاکوبین مؤثر تغییر بازنمایی در جهت‌های مرتبهٔ اول حافظ مراکز}{cmp:eq:ch3-geometry-parametric-feasible-Jacobian}
 \notationrow{E_{\mathrm{unattainable}},\ E_{\mathrm{unattainable}}^{\mathrm{bal}}}{نسبت معمول و متوازن نمونه‌های هندسی اصلاح‌ناپذیر با مرزهای ثابت}{cmp:eq:ch3-geometry-unattainable-fraction}
 \notationrow{P(t),\ P^\star(t)}{پوشش حاشیهٔ نسبی فعلی و دست‌یافتنی مستقل در سطح $t$}{cmp:eq:ch3-geometry-individual-margin-coverage}
+\notationrow{a_{c,r},\ \alpha}{بردار ضرایب خطی حاشیهٔ KL زوجی و سطح هدف حاشیهٔ نسبی؛ $\alpha$ وزن گام گشت نیست}{cmp:eq:ch3-geometry-relative-margin-normalized}
+\notationrow{\mathfrak C}{فضای مراکز دست‌یافتنی خانوادهٔ گره‌محور مشترک}{cmp:eq:ch3-geometry-attainability-sandwich}
 \notationrow{\mathfrak P}{فضای سیاست‌های مؤثر مجاز در تحلیل هندسه}{cmp:eq:ch3-geometry-target-feasibility}
 \notationrow{f_{s,t}(i,a,b)}{جریان احتمال انتخاب ویژگی در سیاست رهاسازی‌شده}{cmp:eq:ch3-geometry-flow-definition}
 \notationrow{\mathfrak C_{\mathrm{in}},\ \mathfrak C_{\mathrm{flow}},\ \mathfrak C_{\mathrm{Bellman}}}{کران داخلی، فضای جریان رهاسازی‌شده و کران بیرونی مختصه‌ای بلمن}{cmp:eq:ch3-geometry-attainability-sandwich}
+\notationgroup{مسئلهٔ معکوس سیاست}
 \notationrow{z=\operatorname{vec}(Z)}{بردار پارامترهای سیاست}{cmp:eq:ch3-center-forward-map}
 \notationrow{\mathcal F_{\beta,\lambda,H}}{نگاشت سیاست به مراکز}{cmp:eq:ch3-center-forward-map}
 \notationrow{\mathcal V^\star}{مراکز هدف}{cmp:eq:ch3-center-inverse-loss}
