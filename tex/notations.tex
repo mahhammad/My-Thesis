@@ -63,7 +63,7 @@
 \notationrow{\alpha_t(\beta,\lambda)}{سهم کلی گام $t$ام در امید بازنمایی گشت بدون سقف}{cmp:eq:ch3-h-alpha}
 \notationrow{\mathscr H,\ h_{ij}}{ماتریس توزیع همسایگی نمونه‌ها و درایهٔ $(i,j)$ آن}{cmp:eq:ch3-H}
 \notationrowpage{Y,\ Y_{jk}}{ماتریس یک‌داغ برچسب‌های مرجع و درایهٔ آن}{cmp:eq:ch3-Y-script}
-\notationrow{\mathscr Y,\ \mathscr Y_i}{ماتریس توزیع برچسب همسایگی و سطر نمونهٔ $X_i$}{cmp:eq:ch3-Y-script}
+\notationrow{\mathscr Y,\ \mathscr Y_i}{ماتریس توزیع برچسب همسایگی و سطر نمونهٔ $X_i$؛ درایهٔ طبقهٔ $k$ با $\mathscr Y_{ik}$ نشان داده می‌شود}{cmp:eq:ch3-Y-script}
 % Reviewed: Section 3.2.1 (Issue #100, N05/N06).
 \notationgroup{سیاست پارامتری انتخاب ویژگی}
 \notationrowpage{d}{شمار ویژگی‌های فضای $A_D$؛ $d=|A_D|$}{cmp:par:ch3-parametric-families}
@@ -76,7 +76,7 @@
 \notationrowpage{\widetilde\Pi_i^{(s)}}{ماتریس احتمال انتخاب ویژگی نمونهٔ جاری تحت سیاست برگزیدهٔ مبدأ؛ شامل سطر آغاز و سطرهای صفر ناموجود}{cmp:par:ch3-policy-probability-matrix}
 % Reviewed: Sections 3.2.2 and 3.2.3.
 \notationgroup{سیاست ثابت و یکنواخت}
-\notationrow{Z,\ Z^{(c)}}{ماتریس ثابت امتیاز مشترک و ماتریس ثابت عضو طبقهٔ $c$؛ درایه‌ها $z_{ab}$ و $z^{(c)}_{ab}$}{cmp:eq:ch3-fixed-policy-matrix}
+\notationrow{Z,\ Z^{(c)}}{ماتریس ثابت امتیاز مشترک و ماتریس ثابت عضو طبقهٔ $c$؛ درایه‌ها $z_{ab}$ و $z^{(c)}_{ab}$، با $a=\bot$ برای آغاز}{cmp:eq:ch3-fixed-policy-matrix}
 \notationrow{\pi_s^U}{سیاست یکنواخت انتخاب ویژگی تحت قرارداد گشت از مبدأ $X_s$}{cmp:eq:ch3-uniform-policy}
 \notationrow{P_s^U}{ماتریس گذار روی فضای نمونه‌ها در سیاست یکنواخت برای مبدأ $X_s$}{cmp:eq:ch3-uniform-T}
 \notationrow{h_s^U}{امید دقیق توزیع همسایگی مبدأ $X_s$ تحت سیاست یکنواخت}{cmp:eq:ch3-uniform-h}
@@ -97,6 +97,9 @@
 \notationrow{D_\star,\ D_\star^{(c)}}{نمونه‌های مرجع دارای دست‌کم یک ویژگی مشترک با نمونهٔ جدید و زیرمجموعهٔ متعلق به طبقهٔ مفروض $c$}{cmp:eq:ch3-out-of-graph-overlap-set}
 \notationrow{\pi_{c,i}^\star(b\mid\bot)}{توزیع آغاز نمونهٔ مرجع محدود به ویژگی‌های مشترک با نمونهٔ جدید}{cmp:eq:ch3-out-of-graph-start-probability}
 \notationrow{\overline\pi_{c,\star}(b\mid\bot)}{سیاست آغاز نمونهٔ جدید حاصل از میانگین‌گیری احتمال‌ها}{cmp:eq:ch3-out-of-graph-mean-start-probability}
+% Reviewed: simplex used in the migrated fixed-point proof.
+\notationgroup{فضای توزیع‌های احتمال}
+\notationrow{\Delta_K}{سیمپلکس توزیع‌های احتمال روی $K$ عضو؛ دارای بعد افاین $K-1$}{eq:app-pd-simplex}
 \end{longtable}
 \endgroup
 \cleardoublepage
