@@ -668,7 +668,7 @@ $\overline d'=a\overline d+b$ و $\sigma'=a\sigma$ است، پس
 $(\overline d'-d'_c)/\sigma'=(\overline d-d_c)/\sigma$.
 این ناوردایی درباره \emph{امتیازهای نرمال‌شده} است، نه فاصله‌های KL اصلی.
 
-برای نمونه مثبت‌سازی متن اصلی، $u_c=\max_rd_r-d_c$ تعریف شده است. اگر فاصله‌ها متناهی و غیریکسان باشند، آنگاه $u_c\ge0$ و $\sum_cu_c>0$. تحت همان تغییر آفین، $u'_c=au_c$ و بنابراین:
+به‌عنوان تبدیل دیگری برای مثبت‌سازی امتیازها، $u_c=\max_rd_r-d_c$ تعریف شده است. اگر فاصله‌ها متناهی و غیریکسان باشند، آنگاه $u_c\ge0$ و $\sum_cu_c>0$. تحت همان تغییر آفین، $u'_c=au_c$ و بنابراین:
 \begin{equation}\label{eq:app-ch3-softmax-L1}
 \frac{u'_c}{\sum_ru'_r}
 =\frac{au_c}{a\sum_ru_r}
@@ -762,7 +762,7 @@ $E_\Omega=\sum_c\omega_c|C_c|^{-1}\sum_{i\in C_c}
 \mathbf1_{\{\widehat y_i\ne y_i\}}$
 و میانگین زیان لگاریتمی نرمال‌شده با همان وزن‌ها
 $NLL_{\mathrm{norm},\Omega}$، نتیجه می‌شود:
-\begin{equation}\label{cmp:eq:ch3-normalized-NLL-margin-bound}
+\begin{equation}\label{eq:app-ch3-normalized-weighted-error-upper}
 NLL_{\mathrm{norm},\Omega}\le C_K+(B_K-C_K)E_\Omega.
 \end{equation}
 از سوی دیگر، اگر پیش‌بینی نادرست باشد، احتمال طبقهٔ واقعی
