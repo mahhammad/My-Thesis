@@ -86,7 +86,7 @@
 \notationrow{Z^{\mathrm{node}},\ Z^{\mathrm{node,class}}}{آرایه‌های کامل امتیاز گره‌محور و گره--طبقه؛ اندیس گره به نمونهٔ جاری و اندیس طبقه به عضو سیاست مبدأ اشاره دارد}{cmp:eq:ch3-policy-family-shapes}
 % Reviewed: General softmax properties; references point to the active text.
 \notationgroup{نرمال‌سازی با بیشینهٔ هموار}
-\notationrow{\tau_\psi}{دمای مثبت نرمال‌سازی امتیازهای حاصل از سنجهٔ $\psi$؛ در تحلیل عمومی پیوست با $\tau$ نشان داده می‌شود}{cmp:eq:ch3-margin-softmax}
+\notationrow{\tau_\psi}{دمای مثبت نرمال‌سازی امتیازهای حاصل از سنجهٔ $\psi$؛ در تحلیل عمومی پیوست با $\tau$ نشان داده می‌شود}{cmp:eq:ch3-fixed-margin-softmax}
 \notationrowalg{q\in\{\bot,1,2\}}{انتخاب اختیاری تثبیت نرم یک یا دو امتیازها؛ $\bot$ به معنی عدم تثبیت نرم است؛ این قرارداد با احتمال انتقال عمودی $q_b^{(s)}$ متفاوت است}{cmp:alg:ch3-margin-probabilities}
 % Reviewed: Section 3.2.5 (Issue #100, N07–N09).
 \notationgroup{سیاست آغاز نمونهٔ جدید}
@@ -102,6 +102,7 @@
 \notationgroup{ماتریس انتقال و توزیع نخستین گام}
 \notationrowpage{m}{شمار حالت‌های معتبر نمونه--ویژگی؛ $m=|\mathcal S|$}{cmp:subsec:ch3-block-matrix-transition}
 \notationrow{\mathcal S_s,\ m_s}{فضای حالت پس از کنارگذاشتن نمونهٔ مبدأ و اندازهٔ آن}{cmp:eq:ch3-state-space}
+\notationrowpage{c_s}{اندیس عضو سیاست طبقه‌محور در آموزش؛ $c_s=y_s$}{cmp:subsec:ch3-block-matrix-transition}
 \notationrow{q_b(j\mid i)}{احتمال انتقال عمودی پایه، مستقل از مبدأ}{cmp:eq:ch3-base-vertical-transition}
 \notationrow{P_{\mathcal S}^{(c)}}{ماتریس انتقال پایه روی حالت‌های معتبر برای سیاست عضو طبقهٔ $c$}{cmp:eq:ch3-base-valid-transition}
 \notationrow{\Lambda_s}{ماتریس اصلاح درایه‌ای انتقال‌ها پس از محدودسازی به مبدأ $s$}{cmp:eq:ch3-origin-correction-matrix}
@@ -205,6 +206,17 @@
 \notationgroup{روند پیش‌بینی برچسب}
 \notationrowalg{\mathcal C}{مجموعهٔ ناتهی طبقه‌های درخواستی در زیرروال محاسبهٔ حاشیه}{cmp:alg:ch3-class-margins}
 \notationrowalg{\mathcal M_{\mathrm{tr}}}{بستهٔ ثابت مدل برای پیش‌بینی؛ مرجع، سیاست و قاعدهٔ آغاز، مراکز، ضرایب گشت و داده‌های گراف و پیش‌محاسبه‌های معتبر}{cmp:alg:ch3-predict-label}
+% Reviewed: Section 3.5 notation.
+\notationgroup{توابع زیان و پارامترهای یادگیری}
+\notationrowsec{\theta}{پارامترهای قابل‌آموزش سیاست انتخاب ویژگی، در صورت پارامتری یا ناپارامتری؛ با بردارسازی در $\mathbb R^{|\theta|}$}{cmp:subsec:ch3-training-loss-contract}
+\notationrow{|\theta|}{شمار مؤلفه‌های اسکالر قابل‌آموزش سیاست پس از بردارسازی؛ نه نرم بردار یا لزوماً شمار درجات آزادی مؤثر}{cmp:eq:ch3-trainable-parameter-count}
+\notationrow{\ell_i}{زیان نمونهٔ آموزشی؛ نوع زیان در صورت نیاز با بالانویس مشخص می‌شود}{cmp:eq:ch3-training-weighted-loss}
+\notationrow{\Omega,\ \omega_c}{بردار وزن طبقه‌ها و وزن طبقهٔ $c$ در تجمیع زیان}{cmp:eq:ch3-training-weighted-loss}
+\notationrow{\mathcal L_{\mathrm{tr}}(\theta)}{تابع زیان وزن‌دار کل آموزش؛ با وزن یکسان طبقه‌ها متوازن است}{cmp:eq:ch3-training-weighted-loss}
+\notationrow{\tau_{\mathrm{SG}}}{پهنای گذار زیان سیگموئیدی}{cmp:eq:ch3-training-sigmoid-sample}
+\notationrow{g_{\tau_{\mathrm{SG}}}(\gamma_{i,y_i}^{(\psi)})}{حساسیت نرمال‌شدهٔ زیان سیگموئیدی نسبت به حاشیه با بیشینهٔ یک؛ نه گرادیان سیاست}{cmp:eq:ch3-training-sigmoid-sensitivity}
+\notationrow{\tau_{\mathrm{SP}}}{پارامتر مثبت مقیاس زیان سافت‌پلاس}{cmp:eq:ch3-training-softplus-sample}
+\notationrowsec{\ell_i^{\mathrm{SP}},\ \ell_i^{\mathrm{NLL}}}{زیان سافت‌پلاس و زیان لگاریتمی مبتنی بر حاشیه‌های تعلق، هنگام مقایسهٔ دو صورت}{cmp:subsec:ch3-training-softplus-loss}
 \end{longtable}
 \endgroup
 \cleardoublepage
