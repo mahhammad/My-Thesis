@@ -99,7 +99,7 @@
 \notationrow{\overline\pi_{c,\star}(b\mid\bot)}{سیاست آغاز نمونهٔ جدید حاصل از میانگین‌گیری احتمال‌ها}{cmp:eq:ch3-out-of-graph-mean-start-probability}
 % Reviewed: simplex used in the migrated fixed-point proof.
 \notationgroup{فضای توزیع‌های احتمال}
-\notationrow{\Delta_K}{سیمپلکس توزیع‌های احتمال روی $K$ عضو؛ دارای بعد افاین $K-1$}{eq:app-pd-simplex}
+\notationrow{\Delta_k}{سیمپلکس توزیع‌های احتمال روی $k$ عضو؛ دارای بعد افاین $k-1$}{cmp:eq:ch3-probability-simplex}
 % Reviewed: Section 3.3.1 and migrated block factorization.
 \notationgroup{ماتریس انتقال و توزیع نخستین گام}
 \notationrowpage{m}{شمار حالت‌های معتبر نمونه--ویژگی؛ $m=|\mathcal S|$}{cmp:subsec:ch3-block-matrix-transition}
@@ -115,6 +115,24 @@
 \notationrow{\rho_\star^{(c)}}{توزیع نخستین گام نمونهٔ جدید تحت فرضیهٔ طبقهٔ $c$}{cmp:eq:ch3-query-first-state}
 \notationrow{V_{ij},\ \Pi_i^{(c)},\ P_{ij}^{(c)}}{بلوک‌های انتقال عمودی، انتخاب ویژگی و انتقال کامل در نمایش کمکی}{cmp:eq:ch3-block-Tij}
 \notationrow{\mathsf F^{(c)},\ \mathsf V,\ \mathsf P^{(c)}}{عوامل ضربی و ماتریس سراسری کمکیِ $nd$بعدی}{cmp:eq:ch3-block-factorization}
+% Reviewed: Section 3.3.2, observation proof and shared precompute.
+\notationgroup{انتقال چندگامی، امید دقیق و تقریب}
+\notationrow{\xi}{اندیس تصادفی گام مشاهده‌شده؛ نه پارامتر هموارسازی}{cmp:eq:ch3-weighted-observation-position}
+\notationrow{\mathscr Y_\star,\ \mathscr Y_\star^{(c)}}{بازنمایی برچسبی مشترک نمونهٔ جدید یا بازنمایی آن تحت فرض تعلق به طبقهٔ $c$}{cmp:eq:ch3-new-sample-representation}
+\notationrow{\mathsf M^{(X)},\ \mathsf M^{(Y)}}{ماتریس‌های تجمیع مشترکِ گراف مرجع به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
+\notationrow{\mathsf M_s^{(X)},\ \mathsf M_s^{(Y)}}{ماتریس‌های تجمیع حالت‌ها به نمونه و برچسب}{cmp:eq:ch3-state-aggregation-matrices}
+\notationrow{H}{سقف عددی طول گشت؛ متمایز از تابع آنتروپی $H(\cdot)$}{cmp:eq:ch3-capped-alpha}
+\notationrow{L_H}{طول گشت سقف‌دار}{cmp:eq:ch3-capped-alpha}
+\notationrow{p_\ell^{(H)}}{احتمال طول گشت سقف‌دار}{cmp:eq:ch3-capped-alpha}
+\notationrow{\alpha_t^{(H)}}{وزن دقیق گام $t$ با سقف $H$}{cmp:eq:ch3-capped-alpha}
+\notationrow{\nu_{s,t}}{توزیع حالت‌ها بلافاصله پس از گام $t$ام گشت مبدأ $X_s$، با قرارداد $\nu_{s,1}=\rho_s$}{cmp:eq:ch3-multistep-state}
+\notationrow{B^{(c,H)}}{ماتریس مشترکِ بازنمایی برچسبی تا افق $H$ برای سیاست $c$ در نمونهٔ جدید}{cmp:eq:ch3-new-sample-precompute}
+\notationrow{G_t^{(c)}}{ماتریس کمکی بازگشت پس‌رونده برای پیش‌محاسبهٔ نمونه‌های جدید}{cmp:eq:ch3-new-sample-backward}
+\notationrow{G_{s,t}}{ماتریس محاسبه پس‌رونده امید}{cmp:eq:ch3-matrix-backward-recursion}
+\notationrow{\widehat{\mathscr Y}_{s,r}}{بازنمایی تقریبی با $r$ گام از افق ثابت $H$}{cmp:eq:ch3-matrix-truncated}
+\notationrow{\varepsilon_r}{جرم وزن حذف‌شده در تقریب}{cmp:eq:ch3-matrix-truncated}
+\notationrow{\widetilde B^{(c,H)}}{ماتریس مشترک پیش‌محاسبهٔ بازنمایی برچسبی روی گراف عمودی تنک‌شده}{cmp:eq:ch3-sparse-precompute-matrix}
+\notationrow{\boldsymbol\alpha^{(H)}}{بردار ضرایب گام‌های گشت سقف‌دار، مشترک میان روندها}{cmp:eq:ch3-capped-alpha}
 \end{longtable}
 \endgroup
 \cleardoublepage
