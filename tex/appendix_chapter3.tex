@@ -448,15 +448,15 @@ $q_u\in[L_{c,u},\overline U_{c,u}]$،
 و نامساوی داده‌پردازی می‌دهد
 \[
 d_{\mathrm{JS}}(p,q)\ge
-\operatorname{JSD}_2(p_u,q_u),\qquad
-\operatorname{JSD}_2(a,b)
+d_{\mathrm{JS}}(\operatorname{Bern}(p_u),\operatorname{Bern}(q_u)),\qquad
+d_{\mathrm{JS}}(\operatorname{Bern}(a),\operatorname{Bern}(b))
 =h((a+b)/2)-\tfrac12(h(a)+h(b)),
 \]
-که $h(t)=-t\log t-(1-t)\log(1-t)$ با $0\log0=0$ است.
+که $\operatorname{Bern}(a)=(a,1-a)$ و $h(t)=-t\log t-(1-t)\log(1-t)$ با $0\log0=0$ است.
 برای $a$ ثابت، این واگرایی در $b=a$ کمینه می‌شود و روی
 هر سوی $a$ یکنواخت است: برای $0<a,b<1$،
 \[
-\frac{\partial}{\partial b}\operatorname{JSD}_2(a,b)
+\frac{\partial}{\partial b}d_{\mathrm{JS}}(\operatorname{Bern}(a),\operatorname{Bern}(b))
 =\tfrac12\left[
 h'\!\left(\frac{a+b}{2}\right)-h'(b)\right],
 \qquad h'(x)=\log\frac{1-x}{x}.
@@ -467,7 +467,7 @@ $b-a$ است؛ در مرزهای سیمپلکس نیز حکم با پیوستگ�
 $b^\star=\min\{\overline U_{c,u},\max\{L_{c,u},p_u\}\}$،
 \begin{equation}\label{eq:app-ch3-feasibility-js-lower}
 \boxed{d_{\mathrm{JS}}(p,q)\ge
-\operatorname{JSD}_2(p_u,b^\star)
+d_{\mathrm{JS}}(\operatorname{Bern}(p_u),\operatorname{Bern}(b^\star))
 \ge\tfrac12\operatorname{dist}(p_u,
 [L_{c,u},\overline U_{c,u}])^2.}
 \end{equation}
@@ -780,7 +780,7 @@ $NLL_\Omega\le \log K-I(\mathcal V)$
 را به تفصیل اثبات می‌کنیم. این استدلال
 برای فاصله KL و بازنمایی مشترک است.
 
-برای یک توزیع احتمال ثابت $U$، تابع $f_U(V)=\exp[-D_{\mathrm{KL}}(U\|V)]$ را در نظر می‌گیریم. با تعریف آنتروپی داریم:
+برای یک توزیع احتمال ثابت $U$، تابع $f_U(V)=\exp[-d_{\mathrm{KL}}(U,V)]$ را در نظر می‌گیریم. با تعریف آنتروپی داریم:
 \begin{equation}\label{eq:app-ch3-f-KL-product}
 f_U(V)=\exp(H(U))\prod_{d=1}^{K}V(d)^{U(d)}.
 \end{equation}
@@ -794,7 +794,7 @@ f_U(V)=\exp(H(U))\prod_{d=1}^{K}V(d)^{U(d)}.
 از تعریف خطای نمونه در رابطه~\eqref{cmp:eq:ch3-NLL-sample} و گرفتن لگاریتم از رابطه~\eqref{cmp:eq:ch3-NLL-Jensen} داریم:
 \[
 \ell_i\le d_{i,y_i}+\log K-
-D_{\mathrm{KL}}(\mathscr Y_i\|\overline{\mathcal V}).
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V}).
 \]
 با وزن‌های یکنواخت، میانگین متوازن جمله اول برابر $R$ است و میانگین متوازن جمله آخر، طبق تجزیه~\eqref{cmp:eq:ch3-R-I-decomposition}، برابر $R+I(\mathcal V)$ است؛ بنابراین:
 \[
@@ -806,25 +806,25 @@ NLL_U\le R+\log K-(R+I(\mathcal V))
 NLL_\Omega\le R+\log K-
 \sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\overline{\mathcal V}_U).
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V}_U).
 \end{equation}
 با قضیه تجزیه KL برای هر طبقه، میانگین واگرایی جمله آخر برابر است با:
 \begin{equation}\label{eq:app-ch3-NLL-weighted-center-decomp}
 \begin{aligned}
 \sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\overline{\mathcal V}_U)
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V}_U)
 &=R+\sum_{c=1}^{K}\omega_c
-D_{\mathrm{KL}}(\mathcal V_c\|\overline{\mathcal V}_U)\\
+d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V}_U)\\
 &=R+I(\mathcal V)
-+D_{\mathrm{KL}}(\overline{\mathcal V}\|\overline{\mathcal V}_U).
++d_{\mathrm{KL}}(\overline{\mathcal V},\overline{\mathcal V}_U).
 \end{aligned}
 \end{equation}
 تساوی دوم، کاربرد دوباره قضیه تجزیه KL روی توزیع‌های مرکزی با وزن‌های $\Omega$ است؛ در آن
 $\overline{\mathcal V}=\sum_c\omega_c\mathcal V_c$ نقش میانگین وزن‌دار را دارد. با جایگذاری، جمله $R$ حذف می‌شود و به‌صورت دقیق:
 \[
 NLL_\Omega\le\log K-I(\mathcal V)
--D_{\mathrm{KL}}(\overline{\mathcal V}\|\overline{\mathcal V}_U)
+-d_{\mathrm{KL}}(\overline{\mathcal V},\overline{\mathcal V}_U)
 \le\log K-I(\mathcal V)
 \]
 به‌دست می‌آید. این نتیجه فقط به شرط نرمال بودن وزن‌ها و تعریف مراکز به‌صورت میانگین طبقه‌ها نیاز دارد؛ فرض مثبت بودن وزن همه طبقه‌ها برای خود کران ضروری نیست. البته هر مرکز باید از نمونه‌های همان طبقه ساخته شود و مخرج نرمال‌سازی با بیشینهٔ هموار حداقل یک جمله مثبت داشته باشد.
@@ -863,7 +863,7 @@ NLL_\Omega\le\log K-I(\mathcal V)
 =\frac{\nu+b^2}{(\mu+b)^2}.
 \]
 انتخاب $b=\nu/\mu$ کران~\eqref{eq:app-ch3-margin-Cantelli-proof} را نتیجه می‌دهد. اگر $\mu=0$، چون
-$\mu=D_{\mathrm{KL}}(\mathcal V_c\|\mathcal V_r)$ است، دو مرکز برابرند و $M=0$ برای تمام نمونه‌ها؛ قرارداد $G_{c,r}=1$ کران را در این حالت نیز معتبر می‌سازد.
+$\mu=d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)$ است، دو مرکز برابرند و $M=0$ برای تمام نمونه‌ها؛ قرارداد $G_{c,r}=1$ کران را در این حالت نیز معتبر می‌سازد.
 
 برای نمونه متعلق به طبقه $c$، خطای تشخیص به این معناست که دست‌کم یک طبقه رقیب در ترتیب فاصله‌ها بر طبقه واقعی پیشی گرفته باشد؛ بنابراین:
 \begin{equation}\label{eq:app-ch3-margin-union}
@@ -970,13 +970,11 @@ NLL_\Omega^{(\eta)}
 &\le R^{(\eta)}+\log K
 -\sum_c\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}\!\left(
-\mathscr Y_i^{(\eta)}
-\middle\|\overline{\mathcal V}^{(\eta)}_U\right)\\
+d_{\mathrm{KL}}\!\left(
+\mathscr Y_i^{(\eta)},\overline{\mathcal V}^{(\eta)}_U\right)\\
 &=\log K-I^{(\eta)}(\mathcal V^{(\eta)})
--D_{\mathrm{KL}}\!\left(
-\overline{\mathcal V}^{(\eta)}_\Omega
-\middle\|\overline{\mathcal V}^{(\eta)}_U\right).
+-d_{\mathrm{KL}}\!\left(
+\overline{\mathcal V}^{(\eta)}_\Omega,\overline{\mathcal V}^{(\eta)}_U\right).
 \end{aligned}
 \]
 در تساوی آخر از تجزیه عمومی KL
