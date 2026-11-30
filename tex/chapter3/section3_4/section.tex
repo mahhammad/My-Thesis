@@ -165,14 +165,14 @@ $|C_c|>0$ است.
 \begin{equation}\label{eq:app-pd-kl}
 \boxed{\begin{aligned}
 H(P)&=-\sum_{u=1}^{k}P(u)\log P(u),\\
-D_{\mathrm{KL}}(P\|Q)&=\sum_{u=1}^{k}P(u)\log\frac{P(u)}{Q(u)}.
+\operatorname{KL}(P\|Q)&=\sum_{u=1}^{k}P(u)\log\frac{P(u)}{Q(u)}.
 \end{aligned}}
 \end{equation}
-در این تعریف‌ها $P,Q\in\Delta_k$ برای هر عدد صحیح $k\ge1$ هستند و لگاریتم طبیعی است؛ در مقایسهٔ بازنمایی‌های برچسبی $k=K$ است. قرارداد $0\log 0=0$ و $0\log(0/q)=0$ برای $q\ge0$ برقرار است؛ اگر $p>0$ و $q=0$ باشد، $p\log(p/q)=+\infty$. تکیه‌گاه توزیع $P$ مجموعهٔ $\operatorname{supp}(P)=\{u:P(u)>0\}$ است. بنابراین KL دقیقاً هنگامی متناهی است که $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$. آنتروپی $H(\cdot)$ را نباید با سقف عددی طول گشت $H$ اشتباه گرفت. با این قراردادها، رابطهٔ درست‌نمایی را می‌توان به‌صورت زیر خلاصه کرد:
+در ادامه، سنجهٔ ناهمانندی کولبک--لایبلر را با نماد $d_{\mathrm{KL}}(P,Q)$ برای همین واگرایی نشان می‌دهیم. در این تعریف‌ها $P,Q\in\Delta_k$ برای هر عدد صحیح $k\ge1$ هستند و لگاریتم طبیعی است؛ در مقایسهٔ بازنمایی‌های برچسبی $k=K$ است. قرارداد $0\log 0=0$ و $0\log(0/q)=0$ برای $q\ge0$ برقرار است؛ اگر $p>0$ و $q=0$ باشد، $p\log(p/q)=+\infty$. تکیه‌گاه توزیع $P$ مجموعهٔ $\operatorname{supp}(P)=\{u:P(u)>0\}$ است. بنابراین KL دقیقاً هنگامی متناهی است که $\operatorname{supp}(P)\subseteq\operatorname{supp}(Q)$. آنتروپی $H(\cdot)$ را نباید با سقف عددی طول گشت $H$ اشتباه گرفت. با این قراردادها، رابطهٔ درست‌نمایی را می‌توان به‌صورت زیر خلاصه کرد:
 \begin{equation}\label{cmp:eq:ch3-mixture-log-likelihood}
-\boxed{\mathcal L(Q)=-H(\overline P)-D_{\mathrm{KL}}(\overline P\|Q).}
+\boxed{\mathcal L(Q)=-H(\overline P)-d_{\mathrm{KL}}(\overline P,Q).}
 \end{equation}
-این رابطه برای حالت نامتناهی نیز معتبر است، زیرا آنتروپی مخلوط متناهی است. در نامساوی اطلاعات، $D_{\mathrm{KL}}(P\|Q)\ge0$ است و تساوی اگر و تنها اگر $P=Q$ برقرار باشد \cite{CoverThomas2006}. چون جملهٔ آنتروپی مخلوط مستقل از $Q$ است، نتیجه می‌گیریم:
+این رابطه برای حالت نامتناهی نیز معتبر است، زیرا آنتروپی مخلوط متناهی است. در نامساوی اطلاعات، $d_{\mathrm{KL}}(P,Q)\ge0$ است و تساوی اگر و تنها اگر $P=Q$ برقرار باشد \cite{CoverThomas2006}. چون جملهٔ آنتروپی مخلوط مستقل از $Q$ است، نتیجه می‌گیریم:
 \begin{equation}\label{cmp:eq:ch3-mixture-likelihood-optimum}
 \underset{Q\in\Delta_K}{\arg\max}\;\mathcal L(Q)
 =\{\overline P\}.
@@ -185,23 +185,23 @@ D_{\mathrm{KL}}(P\|Q)&=\sum_{u=1}^{k}P(u)\log\frac{P(u)}{Q(u)}.
 این نتیجه علاوه بر تعیین نمایندهٔ بهینه، مقدار دقیق هزینهٔ
 انتخاب هر نمایندهٔ دیگری را نیز مشخص می‌کند.
 از رابطه~\eqref{cmp:eq:ch3-mixture-log-likelihood} و
-$D_{\mathrm{KL}}(\overline P\|\overline P)=0$ داریم:
+$d_{\mathrm{KL}}(\overline P,\overline P)=0$ داریم:
 \begin{equation}\label{cmp:eq:ch3-mixture-excess-modeling-cost}
 \boxed{
 \mathcal L(\overline P)-\mathcal L(Q)
-=D_{\mathrm{KL}}(\overline P\|Q).
+=d_{\mathrm{KL}}(\overline P,Q).
 }
 \end{equation}
 به عبارت دیگر، اگر به‌جای میانگین $\overline P$، توزیع $Q$
 را به‌عنوان نمایندهٔ مشترک انتخاب کنیم، میانگین منفی
 لگاریتم درست‌نمایی مورد انتظار به اندازهٔ
-$D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
-این هزینه برای هر $Q\ne\overline P$ اکیداً مثبت است و در صورت ناسازگاری تکیه‌گاه می‌تواند نامتناهی باشد. در حالت تک‌گروهی با توزیع مولد $P$، همین رابطه نشان می‌دهد که $D_{\mathrm{KL}}(P\|Q)$ افزایش مورد انتظار منفی لگاریتم درست‌نمایی به‌ازای هر مشاهده در اثر جایگزینی مدل واقعی $P$ با مدل $Q$ است. تعبیر آماری برای نمونه‌های تصادفی متعدد در پیوست~\ref{app:probability-dissimilarity} و حالت چندگروهی در بخش~\ref{app:ch3-mixture-likelihood} بررسی شده‌اند.
+$d_{\mathrm{KL}}(\overline P,Q)$ افزایش می‌یابد.
+این هزینه برای هر $Q\ne\overline P$ اکیداً مثبت است و در صورت ناسازگاری تکیه‌گاه می‌تواند نامتناهی باشد. در حالت تک‌گروهی با توزیع مولد $P$، همین رابطه نشان می‌دهد که $d_{\mathrm{KL}}(P,Q)$ افزایش مورد انتظار منفی لگاریتم درست‌نمایی به‌ازای هر مشاهده در اثر جایگزینی مدل واقعی $P$ با مدل $Q$ است. تعبیر آماری برای نمونه‌های تصادفی متعدد در پیوست~\ref{app:probability-dissimilarity} و حالت چندگروهی در بخش~\ref{app:ch3-mixture-likelihood} بررسی شده‌اند.
 
 ابتدا هزینهٔ مدل‌سازی مشترک را در حالت عمومی بررسی می‌کنیم. برای هر گروه دارای وزن مثبت، $\operatorname{supp}(P_r)\subseteq\operatorname{supp}(\overline P)$ و در نتیجه واگرایی آن از مخلوط متناهی است. با جداکردن لگاریتم نسبت و استفاده از تعریف مخلوط، برای $Q$ دارای تکیه‌گاه کافی داریم:
 \begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
 \begin{aligned}
-\sum_r\eta_r D_{\mathrm{KL}}(P_r\|Q)
+\sum_r\eta_r d_{\mathrm{KL}}(P_r,Q)
 &=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}\\
 &\quad+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
 \end{aligned}
@@ -209,9 +209,9 @@ $D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
 بنابراین هویت تجزیهٔ واگرایی به صورت زیر است:
 \begin{equation}\label{eq:app-ch3-mixture-KL-general}
 \boxed{\begin{aligned}
-\sum_r\eta_rD_{\mathrm{KL}}(P_r\|Q)
-&=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)\\
-&\quad+D_{\mathrm{KL}}(\overline P\|Q).
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,Q)
+&=\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)\\
+&\quad+d_{\mathrm{KL}}(\overline P,Q).
 \end{aligned}}
 \end{equation}
 اگر $Q$ در دست‌کم یک مؤلفهٔ تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
@@ -219,7 +219,7 @@ $D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
 \begin{proposition}\label{prop:app-ch3-entropy-mixture}
 برای همان توزیع‌ها و وزن‌ها، هویت آنتروپی مخلوط برقرار است:
 \begin{equation}\label{eq:app-ch3-mixture-entropy}
-\boxed{\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)
+\boxed{\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
 =H(\overline P)-\sum_r\eta_rH(P_r).}
 \end{equation}
 هر دو طرف متناهی و نامنفی‌اند و دقیقاً هنگامی صفرند که تمام توزیع‌های دارای وزن مثبت یکسان باشند.
@@ -228,7 +228,7 @@ $D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
 با بسط تعریف واگرایی، قرارداد صفرها و تعریف مخلوط داریم:
 \begin{equation}\label{eq:app-ch3-mixture-entropy-proof}
 \begin{aligned}
-\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
 &=-\sum_r\eta_rH(P_r)
 -\sum_{u:\overline P(u)>0}\overline P(u)\log\overline P(u)\\
 &=H(\overline P)-\sum_r\eta_rH(P_r).
@@ -242,10 +242,10 @@ $D_{\mathrm{KL}}(\overline P\|Q)$ افزایش می‌یابد.
 \boxed{
 \begin{aligned}
 \frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|Q)
+d_{\mathrm{KL}}(\mathscr Y_i,Q)
 &=\frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)\\
-&\quad+D_{\mathrm{KL}}(\mathcal V_c\|Q).
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
+&\quad+d_{\mathrm{KL}}(\mathcal V_c,Q).
 \end{aligned}
 }
 \end{equation}
@@ -283,7 +283,7 @@ D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)\\
 با استفاده از تعریف و نامنفی‌بودن واگرایی کولبک--لایبلر در رابطهٔ~\eqref{eq:app-pd-kl} داریم:
 \begin{equation}\label{cmp:eq:ch3-center-uniform-weight-entropy}
 -\sum_{r=1}^{g}\eta_r\log\eta_r
-=\log g-D_{\mathrm{KL}}(\eta\|U_g)
+=\log g-d_{\mathrm{KL}}(\eta,U_g)
 \le\log g.
 \end{equation}
 تساوی دقیقاً هنگامی برقرار است که $\eta=U_g$؛ یعنی
@@ -346,14 +346,14 @@ $\eta_r=1/g$ برای تمام اعضا. بنابراین، در غیاب قید
 \paragraph{واگرایی کولبک--لایبلر.}
 با استفاده از تعریف رابطهٔ~\eqref{eq:app-pd-kl}، سنجهٔ متناظر برابر است با
 \begin{equation}\label{cmp:eq:ch3-KL-definition}
-d_{\mathrm{KL}}(P,Q):=D_{\mathrm{KL}}(P\|Q).
+d_{\mathrm{KL}}(P,Q):=\operatorname{KL}(P\|Q).
 \end{equation}
-این واگرایی نامنفی، دارای تحدب مشترک و عموماً نامتقارن است؛ نامساوی مثلثی را ارضا نمی‌کند و در حالت کلی کران بالای متناهی ندارد. برای نمونه، با $P=(3/4,1/4)$، $Q=(1/2,1/2)$ و $R=(1/4,3/4)$، داریم $D_{\mathrm{KL}}(P\|R)=\frac12\log3$ درحالی‌که مجموع دو واگرایی $P\|Q$ و $Q\|R$ برابر $\frac14\log3$ است. تعبیر آن به‌عنوان افزایش مورد انتظار هزینهٔ درست‌نمایی در زیربخش~\ref{cmp:subsec:ch3-class-centers} بیان شد. ازاین‌رو در مقایسهٔ نمونه با مرکز، بازنمایی نمونه در آرگومان نخست و مرکز در آرگومان دوم قرار می‌گیرد.
+این واگرایی نامنفی، دارای تحدب مشترک و عموماً نامتقارن است؛ نامساوی مثلثی را ارضا نمی‌کند و در حالت کلی کران بالای متناهی ندارد. برای نمونه، با $P=(3/4,1/4)$، $Q=(1/2,1/2)$ و $R=(1/4,3/4)$، داریم $d_{\mathrm{KL}}(P,R)=\frac12\log3$ درحالی‌که مجموع دو واگرایی $P\|Q$ و $Q\|R$ برابر $\frac14\log3$ است. تعبیر آن به‌عنوان افزایش مورد انتظار هزینهٔ درست‌نمایی در زیربخش~\ref{cmp:subsec:ch3-class-centers} بیان شد. ازاین‌رو در مقایسهٔ نمونه با مرکز، بازنمایی نمونه در آرگومان نخست و مرکز در آرگومان دوم قرار می‌گیرد.
 
 \paragraph{واگرایی جنسن--شنون.}
 با $M=(P+Q)/2$، واگرایی جنسن--شنون با وزن‌های برابر را تعریف می‌کنیم \cite{Lin1991JensenShannon}:
 \begin{equation}\label{cmp:eq:ch3-JSD-definition}
-\boxed{\operatorname{JSD}(P,Q)=\tfrac12 D_{\mathrm{KL}}(P\|M)+\tfrac12 D_{\mathrm{KL}}(Q\|M).}
+\boxed{\operatorname{JSD}(P,Q)=\tfrac12 d_{\mathrm{KL}}(P,M)+\tfrac12 d_{\mathrm{KL}}(Q,M).}
 \end{equation}
 سنجهٔ ناهمانندی متناظر را با
 \begin{equation}\label{cmp:eq:ch3-decision-js}
@@ -408,7 +408,7 @@ d_{\mathrm{JS}}(P,Q)\led_{\mathrm{JS}}(P,R)
 \begin{equation}\label{cmp:eq:ch3-label-simplex-vertex}
 e_j(u)=\mathbf1_{\{u=j\}},\qquad u=1,\ldots,K.
 \end{equation}
-این بردار با بردار یکهٔ نمونه‌ای در فضای $\Delta_n$ از نظر فضای مؤلفه‌ها متمایز است. با جایگذاری $e_j$ در KL، داریم $D_{\mathrm{KL}}(e_j\|P)=-\log P(j)$؛ در جهت معکوس $D_{\mathrm{KL}}(P\|e_j)$ تنها برای $P=e_j$ صفر و در غیر این صورت نامتناهی است.
+این بردار با بردار یکهٔ نمونه‌ای در فضای $\Delta_n$ از نظر فضای مؤلفه‌ها متمایز است. با جایگذاری $e_j$ در KL، داریم $d_{\mathrm{KL}}(e_j,P)=-\log P(j)$؛ در جهت معکوس $d_{\mathrm{KL}}(P,e_j)$ تنها برای $P=e_j$ صفر و در غیر این صورت نامتناهی است.
 
 برای خانوادهٔ جنسن--شنون، با $p=P(j)$، جایگذاری رأس در تعریف JSD و ساده‌سازی می‌دهد:
 \begin{equation}\label{cmp:eq:ch3-js-family-vertex-values}
