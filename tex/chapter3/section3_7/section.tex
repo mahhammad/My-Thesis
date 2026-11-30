@@ -221,7 +221,7 @@ R_c=\min_{Q\in\Delta_K}\frac1{|D_c|}
 مدل‌کردن مشاهدات برچسب همسایگی با یک توزیع مشترک
 به‌جای توزیع‌های اختصاصی اعضای طبقه است.
 با انتخاب $P_r$ از بازنمایی‌های اعضای طبقهٔ $c$ و
-وزن‌های برابر $a_r=1/|D_c|$ در هویت عمومی آنتروپی
+وزن‌های برابر $\eta_r=1/|D_c|$ در هویت عمومی آنتروپی
 مخلوط، رابطه~\eqref{eq:app-ch3-mixture-entropy}،
 داریم:
 \begin{equation}\label{cmp:eq:ch3-R-entropy}
@@ -234,7 +234,7 @@ R_c=H(\mathcal V_c)-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i).
 رابطه~\eqref{cmp:eq:ch3-compactness-general-weighted}،
 برابر است با:
 \begin{equation}\label{cmp:eq:ch3-R-average}
-R_{\mathrm{KL}}=\sum_{c=1}^K\omega_c R_c.
+R=R_{\mathrm{KL}}=\sum_{c=1}^K\omega_c R_c.
 \end{equation}
 توجیه آماری، اثبات خواص و قرارداد محاسبهٔ عددی این
 معیار در بخش~\ref{app:ch3-mixture-likelihood} از پیوست
@@ -688,7 +688,8 @@ D_c^{[r-1]}&=D_c^{[r]}\setminus\{X_{i_r}\}.
 
 \paragraph{پوشش چندکی با مرکز ثابت.}
 برای سطح پوشش $0<\alpha\le1$ و آستانهٔ ناهمانندی
-$\rho\ge0$، شعاع چندکی با مرکز ثابت و تابع پوشش
+$\rho\ge0$ (یک آستانهٔ اسکالر، متمایز از توزیع آغاز $\rho_s$)،
+شعاع چندکی با مرکز ثابت و تابع پوشش
 تجربی به‌ترتیب عبارت‌اند از (وابستگی $r_\alpha$
 به طبقهٔ $c$ به‌صورت ضمنی در نظر گرفته می‌شود):
 \begin{equation}\label{cmp:eq:ch3-outlier-quantile-coverage}
@@ -720,11 +721,35 @@ $\alpha\mapsto R_{c,\alpha}^{(\psi)}$ غیرنزولی
 و $\widehat G_c(\rho)=\widehat G_{c,\mathrm{KL}}(\rho)$
 را به کار می‌بریم.
 
-در مقابل، برای متریک جذر جنسن--شنون، شعاع چندکی
-تعبیر هندسی مستقیم دارد: کمترین شعاع توپ بسته
-حول $\Phi(\mathcal V_c)$ است که دست‌کم سهم
-$\alpha$ از تصاویر بازنمایی‌های اعضای طبقه را
-در فضای هیلبرت در بر می‌گیرد.
+برای $z\in\mathcal H$ و $r\ge0$، کره و توپ بسته را
+به‌ترتیب به‌صورت زیر نشان می‌دهیم:
+\begin{equation}\label{cmp:eq:ch3-hilbert-sphere-ball}
+\begin{aligned}
+S(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}=r\},\\
+\mathbb B(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}\le r\}.
+\end{aligned}
+\end{equation}
+مطابق رابطه~\eqref{eq:app-ch3-js-sphere}،
+$\Phi(\Delta_K)\subseteq S(0,\sqrt{\log2/2})$ است.
+برای هر یک از دو مجموعهٔ هندسی بالا، مجموعهٔ نمونه‌های
+دارای تصویر بازنمایی در آن را با قرارداد زیر نشان می‌دهیم:
+\begin{equation}\label{cmp:eq:ch3-geometry-sample-subsets}
+\begin{aligned}
+D_{\mathbb B(z,r)}
+&=\{X_i\in D:\Phi(\mathscr Y_i)\in\mathbb B(z,r)\},\\
+D_{S(z,r)}
+&=\{X_i\in D:\Phi(\mathscr Y_i)\in S(z,r)\}.
+\end{aligned}
+\end{equation}
+محدودسازی به طبقهٔ $c$ با اشتراک با $D_c$ انجام می‌شود؛
+برای مثال $D_{c,\mathbb B(z,r)}=D_c\cap D_{\mathbb B(z,r)}$.
+
+برای متریک جذر جنسن--شنون، شعاع چندکی تعبیر هندسی
+مستقیم دارد: کمترین شعاع توپ بسته حول $\Phi(\mathcal V_c)$
+است که دست‌کم سهم $\alpha$ از تصاویر بازنمایی‌های اعضای
+طبقه را در بر می‌گیرد. در این حالت،
+$\widehat G_{c,\sqrt{\mathrm{JS}}}(\rho)
+=|D_{c,\mathbb B(\Phi(\mathcal V_c),\rho)}|/|D_c|$.
 از آنجا که واگرایی جنسن--شنون مربع همین فاصله
 است و مربع‌کردن ترتیب فاصله‌های نامنفی را
 حفظ می‌کند، داریم:
@@ -854,7 +879,7 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 الگوریتم~\ref{cmp:alg:ch3-pairwise-quantile-subset}
 زیرمجموعهٔ منتخب را برای هر یک از دو ترتیب زوجی
 تعیین می‌کند. اندیس سطرها و ستون‌های ماتریس
-محلی $B$ شناسهٔ اعضای طبقه است.
+محلی ناهمانندی زوجی $\mathsf D$ شناسهٔ اعضای طبقه است.
 
 \begin{algorithm}[!htbp]
 \caption{زیرروال $\operatorname{PairwiseQuantileSubset}$: انتخاب چندکی با ترتیب زوجی}
@@ -864,15 +889,15 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \ENSURE مجموعهٔ منتخب $D_c^{[r_\alpha]}$
 \STATE $n_c\gets|D_c|$؛ $r_\alpha\gets\lceil\alpha n_c\rceil$
 \FORALL{$X_i,X_j\in D_c,\ i\le j$ \textbf{به‌صورت موازی}}
-    \STATE $B_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $B_{ji}\gets B_{ij}$
+    \STATE $\mathsf D_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $\mathsf D_{ji}\gets \mathsf D_{ij}$
 \ENDFOR
-\STATE $\mathbf b^{(n_c)}\gets B\mathbf1$؛ $D_c^{[n_c]}\gets D_c
+\STATE $\mathbf b^{(n_c)}\gets \mathsf D\mathbf1$؛ $D_c^{[n_c]}\gets D_c
 \IF{قرارداد ثابت}
     \STATE $D_c^{[r_\alpha]}\gets$ مجموعهٔ نمونه‌های متناظر با نخستین $r_\alpha$ شناسه در ترتیب صعودی $(b_i^{(n_c)},i)$
 \ELSE
     \FOR{$r=n_c,\ldots,r_\alpha+1$}
         \STATE $i_r\gets\min(\arg\max_{i:\,X_i\in D_c^{[r]}}b_i^{(r)})$
-        \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-B_{:,i_r}$
+        \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-\mathsf D_{:,i_r}$
         \STATE $D_c^{[r-1]}\gets D_c^{[r]}\setminus\{X_{i_r}\}$
     \ENDFOR
 \ENDIF
@@ -938,7 +963,7 @@ O\left(\sum_{r=r_\alpha+1}^{n_c}
 کامل ذخیره نشوند؛ در اجرای موازی، فضای کاری
 محلی واحدهای پردازشی نیز باید لحاظ شود.
 
-در دو ترتیب زوجی، تشکیل ماتریس متقارن $B$
+در دو ترتیب زوجی، تشکیل ماتریس متقارن $\mathsf D$
 و بردار مجموع سطرهای آن به‌ترتیب
 $O(n_c^2K)$ و $O(n_c^2)$ عملیات نیاز دارد و
 قابل موازی‌سازی است. در قرارداد ثابت، مرتب‌سازی
@@ -1051,11 +1076,11 @@ w_i=\mathbf1\{d_\psi(\mathscr Y_i,\mathcal V_c)
 باشد، کمیت زیر را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-outlier-optimized-quantile}
 \begin{aligned}
-C_{c,\alpha}^{(\psi)}
+R_{c,\alpha}^{(\psi,\mathrm{opt})}
 &=\inf_{v\in\Delta_K}
 \operatorname{Quantile}_{\alpha}
 \{d_\psi(\mathscr Y_i,v):X_i\in D_c\},\\
-C_{c,\alpha}^{(\psi)}&\le R_{c,\alpha}^{(\psi)}.
+R_{c,\alpha}^{(\psi,\mathrm{opt})}&\le R_{c,\alpha}^{(\psi)}.
 \end{aligned}
 \end{equation}
 در این رابطه، چندک با همان قرارداد آمارهٔ ترتیبی
@@ -1064,7 +1089,7 @@ C_{c,\alpha}^{(\psi)}&\le R_{c,\alpha}^{(\psi)}.
 اما لزوماً شعاع چندکی را کمینه نمی‌کند و انتخاب
 مرکز بهینه ممکن است با تغییر سطح پوشش تغییر کند.
 برای KL، نماد اختصاری
-$C_{c,\alpha}=C_{c,\alpha}^{(\mathrm{KL})}$ را
+$R_{c,\alpha}^{\mathrm{opt}}=R_{c,\alpha}^{(\mathrm{KL},\mathrm{opt})}$ را
 به کار می‌بریم. در $\alpha=1$، این کمیت مسئلهٔ
 کمینه‌سازی بیشترین واگرایی KL را بیان می‌کند،
 نه کمینه‌سازی میانگین آن.
@@ -1074,10 +1099,8 @@ $C_{c,\alpha}=C_{c,\alpha}^{(\mathrm{KL})}$ را
 متریک جنسن--شنون می‌توان مسئلهٔ پوشش را با آزادی
 انتخاب مرکز در کل فضای هیلبرت نیز بررسی کرد؛
 این صورت در بحث توپ‌های کمینهٔ پوشاننده مطرح
-می‌شود. کاربرد آستانه‌های چندکی برای بررسی
-نمونه‌های دورافتاده در
-زیربخش~\ref{cmp:subsec:ch3-outlier-quantile-radius}
-بیان شده است.
+می‌شود. این آستانه‌ها می‌توانند در بررسی نمونه‌های دورافتاده
+به کار روند.
 
 \subsection{ناحیه‌ها و توپ‌های کمینهٔ پوشاننده}
 \label{cmp:subsec:ch3-minimum-enclosing-ball}
@@ -1096,16 +1119,16 @@ KL و توپ کمینهٔ پوشاننده در فضای هیلبرت را تع�
 \mathfrak r_c^{(\mathrm{KL})}(D'_c)
 &=\min_{Q\in\Delta_K}
 \max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q),\\
-Q_c^*(D'_c)
+Q_c^{\mathrm{opt}}(D'_c)
 &\in\underset{Q\in\Delta_K}{\arg\min}\;
 \max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
 \end{aligned}}
 \end{equation}
 ناحیهٔ پوشانندهٔ متناظر عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-set}
-\mathcal B_c^{(\mathrm{KL})}(D'_c)=
+\mathcal R_c^{(\mathrm{KL})}(D'_c)=
 \{P\in\Delta_K:
-d_{\mathrm{KL}}(P,Q_c^*(D'_c))
+d_{\mathrm{KL}}(P,Q_c^{\mathrm{opt}}(D'_c))
 \le\mathfrak r_c^{(\mathrm{KL})}(D'_c)\}.
 \end{equation}
 این ناحیه محدب است، اما چون KL متریک نیست،
@@ -1130,7 +1153,7 @@ d_{\mathrm{KL}}(P,Q_c^*(D'_c))
 سیاست یا تعریف مرکز اصلی طبقه نیست.
 
 با انتخاب $D'_c=D_c$، این شعاع همان
-$C_{c,1}^{(\mathrm{KL})}$ در
+$R_{c,1}^{(\mathrm{KL},\mathrm{opt})}$ در
 رابطه~\eqref{cmp:eq:ch3-outlier-optimized-quantile} است.
 همچنین چون مرکز حسابی یکی از مراکز مجاز است،
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-fixed-bound}
@@ -1160,9 +1183,7 @@ $x_i=\Phi(\mathscr Y_i)\in\mathcal H$ است.
 توپ بستهٔ متناظر عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-meb-ball}
 \mathbb B_c(D'_c)=
-\{z\in\mathcal H:
-\|z-\zeta_c(D'_c)\|_{\mathcal H}
-\le\mathfrak r_c(D'_c)\}.
+\mathbb B\bigl(\zeta_c(D'_c),\mathfrak r_c(D'_c)\bigr).
 \end{equation}
 برای مجموعه‌ای متناهی و ناتهی، مرکز این توپ
 وجود دارد و یکتاست (پیوست~\ref{app:ch3-js-enclosing-balls}).
