@@ -720,6 +720,25 @@ $\alpha\mapsto R_{c,\alpha}^{(\psi)}$ غیرنزولی
 و $\widehat G_c(\rho)=\widehat G_{c,\mathrm{KL}}(\rho)$
 را به کار می‌بریم.
 
+برای $z\in\mathcal H$ و $r\ge0$، کره و توپ بسته را
+به‌ترتیب با
+\begin{equation}\label{cmp:eq:ch3-hilbert-sphere-ball}
+\begin{aligned}
+S(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}=r\},\\
+\mathbb B(z,r)&=\{x\in\mathcal H:\|x-z\|_{\mathcal H}\le r\}
+\end{aligned}
+\end{equation}
+نشان می‌دهیم. مجموعه‌های نمونه‌های متناظر عبارت‌اند از:
+\begin{equation}\label{cmp:eq:ch3-geometry-sample-subsets}
+\begin{aligned}
+D_{S(z,r)}&=\{X_i\in D:\Phi(\mathscr Y_i)\in S(z,r)\},\\
+D_{\mathbb B(z,r)}&=\{X_i\in D:\Phi(\mathscr Y_i)\in\mathbb B(z,r)\}.
+\end{aligned}
+\end{equation}
+برای محدودسازی به طبقهٔ $c$، اشتراک با $D_c$ را
+با زیرنویس اضافی $c$ نشان می‌دهیم؛ برای مثال،
+$D_{c,\mathbb B(z,r)}=D_c\cap D_{\mathbb B(z,r)}$.
+
 در مقابل، برای متریک جذر جنسن--شنون، شعاع چندکی
 تعبیر هندسی مستقیم دارد: کمترین شعاع توپ بسته
 حول $\Phi(\mathcal V_c)$ است که دست‌کم سهم
@@ -1160,9 +1179,7 @@ $x_i=\Phi(\mathscr Y_i)\in\mathcal H$ است.
 توپ بستهٔ متناظر عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-meb-ball}
 \mathbb B_c(D'_c)=
-\{z\in\mathcal H:
-\|z-\zeta_c(D'_c)\|_{\mathcal H}
-\le\mathfrak r_c(D'_c)\}.
+\mathbb B\bigl(\zeta_c(D'_c),\mathfrak r_c(D'_c)\bigr).
 \end{equation}
 برای مجموعه‌ای متناهی و ناتهی، مرکز این توپ
 وجود دارد و یکتاست (پیوست~\ref{app:ch3-js-enclosing-balls}).
