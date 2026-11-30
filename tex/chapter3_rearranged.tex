@@ -361,8 +361,34 @@ BTNL(\mathcal V)\ge-\log BT(\mathcal V).
 چه میزان اطلاعات دربارهٔ طبقهٔ آن نمونه در اختیار
 ما قرار می‌دهد؟
 
-برای دو متغیر تصادفی گسستهٔ $A$ و $B$، اطلاعات
-متقابل \cite{CoverThomas2006} به صورت
+دو متغیر تصادفی گسستهٔ $A$ و $B$ را با
+توزیع مشترک $P_{A,B}$ و توزیع‌های حاشیه‌ای
+$P_A$ و $P_B$ در نظر می‌گیریم. آنتروپی مشترک
+آن‌ها، آنتروپی توزیع زوج $(A,B)$ است و آنتروپی
+شرطی، میانگین آنتروپی توزیع‌های شرطی است:
+\begin{equation}\label{cmp:eq:ch3-joint-conditional-entropy}
+\begin{aligned}
+H(A,B)&=H(P_{A,B}),\\
+H(A\mid B)&=\sum_{b:P_B(b)>0}P_B(b)
+H(P_{A\mid B=b}).
+\end{aligned}
+\end{equation}
+در اینجا $H(A)=H(P_A)$ و $H(B)=H(P_B)$
+هستند. آنتروپی شرطی نامنفی است و عدم‌قطعیت
+متوسط دربارهٔ یک متغیر پس از معلوم شدن مقدار
+متغیر دیگر را اندازه می‌گیرد. از تجزیهٔ توزیع
+مشترک به حاصل‌ضرب توزیع حاشیه‌ای و شرطی و
+بسط لگاریتم در تعریف آنتروپی، قاعدهٔ زنجیره‌ای
+آنتروپی به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-entropy-chain-rule}
+\begin{aligned}
+H(A,B)&=H(A)+H(B\mid A)\\
+&=H(B)+H(A\mid B).
+\end{aligned}
+\end{equation}
+
+اطلاعات متقابل این دو متغیر
+\cite{CoverThomas2006} به صورت
 \begin{equation}\label{cmp:eq:ch3-mutual-information-definition}
 \begin{aligned}
 \mathcal I(A;B)
@@ -497,14 +523,9 @@ I(\mathcal V)
 \[
 I(\mathcal V)=H(C_\xi)-H(C_\xi\mid C_0).
 \]
-با استفاده از قاعدهٔ زنجیره‌ای آنتروپی،
-\[
-\begin{aligned}
-H(C_0,C_\xi)&=H(C_0)+H(C_\xi\mid C_0)\\
-&=H(C_\xi)+H(C_0\mid C_\xi),
-\end{aligned}
-\]
-به تعبیر معادل زیر می‌رسیم:
+با استفاده از صورت معادل اطلاعات متقابل در
+رابطه~\eqref{cmp:eq:ch3-mutual-information-definition}
+به تعبیر زیر می‌رسیم:
 \[
 \boxed{H(C_0\mid C_\xi)=H(\Omega)-I(\mathcal V).}
 \]
@@ -649,7 +670,8 @@ d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})
 $\mathcal I(J_0;C_\xi)$ از هیچ‌یک از
 $H(J_0)$ و $H(C_\xi)$ بیشتر نیست.
 از آنجا که $C_0$ تابعی از $J_0$ است،
-طبق قاعدهٔ زنجیره‌ای آنتروپی داریم:
+طبق قاعدهٔ زنجیره‌ای آنتروپی در
+رابطه~\eqref{cmp:eq:ch3-entropy-chain-rule} داریم:
 \[
 \begin{aligned}
 H(J_0)
