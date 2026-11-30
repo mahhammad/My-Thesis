@@ -354,7 +354,7 @@ p_{c,i}^{\mathrm{out}}=\sum_{u\in\mathcal U_i^{\complement}}
 و شباهت دو توزیع رابطهٔ زیر برقرار است:
 \begin{equation}\label{cmp:eq:ch3-js-compactness-distance-similarity}
 d_{\sqrt{\mathrm{JS}}}(P,Q)^2
-=\operatorname{JSD}(P,Q)=\log 2\,[1-s(P,Q)].
+=d_{\mathrm{JS}}(P,Q)=\log 2\,[1-s(P,Q)].
 \end{equation}
 بنابراین، واگرایی جنسن--شنون علاوه بر سنجش
 ناهمانندی اطلاعاتی دو توزیع، دارای تعبیر هندسی
@@ -631,8 +631,8 @@ $\mathcal V_c=(41/60,19/60)$ است. مقادیر
 به‌ترتیب عبارت‌اند از:
 \begin{equation}\label{cmp:eq:ch3-ordering-example}
 \begin{array}{c|cc}
-i & \operatorname{JSD}(\mathscr Y_i,\mathcal V_c)
-& \operatorname{JSD}\left(\mathscr Y_i,
+i & d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
+& d_{\mathrm{JS}}\left(\mathscr Y_i,
 \tfrac12\sum_{j\ne i}\mathscr Y_j\right)\\ \hline
 1 & 0.09759 & 0.23815\\
 2 & 0.00894 & 0.01892\\
@@ -2189,7 +2189,7 @@ m_{c,r}^{(\mathrm{JS})}(P)
 و~\eqref{eq:app-ch3-js-sphere} از پیوست، برای
 نگاشت $\Phi$ داریم:
 \[
-\operatorname{JSD}(P,Q)
+d_{\mathrm{JS}}(P,Q)
 =\|\Phi(P)-\Phi(Q)\|_{\mathcal H}^{2},
 \qquad
 \|\Phi(P)\|_{\mathcal H}^{2}=\frac{\log2}{2}.
@@ -2410,7 +2410,7 @@ s(P,Q)=
 پس از همان رابطه نتیجه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-js-angular-geometry}
 \begin{aligned}
-\operatorname{JSD}(P,Q)
+d_{\mathrm{JS}}(P,Q)
 &=\log2(1-\cos\vartheta_{P,Q}),\\
 d_{\sqrt{\mathrm{JS}}}(P,Q)
 &=\sqrt{2\log2}\sin\left(\frac{\vartheta_{P,Q}}{2}\right).
