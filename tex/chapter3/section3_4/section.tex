@@ -361,34 +361,34 @@ d_{\mathrm{JS}}(P,Q):=\operatorname{JSD}(P,Q)
 \end{equation}
 نشان می‌دهیم. با انتخاب دو توزیع و وزن‌های برابر در هویت آنتروپی مخلوط، رابطهٔ~\eqref{eq:app-ch3-mixture-entropy}، مستقیماً داریم:
 \begin{equation}\label{cmp:eq:ch3-JSD-entropy}
-\boxed{\operatorname{JSD}(P,Q)=H(M)-\tfrac12[H(P)+H(Q)].}
+\boxed{d_{\mathrm{JS}}(P,Q)=H(M)-\tfrac12[H(P)+H(Q)].}
 \end{equation}
 از آنجا که $M(u)\ge P(u)/2$ و $M(u)\ge Q(u)/2$، هر دو واگرایی در تعریف JSD متناهی و حداکثر برابر $\log 2$ هستند. از نامساوی اطلاعات و شرط تساوی آن نتیجه می‌شود:
 \begin{equation}\label{eq:app-pd-js-range-zero}
-0\le\operatorname{JSD}(P,Q)\le\log2,\qquad
-\operatorname{JSD}(P,Q)=0\Longleftrightarrow P=Q.
+0\led_{\mathrm{JS}}(P,Q)\le\log2,\qquad
+d_{\mathrm{JS}}(P,Q)=0\Longleftrightarrow P=Q.
 \end{equation}
 کران بالا دقیقاً هنگامی محقق می‌شود که هر دو نسبت در مؤلفه‌های دارای جرم مثبت به مقدار دو برسند، یعنی
 \begin{equation}\label{eq:app-pd-js-max}
-\operatorname{JSD}(P,Q)=\log2\Longleftrightarrow
+d_{\mathrm{JS}}(P,Q)=\log2\Longleftrightarrow
 \operatorname{supp}(P)\cap\operatorname{supp}(Q)=\varnothing.
 \end{equation}
-این واگرایی متقارن، پیوسته و دارای تحدب مشترک است؛ تحدب مشترک از تحدب مشترک KL و خطی بودن $M$ نسبت به زوج $(P,Q)$ نیز نتیجه می‌شود. با وجود این، متریک نیست: برای $P=(1,0)$، $Q=(1/2,1/2)$ و $R=(0,1)$، مجموع JSD دو زوج $(P,Q)$ و $(Q,R)$ برابر $\frac32\log(4/3)$ و کمتر از $\operatorname{JSD}(P,R)=\log2$ است. مزیت این سنجه فراهم‌کردن مقایسه‌ای اطلاعاتی، متقارن و با مقیاسی مشترک حتی در صورت تفاوت تکیه‌گاه‌هاست.
+این واگرایی متقارن، پیوسته و دارای تحدب مشترک است؛ تحدب مشترک از تحدب مشترک KL و خطی بودن $M$ نسبت به زوج $(P,Q)$ نیز نتیجه می‌شود. با وجود این، متریک نیست: برای $P=(1,0)$، $Q=(1/2,1/2)$ و $R=(0,1)$، مجموع JSD دو زوج $(P,Q)$ و $(Q,R)$ برابر $\frac32\log(4/3)$ و کمتر از $d_{\mathrm{JS}}(P,R)=\log2$ است. مزیت این سنجه فراهم‌کردن مقایسه‌ای اطلاعاتی، متقارن و با مقیاسی مشترک حتی در صورت تفاوت تکیه‌گاه‌هاست.
 
 \paragraph{متریک جذر جنسن--شنون.}
 \begin{equation}\label{cmp:eq:ch3-decision-js-metric}
-\boxed{d_{\sqrt{\mathrm{JS}}}(P,Q):=\sqrt{\operatorname{JSD}(P,Q)}.}
+\boxed{d_{\sqrt{\mathrm{JS}}}(P,Q):=\sqrt{d_{\mathrm{JS}}(P,Q)}.}
 \end{equation}
 این سنجه متقارن، متناهی و کراندار در $[0,\sqrt{\log2}]$ است و نامساوی مثلثی را ارضا می‌کند \cite{EndresSchindelin2003}. جذر JSD در مختصات سیمپلکس عموماً محدب نیست، اما شبه‌محدب مشترک است؛ زیرا برای هر $a\ge0$ داریم
 \begin{equation}\label{eq:app-pd-sqrt-js-quasiconvex}
 \{(P,Q):d_{\sqrt{\mathrm{JS}}}(P,Q)\le a\}
-=\{(P,Q):\operatorname{JSD}(P,Q)\le a^2\},
+=\{(P,Q):d_{\mathrm{JS}}(P,Q)\le a^2\},
 \end{equation}
 و مجموعهٔ سمت راست محدب است؛ برای $a<0$ مجموعهٔ زیرتراز تهی است. مزیت این متریک وجود نمایش ایزومتریک در یک فضای هیلبرت است \cite{FugledeTopsoe2004} که در تحلیل هندسی بازنمایی‌ها معرفی می‌شود؛ ساخت صریح و اثبات انتگرالی در پیوست~\ref{app:probability-dissimilarity-proofs} آمده‌اند.
 
 \paragraph{شباهت متناظر با جنسن--شنون.}
 \begin{equation}\label{cmp:eq:ch3-decision-js-similarity}
-\boxed{s(P,Q)=1-\frac{\operatorname{JSD}(P,Q)}{\log2}.}
+\boxed{s(P,Q)=1-\frac{d_{\mathrm{JS}}(P,Q)}{\log2}.}
 \end{equation}
 این تابع متقارن، مقعر مشترک و دارای مقادیر در بازهٔ $[0,1]$ است. مقدار یک فقط برای توزیع‌های برابر و مقدار صفر دقیقاً برای تکیه‌گاه‌های جدا محقق می‌شود. این شباهت با شباهت کسینوسی تصاویر هیلبرتی برابر است و یک هستهٔ مثبت نیمه‌معین است؛ زیرا پس از نرمال‌سازی تصاویر، ماتریس شباهت هر مجموعهٔ متناهی از توزیع‌ها یک ماتریس گرام است. رابطهٔ ضرب داخلی و اثبات تفصیلی این خاصیت در پیوست~\ref{app:probability-dissimilarity} ارائه شده‌اند.
 
@@ -396,7 +396,7 @@ d_{\mathrm{JS}}(P,Q):=\operatorname{JSD}(P,Q)
 به دلیل اکیداً صعودی بودن جذر و اکیداً نزولی بودن تبدیل خطی JSD به شباهت، برای هر سه توزیع $P,Q,R$ داریم:
 \begin{equation}\label{eq:app-pd-js-order-equivalence}
 \begin{aligned}
-\operatorname{JSD}(P,Q)\le\operatorname{JSD}(P,R)
+d_{\mathrm{JS}}(P,Q)\led_{\mathrm{JS}}(P,R)
 &\Longleftrightarrow d_{\sqrt{\mathrm{JS}}}(P,Q)\le d_{\sqrt{\mathrm{JS}}}(P,R)\\
 &\Longleftrightarrow s(P,Q)\ge s(P,R).
 \end{aligned}
@@ -413,7 +413,7 @@ e_j(u)=\mathbf1_{\{u=j\}},\qquad u=1,\ldots,K.
 برای خانوادهٔ جنسن--شنون، با $p=P(j)$، جایگذاری رأس در تعریف JSD و ساده‌سازی می‌دهد:
 \begin{equation}\label{cmp:eq:ch3-js-family-vertex-values}
 \begin{aligned}
-\operatorname{JSD}(P,e_j)&=\log2-\tfrac12 g(p),\\
+d_{\mathrm{JS}}(P,e_j)&=\log2-\tfrac12 g(p),\\
 d_{\sqrt{\mathrm{JS}}}(P,e_j)&=\sqrt{\log2-\tfrac12 g(p)},\\
 s(P,e_j)&=\frac{g(p)}{2\log2},\\
 g(p)&=(1+p)\log(1+p)-p\log p.
@@ -423,9 +423,9 @@ g(p)&=(1+p)\log(1+p)-p\log p.
 
 هر $Q\in\Delta_K$ ترکیب محدب رأس‌هاست و از تحدب JSD نسبت به آرگومان دوم داریم:
 \begin{equation}\label{eq:app-ch3-js-farthest-vertex-convexity}
-\operatorname{JSD}(P,Q)
-\le\sum_jQ(j)\operatorname{JSD}(P,e_j)
-\le\max_j\operatorname{JSD}(P,e_j).
+d_{\mathrm{JS}}(P,Q)
+\le\sum_jQ(j)d_{\mathrm{JS}}(P,e_j)
+\le\max_jd_{\mathrm{JS}}(P,e_j).
 \end{equation}
 بنابراین دست‌کم یک رأس دورترین وجود دارد. با $p_{\min}=\min_j P(j)$، کران بالای تیز JSD از یک توزیع ثابت برابر $\log2-\frac12g(p_{\min})$ است. اگر همهٔ مؤلفه‌های $P$ مثبت باشند، همهٔ بیشینه‌سازها دقیقاً رأس‌های متناظر با $p_{\min}$ هستند؛ اگر $p_{\min}=0$ باشد، همهٔ بیشینه‌سازها توزیع‌هایی با تکیه‌گاه جدا از $P$ هستند. در نتیجه بیشینه‌ساز غیررأسی دقیقاً هنگامی وجود دارد که دست‌کم دو مؤلفهٔ $P$ صفر باشند. اثبات تفصیلی تعیین همهٔ بیشینه‌سازها و صورت کامل کران‌ها در پیوست~\ref{app:probability-dissimilarity} آمده است.
 
