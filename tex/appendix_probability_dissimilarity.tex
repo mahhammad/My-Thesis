@@ -22,7 +22,7 @@
 نامساوی اطلاعات در بخش ۲.۶ همان کتاب \cite{CoverThomas2006} بیان شده است. برای کامل‌بودن استدلال، در حالت متناهی از $\log x\le x-1$ برای $x>0$ استفاده می‌کنیم:
 \begin{equation}\label{eq:app-pd-kl-nonnegative}
 \begin{aligned}
-D_{\mathrm{KL}}(P\|Q)
+d_{\mathrm{KL}}(P,Q)
 &=-\sum_{j:p_j>0}p_j\log(q_j/p_j)\\
 &\ge 1-\sum_{j:p_j>0}q_j\ge0.
 \end{aligned}
@@ -33,7 +33,7 @@ D_{\mathrm{KL}}(P\|Q)
 فرض کنیم متغیر تصادفی $U$ با توزیع واقعی $P$ تولید شود و دو توزیع $P$ و $Q$ را به‌عنوان مدل‌های احتمالاتی برای مشاهدهٔ آن مقایسه کنیم. اگر $U=j$ مشاهده شود، درست‌نمایی‌های متناظر با این دو مدل به‌ترتیب $p_j$ و $q_j$ هستند. در نتیجه، لگاریتم نسبت درست‌نمایی دو مدل، برای همان مشاهده، برابر $\log(p_j/q_j)$ است. با میانگین‌گیری نسبت به توزیع مولد $P$، از رابطه~\eqref{eq:app-pd-kl} مستقیماً به دست می‌آید:
 \begin{equation}\label{eq:app-pd-kl-likelihood-ratio}
 \boxed{
-D_{\mathrm{KL}}(P\|Q)
+d_{\mathrm{KL}}(P,Q)
 =\mathbb E_{U\sim P}\left[\log\frac{P(U)}{Q(U)}\right].
 }
 \end{equation}
@@ -48,8 +48,8 @@ H(P,Q):=\mathbb E_{U\sim P}[-\log Q(U)]
 \begin{equation}\label{eq:app-pd-kl-excess-nll}
 \boxed{
 \begin{aligned}
-H(P,Q)&=H(P)+D_{\mathrm{KL}}(P\|Q),\\
-D_{\mathrm{KL}}(P\|Q)&=H(P,Q)-H(P).
+H(P,Q)&=H(P)+d_{\mathrm{KL}}(P,Q),\\
+d_{\mathrm{KL}}(P,Q)&=H(P,Q)-H(P).
 \end{aligned}
 }
 \end{equation}
@@ -59,7 +59,7 @@ D_{\mathrm{KL}}(P\|Q)&=H(P,Q)-H(P).
 \mathbb E_{U\sim P}[\log Q(U)]
 =
 \underset{Q\in\Delta_K}{\arg\min}\;
-D_{\mathrm{KL}}(P\|Q)
+d_{\mathrm{KL}}(P,Q)
 =\{P\}.
 \end{equation}
 برابری آخر از شرط تساوی نامساوی اطلاعات حاصل می‌شود. اگر مدل‌ها به زیرمجموعه‌ای از سیمپلکس محدود باشند، مجموعهٔ بیشینه‌سازهای درست‌نمایی مورد انتظار و کمینه‌سازهای KL همچنان یکسان‌اند، اما لزوماً شامل $P$ نیستند و تحقق کمینه به شرایط آن زیرمجموعه وابسته است.
@@ -74,7 +74,7 @@ $\mathcal L_N(Q)=\prod_{r=1}^N Q(U_r)$.
 &=\sum_{r=1}^N\log\frac{P(U_r)}{Q(U_r)},\\
 \mathbb E_{P^{\otimes N}}\left[
 \log\frac{\mathcal L_N(P)}{\mathcal L_N(Q)}
-\right]&=N D_{\mathrm{KL}}(P\|Q).
+\right]&=N d_{\mathrm{KL}}(P,Q).
 \end{aligned}
 \end{equation}
 چون فضای احتمال متناهی است و نسبت‌ها روی تکیه‌گاه $P$ متناهی‌اند، متغیرهای لگاریتم نسبت درست‌نمایی انتگرال‌پذیرند. از قانون قوی اعداد بزرگ نتیجه می‌شود:
@@ -82,7 +82,7 @@ $\mathcal L_N(Q)=\prod_{r=1}^N Q(U_r)$.
 \boxed{
 \frac{1}{N}\log\frac{\mathcal L_N(P)}{\mathcal L_N(Q)}
 \xrightarrow[N\to\infty]{\text{تقریباً حتماً}}
-D_{\mathrm{KL}}(P\|Q).
+d_{\mathrm{KL}}(P,Q).
 }
 \end{equation}
 بنابراین KL علاوه بر تعبیر امید ریاضی، حد بلندمدت لگاریتم نسبت درست‌نمایی به ازای هر مشاهده نیز هست. این نتیجه برای مدل‌های ثابت $P$ و $Q$ بیان شده و ادعای همگرایی یکنواخت روی خانواده‌ای از مدل‌ها نیست. مثبت‌بودن KL به معنای بیشتر بودن درست‌نمایی $P$ برای تک‌تک مشاهدات یا هر نمونهٔ متناهی نیست.
@@ -90,10 +90,10 @@ D_{\mathrm{KL}}(P\|Q).
 در حالت $\operatorname{supp}(P)\nsubseteq\operatorname{supp}(Q)$، مجموعهٔ $A=\{j:p_j>0,\ q_j=0\}$ دارای جرم $P(A)>0$ است. احتمال آنکه هیچ‌یک از $N$ مشاهده در $A$ قرار نگیرد برابر $(1-P(A))^N$ است و به صفر میل می‌کند. تقریباً حتماً پس از تعداد متناهی مشاهده، مدل $Q$ به داده‌ها درست‌نمایی صفر اختصاص می‌دهد، درحالی‌که درست‌نمایی $P$ مثبت است. از آن پس لگاریتم نسبت درست‌نمایی برابر $+\infty$ است؛ این رفتار با مقدار نامتناهی KL سازگار است.
 
 \paragraph{نامتقارنی و نقض نامساوی مثلثی.}
-برای $P=(1,0)$ و $Q=(1/2,1/2)$، واگرایی $D_{\mathrm{KL}}(P\|Q)=\log2$ ولی $D_{\mathrm{KL}}(Q\|P)=+\infty$ است. حتی درون سیمپلکس، نامساوی مثلثی الزاماً برقرار نیست: برای $P=(3/4,1/4)$، $Q=(1/2,1/2)$ و $R=(1/4,3/4)$،
+برای $P=(1,0)$ و $Q=(1/2,1/2)$، واگرایی $d_{\mathrm{KL}}(P,Q)=\log2$ ولی $d_{\mathrm{KL}}(Q,P)=+\infty$ است. حتی درون سیمپلکس، نامساوی مثلثی الزاماً برقرار نیست: برای $P=(3/4,1/4)$، $Q=(1/2,1/2)$ و $R=(1/4,3/4)$،
 \begin{equation}\label{eq:app-pd-kl-not-metric}
-D_{\mathrm{KL}}(P\|R)=\tfrac12\log3,\qquad
-D_{\mathrm{KL}}(P\|Q)+D_{\mathrm{KL}}(Q\|R)=\tfrac14\log3.
+d_{\mathrm{KL}}(P,R)=\tfrac12\log3,\qquad
+d_{\mathrm{KL}}(P,Q)+d_{\mathrm{KL}}(Q,R)=\tfrac14\log3.
 \end{equation}
 پس KL متریک نیست.
 
@@ -115,8 +115,8 @@ D_{\mathrm{KL}}(P\|Q)+D_{\mathrm{KL}}(Q\|R)=\tfrac14\log3.
 با جایگذاری مستقیم $e_j$ در رابطه~\eqref{eq:app-pd-kl}
 داریم:
 \begin{equation}\label{eq:app-pd-kl-vertex-values}
-D_{\mathrm{KL}}(e_j\|P)=-\log p_j,\qquad
-D_{\mathrm{KL}}(P\|e_j)=
+d_{\mathrm{KL}}(e_j,P)=-\log p_j,\qquad
+d_{\mathrm{KL}}(P,e_j)=
 \begin{cases}
 0,&P=e_j,\\
 +\infty,&P\ne e_j.
@@ -125,8 +125,8 @@ D_{\mathrm{KL}}(P\|e_j)=
 برای $p_{\min}=\min_jp_j>0$ و هر $Q=\sum_jq_je_j$،
 از تحدب نتیجه می‌شود:
 \begin{equation}\label{eq:app-pd-kl-fixed-distribution-bound}
-0\le D_{\mathrm{KL}}(Q\|P)
-\le\sum_jq_jD_{\mathrm{KL}}(e_j\|P)
+0\le d_{\mathrm{KL}}(Q,P)
+\le\sum_jq_jd_{\mathrm{KL}}(e_j,P)
 \le-\log p_{\min}.
 \end{equation}
 کران بالا در هر رأس متناظر با $p_{\min}$ محقق
@@ -137,7 +137,7 @@ D_{\mathrm{KL}}(P\|e_j)=
 مؤلفهٔ صفر $P$ جرم مثبت بدهد، آن را محقق می‌کند.
 در جهت معکوس، برای $K\ge2$، می‌توان مؤلفه‌ای
 با $p_j>0$ را در $Q$ صفر کرد؛ بنابراین
-بیشینهٔ $D_{\mathrm{KL}}(P\|Q)$ همواره نامتناهی است.
+بیشینهٔ $d_{\mathrm{KL}}(P,Q)$ همواره نامتناهی است.
 در هر دو جهت مقدار کمینه صفر و در $Q=P$ محقق می‌شود.
 
 \section{واگرایی جنسن--شنون}
@@ -538,14 +538,14 @@ $p_{\min}=\min_jp_j$ و $p_{\max}=\max_jp_j$.
 در واگرایی کولبک--لایبلر، رابطه~\eqref{eq:app-pd-kl-vertex-values}
 نتیجه می‌دهد:
 \begin{equation}\label{cmp:eq:ch3-kl-vertex-bounds}
--\log p_{\max}\le D_{\mathrm{KL}}(e_j\|P)
+-\log p_{\max}\le d_{\mathrm{KL}}(e_j,P)
 \le-\log p_{\min}.
 \end{equation}
 با قرارداد $-\log0=+\infty$، هر دو کران رأسی تیزند.
 برای هر $Q\in\Delta_K$ نیز از
 رابطه~\eqref{eq:app-pd-kl-fixed-distribution-bound}
 و حالت مرزی بررسی‌شده در ادامهٔ آن، داریم
-$0\le D_{\mathrm{KL}}(Q\|P)\le-\log p_{\min}$.
+$0\le d_{\mathrm{KL}}(Q,P)\le-\log p_{\min}$.
 در جهت معکوس کران بالای متناهی وجود ندارد.
 
 برای خانوادهٔ جنسن--شنون، با همان تابع کمکی
