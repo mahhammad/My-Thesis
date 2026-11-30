@@ -1148,35 +1148,35 @@ g_{s;s,\bot,b}^{(z)}.
 
 \paragraph{سیاست گره‌محور.}
 مطابق رابطه~\eqref{cmp:eq:ch3-policy-family-shapes}،
-امتیاز میانی در آرایهٔ $Z^{\mathrm{node}}$
+امتیاز میانی در ماتریس $Z_i$
 با گره جاری $i$ مشخص می‌شود، نه مبدأ.
 برای $a,b\in A_{X_i}$ و به‌ترتیب
 $b\in A_{X_i}$ در سطر آغاز داریم:
 \begin{equation}\label{eq:app-ch3-gradient-node-scores}
 \begin{aligned}
 \frac{\partial\mathcal L_{\mathrm{tr}}}
-{\partial Z^{\mathrm{node}}_{i,a,b}}
+{\partial z_{i,a,b}}
 &=\sum_{s\ne i}g_{s;i,a,b}^{(z)},\\
 \frac{\partial\mathcal L_{\mathrm{tr}}}
-{\partial Z^{\mathrm{node}}_{i,\bot,b}}
+{\partial z_{i,\bot,b}}
 &=g_{i;i,\bot,b}^{(z)}.
 \end{aligned}
 \end{equation}
 مشتق درایه‌های نامجاز در هر دو سطر صفر است.
 
 \paragraph{سیاست گره--طبقه.}
-برای آرایهٔ $Z^{\mathrm{node,class}}$،
+برای ماتریس $Z_i^{(c)}$،
 گره جاری و طبقهٔ مبدأ هر دو امتیاز
 موضعی را تعیین می‌کنند. برای ویژگی‌های
 مجاز همان گره داریم:
 \begin{equation}\label{eq:app-ch3-gradient-node-class-scores}
 \begin{aligned}
 \frac{\partial\mathcal L_{\mathrm{tr}}}
-{\partial Z^{\mathrm{node,class}}_{c,i,a,b}}
+{\partial z^{(c)}_{i,a,b}}
 &=\sum_{\substack{s\in C_c\\s\ne i}}
 g_{s;i,a,b}^{(z)},\\
 \frac{\partial\mathcal L_{\mathrm{tr}}}
-{\partial Z^{\mathrm{node,class}}_{c,i,\bot,b}}
+{\partial z^{(c)}_{i,\bot,b}}
 &=\begin{cases}
 g_{i;i,\bot,b}^{(z)},&y_i=c,\\
 0,&y_i\ne c.
