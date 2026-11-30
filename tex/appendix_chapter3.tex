@@ -1097,45 +1097,35 @@ S_{i,r}=1-\frac{d_{\mathrm{JS}}(U_i,V_r)}{\log2}.
 $r$ به دست می‌آید. مشتق هر دو نسبت
 به پارامترهای قابل‌آموزش لحاظ می‌شود.
 
-برای $\tau_{\mathrm{SP}}>0$، با
-$A_i=\sum_{r=1}^{K}\exp[(S_{i,r}-S_{i,y_i})/
-\tau_{\mathrm{SP}}]$ و
-$\ell_i^{\mathrm{SP}}=\tau_{\mathrm{SP}}\log A_i$
-قاعدهٔ مشتق لگاریتم نتیجه می‌دهد:
+صورت خاص زیان سافت‌پلاس برای شباهت جنسن--شنون،
+از رابطه~\eqref{cmp:eq:ch3-training-softplus-sample}
+با جایگذاری $m_{i,r}^{(s)}=S_{i,y_i}-S_{i,r}$
+به دست می‌آید. اگر
+$w_{i,r}^{\mathrm{SP}}=
+\operatorname{Softmax}(S_{i,:}/\tau_{\mathrm{SP}})_r$،
+با استفاده از مشتق عمومی در روابط
+~\eqref{cmp:eq:ch3-training-softplus-derivative}
+و~\eqref{cmp:eq:ch3-gradient-softplus-distance}
+و تغییر علامت مطابق رابطه
+~\eqref{cmp:eq:ch3-gradient-loss-similarity-coefficient}،
+برای هر رقیب مشتق نسبت به امتیاز برابر $w_{i,r}^{\mathrm{SP}}$
+و برای طبقهٔ واقعی برابر
+$-\sum_{r\ne y_i}w_{i,r}^{\mathrm{SP}}
+=w_{i,y_i}^{\mathrm{SP}}-1$ است.
+بنابراین، برای وزن‌های ثابت طبقه‌ها، با قاعدهٔ زنجیره‌ای
+و رابطه~\eqref{cmp:eq:ch3-training-weighted-loss} داریم:
 \[
 \begin{aligned}
-\mathrm d\ell_i^{\mathrm{SP}}
-&=\sum_{r=1}^{K}
-\frac{\exp[(S_{i,r}-S_{i,y_i})/\tau_{\mathrm{SP}}]}
-{A_i}(\mathrm dS_{i,r}-\mathrm dS_{i,y_i})\\
-&=\sum_{r=1}^{K}w_{i,r}^{\mathrm{SP}}\,\mathrm dS_{i,r}
--\mathrm dS_{i,y_i}\\
-&=\sum_{r=1}^{K}
-(w_{i,r}^{\mathrm{SP}}-\mathbf1\{r=y_i\})
-\,\mathrm dS_{i,r}.
-\end{aligned}
-\]
-در تساوی دوم از $\sum_r w_{i,r}^{\mathrm{SP}}=1$
-استفاده کردیم؛ عامل
-$\exp(-S_{i,y_i}/\tau_{\mathrm{SP}})$
-در صورت و مخرج وزن‌ها حذف می‌شود و
-$w_{i,r}^{\mathrm{SP}}=\operatorname{Softmax}
-(S_{i,:}/\tau_{\mathrm{SP}})_r$.
-پس رابطه~\eqref{cmp:eq:ch3-softplus-js-score-weights}
-اثبات می‌شود. گرادیان میانگین متوازن نیز به دلیل
-خطی‌بودن مشتق و ثابت‌بودن $C_c$ برابر است با
-\[
 \nabla_z\mathcal L_{\mathrm{SP},\Omega}
-=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
+&=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}\sum_{r=1}^{K}
 (w_{i,r}^{\mathrm{SP}}-\mathbf1\{r=c\})
 \,\nabla_zS_{i,r}.
+\end{aligned}
 \]
-با $\omega_c=1/K$ رابطه
-\eqref{cmp:eq:ch3-softplus-js-policy-gradient}
-حاصل می‌شود. دمای $\tau_{\mathrm{SP}}$ در
-وزن‌های نرم حضور دارد؛ حذف آن از مشتق امتیازها
-به معنای نادیده‌گرفتن دما نیست.
+حالت متوازن از انتخاب $\omega_c=1/K$ حاصل می‌شود.
+دمای $\tau_{\mathrm{SP}}$ در وزن‌های نرم حضور دارد؛
+حذف آن از ضریب مستقیم مشتق به معنای نادیده‌گرفتن دما نیست.
 
 مشتق امتیاز $S_{i,r}$، شامل هر دو مسیر
 وابستگی به بازنمایی و مرکز، در
@@ -1170,11 +1160,14 @@ $z=(z_u)_{u\in A_D}$ را در نظر بگیریم.
 هویت دیفرانسیلی عمومی لگاریتم احتمال در
 رابطه~\eqref{eq:app-ch3-gradient-log-policy-differential}
 از پیوست محاسبات گرادیان اثبات شده است.
-با انتخاب ماسک $A_D$ و شکستن جمع وزن‌دار
-روی $A_P$ و $A_N$،
-رابطه~\eqref{cmp:eq:ch3-noise-logpolicy-differential}
-حاصل می‌شود. این هویت مقدار به‌روزرسانی
-پارامترها را تعیین نمی‌کند.
+با انتخاب مجموعهٔ مجاز $A_D$ و شکستن جمع وزن‌دار
+روی $A_P$ و $A_N$، صورت خاص مربوط به نویز حاصل می‌شود:
+\[
+\mathrm d\log p_b
+=\mathrm dz_b-\sum_{u\in A_P}p_u\,\mathrm dz_u
+-\sum_{u\in A_N}p_u\,\mathrm dz_u.
+\]
+این هویت مقدار به‌روزرسانی پارامترها را تعیین نمی‌کند.
 
 برای هر $\Delta z$ متناهی، به‌صورت \emph{دقیق}:
 \[
@@ -1182,9 +1175,8 @@ $z=(z_u)_{u\in A_D}$ را در نظر بگیریم.
 =\frac{e^{\Delta z_b}}
 {\sum_{u\in A_D}p_u(z)e^{\Delta z_u}}.
 \]
-لگاریتم این تساوی
-رابطه~\eqref{cmp:eq:ch3-noise-logpolicy-finite}
-را نتیجه می‌دهد. در حد آپدیت کوچک، بسط
+با گرفتن لگاریتم، تغییر متناهی لگاریتم احتمال
+به دست می‌آید. برای تغییر کوچک امتیازها، بسط
 لگاریتمِ ممان نمایی حول صفر برابر است با
 \[
 \log\sum_up_ue^{\Delta z_u}
@@ -1197,12 +1189,11 @@ $z=(z_u)_{u\in A_D}$ را در نظر بگیریم.
 ترم مرتبهٔ دوم، نصف واریانس وزنیِ $\Delta z$
 تحت $p$ است و عموماً صفر نیست.
 
-از سوی دیگر،
-$\log(p_a/p_b)=z_a-z_b$،
-زیرا مخرج مشترک نرمال‌سازی با بیشینهٔ هموار حذف می‌شود.
-با تفاضل‌گیری در دو وضعیت متوالی،
-رابطه~\eqref{cmp:eq:ch3-noise-logpolicy-ratio}
-بدون هیچ تقریب نتیجه می‌شود.
+از رابطه~\eqref{eq:app-ch3-softmax-order}،
+$\log(p_a/p_b)=z_a-z_b$ است.
+با تفاضل‌گیری در دو وضعیت متوالی، تغییر لگاریتم
+نسبت احتمال برابر $\Delta z_a-\Delta z_b$ است
+و هیچ تقریبی در این رابطه به کار نمی‌رود.
 اگر $\Delta z_u=\delta$ برای همهٔ ستون‌های یک سطر،
 آنگاه $\sum_up_ue^{\Delta z_u}=e^\delta$
 و تمام $\Delta\log p_b=0$؛ این کنترل،
@@ -1225,9 +1216,10 @@ $|A_N|$ متفاوت را پوشش نمی‌دهد.
 در حالت امتیازهای خام مستقل، ابتدا
 $g^{(t)}=\nabla_z\mathcal L_{\mathrm{SP},U}$
 از محاسبهٔ کامل گشت و مراکز به‌دست می‌آید؛
-ممان‌ها و تصحیح اریب Adam مطابق
-رابطه~\eqref{cmp:eq:ch3-adam-logit-update}
-آن را به $\Delta z^{(t)}$ تبدیل می‌کنند.
+ممان‌ها و تصحیح اریب بهینه‌ساز آدام
+\cite{KingmaBa2015Adam}
+آن را به تغییر واقعی امتیازها، $\Delta z^{(t)}$،
+تبدیل می‌کنند.
 از آن پس هویت‌های لگاریتم سیاست مستقل از
 اینکه $\Delta z$ از Adam، SGD یا تغییر دستی
 حاصل شده باشد، برقرارند.

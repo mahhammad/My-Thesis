@@ -231,6 +231,16 @@
 \notationgroup{حساسیت گشت و احتمال انتخاب ویژگی}
 \notationrow{\mathbf g_{s,t}^{(\nu)}}{بردار ستونی $m_s$ مؤلفه‌ای حساسیت تابع هدف آموزش نسبت به توزیع حالت‌های گام $t$ در گشت مبدأ $X_s$، شامل سهم همان گام و گام‌های بعدی}{cmp:eq:ch3-gradient-walk-adjoint}
 \notationrow{g_{s;i,a,b}^{(\pi)},\ g_{s;s,\bot,b}^{(\pi)}}{حساسیت موضعی تابع هدف نسبت به احتمال انتخاب ویژگی $b$ در گشت مبدأ $X_s$، در انتقال میانی و نخستین انتخاب؛ پیش از نرمال‌سازی و تجمیع پارامترها}{cmp:eq:ch3-gradient-local-policy-middle}
+% Reviewed: Section 3.6.5 (A19).
+\notationgroup{مشتق امتیازهای خام و پارامترهای سیاست}
+\notationrow{z_{s;i,a,b},\ z_{s;s,\bot,b}}{امتیاز خام موضعی انتخاب ویژگی در گشت مبدأ $X_s$، برای انتقال میانی و نخستین انتخاب؛ نه لزوماً پارامتر مستقل}{cmp:eq:ch3-gradient-masked-softmax}
+\notationrow{g_{s;i,a,b}^{(z)},\ g_{s;s,\bot,b}^{(z)}}{حساسیت تابع هدف آموزش نسبت به کاربرد موضعی امتیاز خام در انتقال میانی و نخستین انتخاب، پیش از تجمیع پارامترهای مشترک}{cmp:eq:ch3-gradient-local-score}
+% Reviewed: Section 3.6.6 (N31).
+\notationgroup{هزینهٔ حافظه و اجرای موازی}
+\notationrow{M_{\mathrm{mem}}}{حجم حافظهٔ موردنیاز در محاسبهٔ یک گرادیان تمام‌دسته‌ای}{cmp:eq:ch3-gradient-sequential-memory}
+% Reviewed: Section 3.6.7.
+\notationrowsec{\mathrm{PC}}{ظرفیت پردازش موازی؛ در تقسیم مبدأها شمار واحدهای پردازشی هم‌زمان}{cmp:subsec:ch3-gradient-complexity}
+\notationrowsec{T_{\mathrm{PC}},\ C_{\mathrm{comm}}}{زمان محاسبات با ظرفیت پردازش موازی مشخص و حجم ارتباطات اجرای موازی یا توزیع‌شده}{cmp:subsec:ch3-gradient-complexity}
 \end{longtable}
 \endgroup
 \cleardoublepage
