@@ -113,7 +113,7 @@
 g_{i,c}^{(\psi)}
 :=\frac{\partial\mathcal L_{\mathrm{tr}}}
 {\partial d_{i,c}^{(\psi)}}
-=\frac{\omega_{y_i}}{|C_{y_i}|}
+=\frac{\omega_{y_i}}{|D_{y_i}|}
 \frac{\partial\ell_i}{\partial d_{i,c}^{(\psi)}}.
 }
 \end{equation}
@@ -316,7 +316,7 @@ $d_{\mathrm{JS}}(P,Q)>0$ باشد، مطابق
 \mathscr Y_i^{(\eta)}=(1-\eta)\mathscr Y_i+\eta U,
 \qquad
 \mathcal V_c^{(\eta)}=(1-\eta)\mathcal V_c+\eta U
-=\frac1{|C_c|}\sum_{i\in C_c}\mathscr Y_i^{(\eta)}.
+=\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr Y_i^{(\eta)}.
 }
 \end{equation}
 مراکز هموارشده همچنان میانگین بازنمایی‌های
@@ -365,7 +365,7 @@ $\mathbf g_s\in\mathbb R^{K\times1}$ می‌نویسیم:
 :=\nabla_{\mathscr Y_s}\mathcal L_{\mathrm{tr}}
 &=\sum_{c=1}^{K}g_{s,c}^{(\psi)}
 \nabla_P d_\psi(\mathscr Y_s,\mathcal V_c)\\
-&\quad+\frac1{|C_{y_s}|}
+&\quad+\frac1{|D_{y_s}|}
 \nabla_{\mathcal V_{y_s}}\mathcal L_{\mathrm{tr}}.
 \end{aligned}}
 \end{equation}
@@ -774,7 +774,7 @@ $d_{i,c}=d(\mathscr Y_i,\mathcal V_c)$ است.
 \caption{زیرروال $\operatorname{LossSensitivity}$: زیان و مشتق نسبت به ناهمانندی‌ها}
 \label{cmp:alg:ch3-gradient-loss-sensitivity}
 \begin{algorithmic}[1]
-\REQUIRE $(d_{i,c})_{c=1}^{K}$؛ $y_i,\Omega,(|C_c|)_{c=1}^{K}$؛
+\REQUIRE $(d_{i,c})_{c=1}^{K}$؛ $y_i,\Omega,(|D_c|)_{c=1}^{K}$؛
 نوع زیان و پارامتر مقیاس متناظر
 \ENSURE $\ell_i$ و $(g_{i,c})_{c=1}^{K}$ نسبت به کمیت ورودی یا $\bot$
 \IF{یکی از ناهمانندی‌ها نامتناهی یا نامعتبر است}
@@ -797,7 +797,7 @@ $d_{i,c}=d(\mathscr Y_i,\mathcal V_c)$ است.
     ~\eqref{cmp:eq:ch3-training-softplus-sample}
     و~\eqref{cmp:eq:ch3-gradient-softplus-distance}
 \ENDIF
-\STATE اعمال وزن $\omega_{y_i}/|C_{y_i}|$ به مشتق‌ها طبق
+\STATE اعمال وزن $\omega_{y_i}/|D_{y_i}|$ به مشتق‌ها طبق
 رابطه~\eqref{cmp:eq:ch3-gradient-loss-distance-coefficient}
 \STATE \textbf{بازگردان} $(\ell_i,(g_{i,c})_{c=1}^{K})$
 \end{algorithmic}
@@ -854,12 +854,12 @@ $\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\gets0_{K\times1}$
 \FOR{$i=1,\ldots,n$}
     \STATE محاسبهٔ $(d_{i,c})_{c=1}^{K}$ با سنجهٔ منتخب
     \STATE $(\ell_i,(g_{i,c})_c)\gets
-    \operatorname{LossSensitivity}((d_{i,c})_c,y_i,\Omega,(|C_c|)_c;\text{نوع زیان و مقیاس})$
+    \operatorname{LossSensitivity}((d_{i,c})_c,y_i,\Omega,(|D_c|)_c;\text{نوع زیان و مقیاس})$
     \IF{خروجی نامعتبر است}
         \STATE \textbf{بازگردان} $\bot$
     \ENDIF
     \STATE $\mathcal L_{\mathrm{tr}}\gets
-    \mathcal L_{\mathrm{tr}}+\omega_{y_i}\ell_i/|C_{y_i}|$
+    \mathcal L_{\mathrm{tr}}+\omega_{y_i}\ell_i/|D_{y_i}|$
     \STATE $\mathbf g_i\gets0_{K\times1}$
     \FOR{$c=1,\ldots,K$}
         \STATE محاسبهٔ مشتق‌های $\nabla_Pd,\nabla_Qd$
@@ -875,7 +875,7 @@ $\nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\gets0_{K\times1}$
 \ENDFOR
 \FOR{$i=1,\ldots,n$}
     \STATE $\mathbf g_i\gets\mathbf g_i+
-    |C_{y_i}|^{-1}\nabla_{\mathcal V_{y_i}}\mathcal L_{\mathrm{tr}}$
+    |D_{y_i}|^{-1}\nabla_{\mathcal V_{y_i}}\mathcal L_{\mathrm{tr}}$
 \ENDFOR
 \STATE \textbf{بازگردان} $(\mathcal L_{\mathrm{tr}},(\mathbf g_i)_{i=1}^{n})$
 \end{algorithmic}

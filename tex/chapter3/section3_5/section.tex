@@ -57,8 +57,8 @@
 \begin{equation}\label{cmp:eq:ch3-training-weighted-loss}
 \boxed{
 \mathcal L_{\mathrm{tr}}(\theta)
-=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}\ell_i(\theta).
+=\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}\ell_i(\theta).
 }
 \end{equation}
 در این رابطه، $\theta$ به‌طور عمومی مجموعهٔ
@@ -67,7 +67,7 @@
 بخش~\ref{cmp:sec:ch3-feature-selection-policy}
 را نشان می‌دهد (در صورت پارامتری، پارامترهای
 $\Theta$ رابطه~\eqref{cmp:eq:ch3-parametric-score-matrix})؛
-$C_c$ مجموعهٔ اندیس نمونه‌های
+$D_c$ مجموعهٔ نمونه‌های
 آموزشی طبقهٔ $c$ است که در
 بخش~\ref{cmp:subsec:ch3-class-centers} تعریف شد؛
 و $\Omega=(\omega_1,\ldots,\omega_K)$ بردار وزن
@@ -84,7 +84,7 @@ $\sum_{c=1}^{K}\omega_c=1$ است.
 
 با انتخاب $\omega_c=1/K$ هر طبقه سهم یکسانی در
 تابع هدف دارد و زیان متوازن حاصل می‌شود؛ با انتخاب
-$\omega_c=|C_c|/n$، میانگین زیان تمام نمونه‌ها
+$\omega_c=|D_c|/n$، میانگین زیان تمام نمونه‌ها
 به دست می‌آید. وزن طبقه‌ها نسبت به پارامترهای
 سیاست ثابت در نظر گرفته می‌شوند.
 
@@ -273,7 +273,7 @@ $1/2$ است؛ زیرا مجموع احتمال‌ها برابر یک است.
 خطای وزن‌دار آموزش حداکثر $2\mathcal L_{\mathrm{tr}}(\theta)$ است.
 به‌ویژه با وزن یکسان طبقه‌ها، اگر
 $\mathrm{BA}_{\mathrm{tr}}
-=K^{-1}\sum_c|C_c|^{-1}\sum_{i\in C_c}
+=K^{-1}\sum_c|D_c|^{-1}\sum_{X_i\in D_c}
 \mathbf1_{\{\widehat y_i=y_i\}}$
 دقت متوازن تجربی روی بازنمایی‌های آموزشی باشد، داریم:
 \begin{equation}\label{cmp:eq:ch3-margin-sigmoid-error-bound}

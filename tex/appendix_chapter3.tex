@@ -398,8 +398,8 @@ $G^\pm$ به ویژگی ورودی $a$ در کنترل‌گر آزادشده ب�
 &=\min_{b\in A_{X_s}}\sum_{j\ne s}B_b(s,j)\,G_{s,u,1}^{-}(j,b),\\
 U_{s,u}
 &=\max_{b\in A_{X_s}}\sum_{j\ne s}B_b(s,j)\,G_{s,u,1}^{+}(j,b),\\
-L_{c,u}&=\frac{1}{|C_c|}\sum_{s\in C_c}\ell_{s,u},\qquad
-\overline U_{c,u}=\frac{1}{|C_c|}\sum_{s\in C_c}U_{s,u}.
+L_{c,u}&=\frac{1}{|D_c|}\sum_{X_s\in D_c}\ell_{s,u},\qquad
+\overline U_{c,u}=\frac{1}{|D_c|}\sum_{X_s\in D_c}U_{s,u}.
 \end{aligned}}
 \end{equation}
 \emph{قضیه:} برای هر سیاست واقعی $z$ از خانوادهٔ
@@ -424,7 +424,7 @@ $\alpha_t^{(H)}\mathbf1\{y_i=u\}$، شمول گام $t$
 نتیجه می‌شود. استقرای معکوس تا گام اول و ترکیب محدب روی ویژگی
 آغاز با انتقال $B_b(s,j)$ می‌دهد
 $\ell_{s,u}\le\mathscr Y_s^z(u)\le U_{s,u}$.
-میانگین‌گیری روی $s\in C_c$ با $|C_c|>0$،
+میانگین‌گیری روی $X_s\in D_c$ با $|D_c|>0$،
 قضیه را اثبات می‌کند. \(\square\)
 
 این استقرا \emph{هم‌زمانی} کنترل‌گرهای بهینهٔ کران‌ها را
@@ -556,7 +556,7 @@ $u^{-1}(u(z_0))$
 $\mathcal V_c+u_i$
 نوشته شوند، شرط
 مرکز میانگین معادل
-$\sum_{i\in C_c}u_i=0$
+$\sum_{X_i\in D_c}u_i=0$
 است. این شرط به‌تنهایی
 شعاع یا پراکندگی
 مقادیر $u_i$ را
@@ -804,15 +804,15 @@ NLL_U\le R+\log K-(R+I(\mathcal V))
 این محاسبه حالت یکنواخت را اثبات کرد. برای تعمیم آن به وزن‌های دلخواه، همچنان نرمال‌سازی با بیشینهٔ هموار اولیه بدون پیشین طبقه را نگه می‌داریم و میانگین یکنواخت مراکز را با $\overline{\mathcal V}_U=\frac1K\sum_r\mathcal V_r$ نشان می‌دهیم. نامساوی ینسن برای هر نمونه تغییری نمی‌کند؛ فقط میانگین‌گیری روی نمونه‌ها با وزن‌های $\omega_c$ انجام می‌شود. در نتیجه:
 \begin{equation}\label{eq:app-ch3-NLL-weighted-intermediate}
 NLL_\Omega\le R+\log K-
-\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}
+\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V}_U).
 \end{equation}
 با قضیه تجزیه KL برای هر طبقه، میانگین واگرایی جمله آخر برابر است با:
 \begin{equation}\label{eq:app-ch3-NLL-weighted-center-decomp}
 \begin{aligned}
-\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}
+\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V}_U)
 &=R+\sum_{c=1}^{K}\omega_c
 d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V}_U)\\
@@ -895,7 +895,7 @@ NLL_{\mathrm{norm},U}\le C_K+
 \paragraph{برهان کران چرنوف برای توزیع تجربی حاشیه.}
 برای هر طبقه $c$،
 نمونه $X$ را به‌طور یکنواخت
-از مجموعه $C_c$ برمی‌داریم.
+از مجموعه $D_c$ برمی‌داریم.
 اگر حاشیه $M_{c,r}(X)$
 متناهی باشد، برای هر $t>0$
 متغیر $e^{-tM_{c,r}(X)}$
@@ -906,8 +906,8 @@ NLL_{\mathrm{norm},U}\le C_K+
 \mathrm P(M_{c,r}(X)\le0\mid y_X=c)
 &=\mathrm P(e^{-tM_{c,r}(X)}\ge1)\\
 &\le\mathrm E[e^{-tM_{c,r}(X)}\mid y_X=c]\\
-&=\frac1{|C_c|}
-\sum_{i\in C_c}e^{-tM_{c,r}(X_i)}.
+&=\frac1{|D_c|}
+\sum_{X_i\in D_c}e^{-tM_{c,r}(X_i)}.
 \end{aligned}
 \end{equation}
 با گرفتن کمینه بالای همه $t>0$
@@ -947,8 +947,8 @@ $\operatorname{logsumexp}$
 \paragraph{حفظ ساختار میانگین و کران اطلاعاتی.}
 برای هر طبقه $c$:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}\mathscr Y_i^{(\eta)}
-=(1-\eta)\frac1{|C_c|}\sum_{i\in C_c}\mathscr Y_i+\eta U
+\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr Y_i^{(\eta)}
+=(1-\eta)\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr Y_i+\eta U
 =\mathcal V_c^{(\eta)}.
 \]
 بنابراین اگر در اثبات
@@ -968,8 +968,8 @@ $\overline{\mathcal V}^{(\eta)}_U
 \begin{aligned}
 NLL_\Omega^{(\eta)}
 &\le R^{(\eta)}+\log K
--\sum_c\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}
+-\sum_c\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
 d_{\mathrm{KL}}\!\left(
 \mathscr Y_i^{(\eta)},\overline{\mathcal V}^{(\eta)}_U\right)\\
 &=\log K-I^{(\eta)}(\mathcal V^{(\eta)})
@@ -1084,7 +1084,7 @@ $y_i$ در خانوادهٔ طبقه‌محور، انتخاب می‌شود.
 بازنمایی آموزشی و مراکز برابرند با:
 \[
 U_i(z)=\mathscr Y_i(z),\qquad
-V_r(z)=\frac1{|C_r|}\sum_{j\in C_r}U_j(z),\qquad
+V_r(z)=\frac1{|D_r|}\sum_{X_j\in D_r}U_j(z),\qquad
 S_{i,r}=1-\frac{d_{\mathrm{JS}}(U_i,V_r)}{\log2}.
 \]
 در $S_{i,r}$، اندیس $r$ تنها مرکز مقایسه
@@ -1117,8 +1117,8 @@ $-\sum_{r\ne y_i}w_{i,r}^{\mathrm{SP}}
 \[
 \begin{aligned}
 \nabla_z\mathcal L_{\mathrm{SP},\Omega}
-&=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}\sum_{r=1}^{K}
+&=\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}\sum_{r=1}^{K}
 (w_{i,r}^{\mathrm{SP}}-\mathbf1\{r=c\})
 \,\nabla_zS_{i,r}.
 \end{aligned}
@@ -1593,10 +1593,10 @@ $\delta_{\mathrm{sep}}>0$
 
 در هر گام روش حریصانه
 \eqref{cmp:eq:ch3-outlier-js-greedy-gain}،
-یک عضو از یک مجموعه $S_c$
+یک عضو از یک مجموعه $D'_c$
 کنار گذاشته می‌شود و
 حداقل پوشش
-$|S_c|\ge\lceil\alpha n_c\rceil$
+$|D'_c|\ge\lceil\alpha n_c\rceil$
 باقی می‌ماند؛ بنابراین شمار
 گام‌ها حداکثر
 $\sum_c(n_c-\lceil\alpha n_c\rceil)$
@@ -1646,15 +1646,15 @@ $d_{\mathrm{JS}}(p,q)\ge \frac12\operatorname{dist}(p_u,[L_{c,u},\overline U_{c,
 
 با وزن‌های مثبت طبقه‌ها و $\sum_c\omega_c=1$، می‌توان اختلاف حاشیه‌ها با سطح مطلوب را به صورت زیر کمینه کرد:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-absolute}
-F_\alpha=\sum_c\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}\sum_{r\ne c}|\widetilde m_{s,r}-\alpha|.
+F_\alpha=\sum_c\frac{\omega_c}{|D_c|}
+\sum_{X_s\in D_c}\sum_{r\ne c}|\widetilde m_{s,r}-\alpha|.
 \end{equation}
 از همانی $|x|=x+2\max(0,-x)$ و رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-normalized}، روی مجموعهٔ هم‌مرکز داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit}
 \begin{aligned}
 F_\alpha&=(K-1)(1-\alpha)+2L_\alpha,\\
-L_\alpha&=\sum_c\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}\sum_{r\ne c}\max(0,\alpha-\widetilde m_{s,r}).
+L_\alpha&=\sum_c\frac{\omega_c}{|D_c|}
+\sum_{X_s\in D_c}\sum_{r\ne c}\max(0,\alpha-\widetilde m_{s,r}).
 \end{aligned}
 \end{equation}
 بنابراین کمینه‌سازی مجموع قدر مطلق انحراف حاشیه‌ها از سطح هدف، با حفظ مراکز، دقیقاً معادل کمینه‌سازی کسری حاشیهٔ امن است. زیان صفر برای $L_\alpha$ معادل برقراری تمام قیود حاشیهٔ مطلوب است. این زیان مستقیماً بر نمونه‌هایی متمرکز می‌شود که حاشیهٔ کافی ندارند.
@@ -1663,10 +1663,10 @@ L_\alpha&=\sum_c\frac{\omega_c}{|C_c|}
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit-LP}
 \begin{aligned}
 \min_{\{\boldsymbol\pi_{s,\bot}\},\{t_{s,r}\}}\quad&
-\sum_c\frac{\omega_c}{|C_c|}\sum_{s\in C_c}\sum_{r\ne c}t_{s,r}\\
+\sum_c\frac{\omega_c}{|D_c|}\sum_{X_s\in D_c}\sum_{r\ne c}t_{s,r}\\
 \text{با قیود}\quad&
-t_{s,r}\ge\alpha-[\boldsymbol\pi_{s,\bot} Q_s]_r,\quad t_{s,r}\ge0,\quad s\in C_c,\ r\ne c,\\
-&\sum_{s\in C_c}\boldsymbol\pi_{s,\bot}\mathsf U_s=|C_c|\mathcal V_c^{\mathrm{ref}},\quad c=1,\ldots,K,\\
+t_{s,r}\ge\alpha-[\boldsymbol\pi_{s,\bot} Q_s]_r,\quad t_{s,r}\ge0,\quad X_s\in D_c,\ r\ne c,\\
+&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathsf U_s=|D_c|\mathcal V_c^{\mathrm{ref}},\quad c=1,\ldots,K,\\
 &\boldsymbol\pi_{s,\bot}\in\Delta_{d_s},\quad s=1,\ldots,n.
 \end{aligned}
 \end{equation}
@@ -1693,14 +1693,14 @@ t_{s,r}\ge\alpha-[\boldsymbol\pi_{s,\bot} Q_s]_r,\quad t_{s,r}\ge0,\quad s\in C_
 اکنون مسئلهٔ رابطه~\eqref{cmp:eq:ch3-geometry-parametric-center-constrained-objective} را برای معیارهای تراکم مرکزی معرفی‌شده در رابطه‌های~\eqref{cmp:eq:ch3-compactness-general} و~\eqref{cmp:eq:ch3-compactness-general-weighted} بررسی می‌کنیم. در این تحلیل $\psi\in\{\mathrm{KL},\mathrm{JS}\}$ است؛ منظور از سنجهٔ دوم خود واگرایی جنسن--شنون، نه جذر آن، و جهت KL از بازنمایی به مرکز است. وزن‌های طبقه‌ها ثابت و مثبت‌اند. در تمام روابط این بند، تابع هدف حتی خارج از مجموعهٔ هم‌مرکز نسبت به مراکز شاهد ثابت تعریف می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-fixed-center-R}
 R_\psi(\mathscr Y;\mathcal V^{\mathrm{ref}})
-=\sum_{c=1}^K\frac{\omega_c}{|C_c|}
-\sum_{s\in C_c}d_\psi(\mathscr Y_s,\mathcal V_c^{\mathrm{ref}}).
+=\sum_{c=1}^K\frac{\omega_c}{|D_c|}
+\sum_{X_s\in D_c}d_\psi(\mathscr Y_s,\mathcal V_c^{\mathrm{ref}}).
 \end{equation}
 روی مجموعهٔ هم‌مرکز، این تابع دقیقاً همان معیار تراکم مرکزی فصل است. مشتق آن در جهت مماس نیز با مشتق معیار با مراکز متغیر یکسان است، زیرا مشتق مراکز در چنین جهتی صفر است.
 
 برای هر نمونه، تکیه‌گاه ثابت $S_s^{\rm lab}:=\bigcup_{b\in A_{X_s}}\operatorname{supp}(u_{s,b}^{(H)})$ را در نظر می‌گیریم. در این بند، این نماد مجموعه‌ای از اندیس‌های برچسب است و با فضای حالت کاهش‌یافتهٔ $\mathcal S_s$ تفاوت دارد. به دلیل مثبت بودن احتمال‌های آغاز با امتیازهای متناهی، بازنمایی هر نمونه روی این تکیه‌گاه اکیداً مثبت و در خارج از آن صفر است. مرکز شاهد طبقه روی اجتماع تکیه‌گاه‌های اعضای آن طبقه مثبت است. ازاین‌رو مشتق‌گیری فقط نسبت به مؤلفه‌های $u\in S_s^{\rm lab}$ انجام می‌شود؛ مؤلفه‌های ساختاراً صفر در بردار گرادیان مورد استفاده در جهت‌های دست‌یافتنی، صفر قرار داده می‌شوند. این قرارداد به معنی مشتق‌پذیری واگرایی نسبت به خروج از یک وجه سیمپلکس نیست.
 
-برای اختصار در فرمول مشتق‌ها، $x=\mathscr Y_s$ و $q=\mathcal V_c^{\mathrm{ref}}$ را می‌گیریم، که $s\in C_c$. داریم:
+برای اختصار در فرمول مشتق‌ها، $x=\mathscr Y_s$ و $q=\mathcal V_c^{\mathrm{ref}}$ را می‌گیریم، که $X_s\in D_c$. داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-R-coordinate-gradient}
 \begin{aligned}
 \frac{\partial D_{\rm KL}(x\|q)}{\partial x_u}
@@ -1750,7 +1750,7 @@ R_\psi(\mathscr Y(\theta_\bot(t));\mathcal V^{\mathrm{ref}})
 \paragraph{جهت‌های انقباض کلی و زوجی.}
 وجود جهت کاهشی مرتبهٔ اول معادل ناصفر بودن فرافکنی $g_\psi$ بر $\mathcal T_{\mathscr Y}$ است.
 
-در فضای محیط، جهت انقباض کلی با مؤلفه‌های $h_s=\mathcal V_c^{\mathrm{ref}}-\mathscr Y_s^{\mathrm{ref}}$ برای $s\in C_c$ را در نظر می‌گیریم. چون $\sum_{s\in C_c}h_s=0$، مسیر مستقیم فرضی $\mathscr Y_s(t)=(1-t)\mathscr Y_s^{\mathrm{ref}}+t\mathcal V_c^{\mathrm{ref}}$ برای $0\le t\le1$ مرکز را ثابت نگه می‌دارد. با محدب بودن واگرایی و صفر بودن ناهمانندی مرکز با خودش:
+در فضای محیط، جهت انقباض کلی با مؤلفه‌های $h_s=\mathcal V_c^{\mathrm{ref}}-\mathscr Y_s^{\mathrm{ref}}$ برای $X_s\in D_c$ را در نظر می‌گیریم. چون $\sum_{X_s\in D_c}h_s=0$، مسیر مستقیم فرضی $\mathscr Y_s(t)=(1-t)\mathscr Y_s^{\mathrm{ref}}+t\mathcal V_c^{\mathrm{ref}}$ برای $0\le t\le1$ مرکز را ثابت نگه می‌دارد. با محدب بودن واگرایی و صفر بودن ناهمانندی مرکز با خودش:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-contraction}
 R_\psi(\mathscr Y(t);\mathcal V^{\mathrm{ref}})
 \le(1-t)R_\psi(\mathscr Y^{\mathrm{ref}};\mathcal V^{\mathrm{ref}}).
@@ -1764,7 +1764,7 @@ J_{\mathscr Y}v=\operatorname{vec}(h)
 حتی دست‌یافتنی بودن یک جهت انقباض زوجی کافی است. برای دو عضو $i,j$ از یک طبقه با بازنمایی‌های متمایز، بردار $h$ را با $h_i=\mathscr Y_j^{\mathrm{ref}}-\mathscr Y_i^{\mathrm{ref}}$، $h_j=-h_i$ و صفر برای سایر اعضا تعریف می‌کنیم. این جهت میانگین طبقه را ثابت نگه می‌دارد. اگر در $\mathcal T_{\mathscr Y}$ قرار گیرد، تفاوت دو بازنمایی در تکیه‌گاه‌های مجاز هر دو نمونه قرار دارد. با اکیداً محدب بودن واگرایی با مرکز ثابت و یکنوایی اکید گرادیان روی تکیه‌گاه مشترک، برای گرادیان‌های ستونی $g_i,g_j$ واگرایی‌های دو نمونه داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-R-pair-contraction}
 g_\psi^\top\operatorname{vec}(h)
-=-\frac{\omega_c}{|C_c|}
+=-\frac{\omega_c}{|D_c|}
 (g_i-g_j)^\top(\mathscr Y_i^{\mathrm{ref}}-\mathscr Y_j^{\mathrm{ref}})^\top<0.
 \end{equation}
 در اینجا بردارهای $\mathscr Y_s$ سطری‌اند و $h$ به قرارداد برداری‌سازی قبلی تبدیل می‌شود. در صورت نبود تکیه‌گاه مشترک مناسب، انقباض فرضی را نباید جهت مجاز پارامتری فرض کرد.

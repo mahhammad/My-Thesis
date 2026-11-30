@@ -18,23 +18,23 @@
 
 \paragraph{تجزیهٔ هیلبرتی تراکم مرکزی و زوجی.}
 \phantomsection\label{app:geometry-js-hilbert-dispersion}
-برای طبقهٔ غیرتهی $C_c$، با استفاده از نمایش هیلبرتی
+برای طبقهٔ غیرتهی $D_c$، با استفاده از نمایش هیلبرتی
 متریک جذر جنسن--شنون، $x_i=\Phi(\mathscr Y_i)$ و
 میانگین $\overline{\Phi}_c$ تعریف‌شده در
 رابطه~\eqref{cmp:eq:ch3-js-hilbert-mean} را در نظر می‌گیریم. برای هر $z\in\mathcal H$، با بسط
 مربع هنجار و استفاده از
-$\sum_{i\in C_c}(x_i-\overline{\Phi}_c)=0$ داریم:
+$\sum_{X_i\in D_c}(x_i-\overline{\Phi}_c)=0$ داریم:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}\|x_i-z\|_{\mathcal H}^{2}
-=\frac1{|C_c|}\sum_{i\in C_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}
+\frac1{|D_c|}\sum_{X_i\in D_c}\|x_i-z\|_{\mathcal H}^{2}
+=\frac1{|D_c|}\sum_{X_i\in D_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}
 +\|\overline{\Phi}_c-z\|_{\mathcal H}^{2}.
 \]
 به همین ترتیب، با بسط مربع فاصلهٔ زوج‌ها حول
 $\overline{\Phi}_c$ و حذف جمله‌های متقاطع داریم:
 \[
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
-=\frac1{|C_c|^2}\sum_{i,j\in C_c}\|x_i-x_j\|_{\mathcal H}^{2}
-=\frac2{|C_c|}\sum_{i\in C_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}.
+=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}\|x_i-x_j\|_{\mathcal H}^{2}
+=\frac2{|D_c|}\sum_{X_i\in D_c}\|x_i-\overline{\Phi}_c\|_{\mathcal H}^{2}.
 \]
 با قرار دادن $z=\Phi(\mathcal V_c)$ در هویت نخست
 و جایگذاری هویت دوم، نتیجه می‌شود:
@@ -53,7 +53,7 @@ $\overline{\Phi}_c$ کمینه‌کنندهٔ یکتای میانگین مربع
 احتمال محدود باشد، با قرار دادن $z=\Phi(Q)$ برای
 هر $Q\in\Delta_K$ در همان هویت، داریم:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)
 =\frac12 R_{c,\mathrm{JS}}^{\mathrm{pair}}
 +\|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
 \]
@@ -61,7 +61,7 @@ $\overline{\Phi}_c$ کمینه‌کنندهٔ یکتای میانگین مربع
 \begin{equation}\label{cmp:eq:ch3-js-optimal-center-projection}
 \boxed{\begin{aligned}
 &\underset{Q\in\Delta_K}{\arg\min}\;
-\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)\\
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)\\
 &\qquad=\underset{Q\in\Delta_K}{\arg\min}\;
 \|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
 \end{aligned}}
@@ -103,12 +103,12 @@ $\mathscr Y_i=\mathcal V_c$.
 فاصلهٔ متریک نمونه تا مرکز یا فاصلهٔ یک زوج مرتب
 از اعضای طبقه، به‌ترتیب دو رابطهٔ یادشده را نتیجه
 می‌دهد. در صورت زوجی، زوج‌های خودی نیز با وزن
-$1/|C_c|^2$ لحاظ می‌شوند. واریانس فاصله تا مرکز
+$1/|D_c|^2$ لحاظ می‌شوند. واریانس فاصله تا مرکز
 میزان ناهمگنی شعاع‌ها را اندازه می‌گیرد، نه پراکندگی
 جهت‌های بازنمایی‌ها در فضای هیلبرت.
 
 از نامساوی مثلثی متریک جذر جنسن--شنون برای هر
-$i,j\in C_c$ داریم:
+$X_i,X_j\in D_c$ داریم:
 \[
 d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)
 \le d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)
@@ -128,16 +128,16 @@ d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathscr Y_j)
 با تعریف میانگین وزن‌دار شباهت درون‌طبقه‌ای
 \[
 \overline s_{\mathrm{in}}=
-\sum_{c=1}^K\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}s(\mathscr Y_i,\mathcal V_c),
+\sum_{c=1}^K\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}s(\mathscr Y_i,\mathcal V_c),
 \]
 داریم:
 \begin{equation}\label{cmp:eq:ch3-R-JS-similarity-interpretation}
 \begin{aligned}
 R_{\mathrm{JS}}&=\log2\,(1-\overline s_{\mathrm{in}}),\\
 R_{\sqrt{\mathrm{JS}}}&=\sqrt{\log2}
-\sum_{c=1}^K\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}\sqrt{1-s(\mathscr Y_i,\mathcal V_c)}.
+\sum_{c=1}^K\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}\sqrt{1-s(\mathscr Y_i,\mathcal V_c)}.
 \end{aligned}
 \end{equation}
 بنابراین، میانگین شباهت نرمال‌شده و میانگین JSD
@@ -167,7 +167,7 @@ $R_{\sqrt{\mathrm{JS}}}$ میانگین
 در میانگین وارد می‌کند.
 با درنظرگرفتن توزیع وزنی نمونه‌ها
 که وزن هر عضو طبقه $c$ در آن
-$\omega_c/|C_c|$ است،
+$\omega_c/|D_c|$ است،
 از ینسن و کرانداری
 $d_{\sqrt{\mathrm{JS}}}\le\sqrt{\log2}$
 به‌دست می‌آید:
@@ -249,8 +249,8 @@ $\mathrm P(C_0=c\mid C_\xi=d)=\omega_c\mathcal V_{cd}/\overline{\mathcal V}(d)$ 
 قضیه تجزیه KL در بخش~\ref{cmp:subsec:ch3-mean-center-justification} نشان می‌دهد که میانگین وزن‌دار واگرایی توزیع نمونه‌ها از مرکز مشترک $\overline{\mathcal V}$ به دو جزء تجزیه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-R-I-decomposition}
 \boxed{
-\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}
+\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
 d_{\mathrm{KL}}\bigl(\mathscr Y_i,\overline{\mathcal V}\bigr)
 =R+I(\mathcal V).
 }
@@ -364,15 +364,15 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 یکی گرفته شود.
 
 \paragraph{صورت دقیق تجزیه برای یک طبقه.}
-برای طبقه $c$، در رابطه~\eqref{eq:app-ch3-mixture-KL-general} به‌ترتیب $P_r=\mathscr Y_i$، $\eta_r=1/|C_c|$، $\overline P=\mathcal V_c$ و $Q=U$ قرار می‌دهیم. در این صورت برای هر $U$ با واگرایی‌های متناهی:
+برای طبقه $c$، در رابطه~\eqref{eq:app-ch3-mixture-KL-general} به‌ترتیب $P_r=\mathscr Y_i$، $\eta_r=1/|D_c|$، $\overline P=\mathcal V_c$ و $Q=U$ قرار می‌دهیم. در این صورت برای هر $U$ با واگرایی‌های متناهی:
 \begin{equation}\label{eq:ch3-KL-proof}
 \begin{aligned}
-\frac1{|C_c|}\sum_{i\in C_c}
+\frac1{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,U)
-&=\frac1{|C_c|}\sum_{i\in C_c}
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 &\quad+\sum_d
-\left(\frac1{|C_c|}\sum_{i\in C_c}\mathscr Y_i(d)\right)
+\left(\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr Y_i(d)\right)
 \log\frac{\mathcal V_c(d)}{U(d)}\\
 &=R_c+d_{\mathrm{KL}}(\mathcal V_c,U).
 \end{aligned}
@@ -380,7 +380,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 این همان قضیه~\ref{cmp:thm:ch3-KL-decomposition} است. چون برای هر مؤلفه $d$، برابری $\mathcal V_c(d)=0$ همراه با نامنفی‌بودن $\mathscr Y_i(d)$ها مستلزم $\mathscr Y_i(d)=0$ برای همه اعضای طبقه است، جمله‌های دارای مؤلفه صفر را می‌توان با قرارداد معمول KL محاسبه کرد. اگر در مؤلفه‌ای $\mathcal V_c(d)>0$ اما $U(d)=0$ باشد، هر دو طرفِ عبارت مربوط به مدل $U$ نامتناهی‌اند و تفسیر مستقیم لگاریتم درست‌نمایی برقرار نیست؛ به همین دلیل قضیه با شرط متناهی‌بودن واگرایی‌ها بیان شده است. نامنفی‌بودن $d_{\mathrm{KL}}(\mathcal V_c,U)$ ثابت می‌کند که نماینده بهینه دقیقاً $\mathcal V_c$ است. همچنین در این صورت، هویت~\eqref{cmp:eq:ch3-R-entropy} تفسیرِ هزینه تجمیع را در قالب آنتروپی و میانگین KL ارائه می‌کند.
 
 \paragraph{هزینه مدل‌کردن یک طبقه با توزیع مشترک.}
-با استفاده از مرکز حسابی تعریف‌شده در رابطه~\eqref{cmp:eq:ch3-class-center} و توجیه درست‌نمایی آن در بخش~\ref{cmp:subsec:ch3-mean-center-justification}، برای طبقهٔ $c$، با وزن‌های یکسان $1/|C_c|$، \emph{کمترین میانگین منفی لگاریتم درست‌نمایی مورد انتظار} برای مدل مشترک به‌دست می‌آید:
+با استفاده از مرکز حسابی تعریف‌شده در رابطه~\eqref{cmp:eq:ch3-class-center} و توجیه درست‌نمایی آن در بخش~\ref{cmp:subsec:ch3-mean-center-justification}، برای طبقهٔ $c$، با وزن‌های یکسان $1/|D_c|$، \emph{کمترین میانگین منفی لگاریتم درست‌نمایی مورد انتظار} برای مدل مشترک به‌دست می‌آید:
 \begin{equation}\label{cmp:eq:ch3-class-shared-NLL}
 \boxed{\operatorname{NLL}^{\mathrm{shared}}_{c,\min}
 =H(\mathcal V_c).}
@@ -388,7 +388,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 برای مقایسه، اگر توزیع مولد اختصاصی هر مشاهده معلوم باشد و مشاهدات متناظر با $\mathscr Y_i$ را با خود همان توزیع مدل کنیم، کمترین هزینه مورد انتظار برابر است با:
 \begin{equation}\label{cmp:eq:ch3-class-individual-NLL}
 \boxed{\operatorname{NLL}^{\mathrm{individual}}_{c,\min}
-=\frac{1}{|C_c|}\sum_{i\in C_c}H(\mathscr Y_i).}
+=\frac{1}{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i).}
 \end{equation}
 اختلاف این دو مقدار، هزینه اضافی \emph{تجمیع} توزیع‌های نمونه‌های طبقه در یک نماینده مشترک را می‌سنجد. این اختلاف را با $R_c$ نشان می‌دهیم:
 \begin{equation}
@@ -398,8 +398,8 @@ R_c
 &=\operatorname{NLL}^{\mathrm{shared}}_{c,\min}
 -\operatorname{NLL}^{\mathrm{individual}}_{c,\min}\\
 &=H(\mathcal V_c)
--\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr Y_i)\\
-&=\frac1{|C_c|}\sum_{i\in C_c}
+-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i)\\
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \end{aligned}}
 \end{equation}
@@ -411,7 +411,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 برای هر طبقه $c$ و هر توزیع احتمال $U$ که واگرایی‌های مربوط به آن متناهی باشند، داریم:
 \begin{equation}\label{cmp:eq:ch3-KL-decomposition}
 \boxed{
-\frac{1}{|C_c|}\sum_{i\in C_c}
+\frac{1}{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,U)
 =R_c+d_{\mathrm{KL}}(\mathcal V_c,U).}
 \end{equation}
@@ -420,7 +420,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,U)
 \begin{equation}\label{cmp:eq:ch3-KL-opt-center}
 \boxed{\mathcal V_c=
 \underset{U}{\arg\min}\;
-\frac{1}{|C_c|}\sum_{i\in C_c}
+\frac{1}{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,U).}
 \end{equation}
 تجزیهٔ عمومی و اثبات صورت درون‌طبقه‌ای این رابطه در همین بخش ارائه شدند.
@@ -461,7 +461,7 @@ $R_{\mathrm{KL}}$ یکی گرفت. این تفاوت در
 \emph{یک نمونه مبدأ} بازخوانی می‌کنیم تا معنای
 هزینهٔ KL تک‌نمونه‌ای در پوشش چندکی روشن شود.
 
-فرض کنیم $i\in C_c$ یک نمونه
+فرض کنیم $X_i\in D_c$ یک نمونه
 آموزشی از طبقه $c$ باشد و
 $\mathscr Y_i\in\Delta_K$
 توزیع برچسب مقصد مشاهده‌شده
@@ -471,8 +471,8 @@ $\mathscr Y_i\in\Delta_K$
 مرکز همان طبقه مطابق
 رابطه~\eqref{cmp:eq:ch3-class-center}
 برابر است با
-$\mathcal V_c=|C_c|^{-1}
-\sum_{j\in C_c}\mathscr Y_j$.
+$\mathcal V_c=|D_c|^{-1}
+\sum_{X_j\in D_c}\mathscr Y_j$.
 برای توضیح برچسب‌های حاصل
 از گشت این نمونه، می‌توان
 از دو مدل احتمالاتی استفاده کرد:
@@ -544,11 +544,11 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)$
 \label{app:ch3-entropy-mixture}
 هویت عمومی آنتروپی مخلوط در گزارهٔ~\ref{prop:app-ch3-entropy-mixture} و رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} از زیربخش~\ref{cmp:subsec:ch3-class-centers} اثبات شد. در اینجا فقط کاربرد آن در معیارهای هندسی مدل را بررسی می‌کنیم.
 
-برای معیار شعاع درون‌طبقه‌ای $R_c$، با انتخاب $P_r=\mathscr Y_i$ برای $i\in C_c$ و وزن $1/|C_c|$، مستقیماً رابطه~\eqref{cmp:eq:ch3-R-entropy} به‌دست می‌آید. در گام بعد، با میانگین‌گیری روی طبقه‌ها طبق وزن‌های $\Omega$، تعبیر آنتروپی میانگین $R$ در رابطه~\eqref{cmp:eq:ch3-R-average-entropy} حاصل می‌شود. همچنین با انتخاب $P_r=\mathcal V_c$ و $a_r=\omega_c$، همین گزاره رابطه~\eqref{cmp:eq:ch3-I-entropy} را نتیجه می‌دهد. به این ترتیب، تعبیر آنتروپی $R$ و $I$ دو کاربرد از یک هویت واحدند. صورت تجمیع‌شدهٔ هزینهٔ درون‌طبقه‌ای عبارت است از:
+برای معیار شعاع درون‌طبقه‌ای $R_c$، با انتخاب $P_r=\mathscr Y_i$ برای $X_i\in D_c$ و وزن $1/|D_c|$، مستقیماً رابطه~\eqref{cmp:eq:ch3-R-entropy} به‌دست می‌آید. در گام بعد، با میانگین‌گیری روی طبقه‌ها طبق وزن‌های $\Omega$، تعبیر آنتروپی میانگین $R$ در رابطه~\eqref{cmp:eq:ch3-R-average-entropy} حاصل می‌شود. همچنین با انتخاب $P_r=\mathcal V_c$ و $a_r=\omega_c$، همین گزاره رابطه~\eqref{cmp:eq:ch3-I-entropy} را نتیجه می‌دهد. به این ترتیب، تعبیر آنتروپی $R$ و $I$ دو کاربرد از یک هویت واحدند. صورت تجمیع‌شدهٔ هزینهٔ درون‌طبقه‌ای عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-R-average-entropy}
 \boxed{R=\sum_{c=1}^{K}\omega_c H(\mathcal V_c)
--\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}H(\mathscr Y_i).}
+-\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}H(\mathscr Y_i).}
 \end{equation}
 آنتروپی مرکز به‌تنهایی پراکندگی اعضای طبقه را تعیین نمی‌کند؛ اختلاف آن با میانگین آنتروپی بازنمایی‌ها اهمیت دارد.
 
@@ -563,17 +563,17 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)$
 
 \paragraph{کران $R_c$ و حالت‌های تساوی.}
 چون $\mathcal V_c$ میانگین توزیع‌های
-$\mathscr Y_i$ برای $i\in C_c$ است،
+$\mathscr Y_i$ برای $X_i\in D_c$ است،
 با جایگذاری در هویت آنتروپی مخلوط داریم:
 \begin{equation}\label{eq:app-ch3-R-entropy-bound-proof}
 \begin{aligned}
 R_c
-&=\frac1{|C_c|}\sum_{i\in C_c}
+&=\frac1{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
 \ge0,\\
 R_c
-&=H(\mathcal V_c)-\frac1{|C_c|}
-\sum_{i\in C_c}H(\mathscr Y_i)\\
+&=H(\mathcal V_c)-\frac1{|D_c|}
+\sum_{X_i\in D_c}H(\mathscr Y_i)\\
 &\le H(\mathcal V_c)\le\log K.
 \end{aligned}
 \end{equation}
@@ -582,7 +582,7 @@ R_c
 \boxed{
 0\le R_c
 =H(\mathcal V_c)
--\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr Y_i)
+-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i)
 \le H(\mathcal V_c)\le\log K.
 }
 \end{equation}
@@ -600,7 +600,7 @@ $H(\mathscr Y_i)=0$ برای تک‌تک اعضا
 بردارهای یک‌داغِ متناظر با هر برچسب
 باید برابر باشد؛ اگر اعضا وزن یکسان
 داشته باشند، برای تساوی دقیق
-$|C_c|$ باید مضربی از $K$ باشد.
+$|D_c|$ باید مضربی از $K$ باشد.
 پس $\log K$ کرانی تیز در حالت کلی است،
 ولی برای هر اندازه نمونه دلخواه لزوماً
 به‌دست نمی‌آید.
@@ -608,18 +608,18 @@ $|C_c|$ باید مضربی از $K$ باشد.
 از سوی دیگر، برای هر مؤلفه با
 $\mathscr Y_i(u)>0$ داریم
 $\mathcal V_c(u)\ge
-\mathscr Y_i(u)/|C_c|$.
+\mathscr Y_i(u)/|D_c|$.
 پس $\mathscr Y_i(u)/\mathcal V_c(u)
-\le |C_c|$ و در نتیجه
+\le |D_c|$ و در نتیجه
 \[
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
-\le\log|C_c|.
+\le\log|D_c|.
 \]
 بنابراین در اندازه نمونه ثابت، کران
 دقیق‌تر زیر نیز برقرار است:
 \begin{equation}\label{eq:app-ch3-R-sample-bound}
 \boxed{
-0\le R_c\le\log\min\{K,|C_c|\}.
+0\le R_c\le\log\min\{K,|D_c|\}.
 }
 \end{equation}
 این برآورد نشان می‌دهد که
@@ -631,7 +631,7 @@ $\omega_c\ge0$ و $\sum_c\omega_c=1$،
 میانگین‌گیری از کران‌ها نتیجه می‌دهد:
 \[
 0\le R\le
-\sum_{c=1}^{K}\omega_c\log\min\{K,|C_c|\}
+\sum_{c=1}^{K}\omega_c\log\min\{K,|D_c|\}
 \le\log K.
 \]
 \begin{equation}\label{cmp:eq:ch3-R-weighted-bounds}
@@ -648,10 +648,10 @@ $R=\log K$ تنها در صورتی رخ می‌دهد
 \boxed{
 \mathscr B_{c,i}
 =\frac{\mathscr Y_i+\mathcal V_c}{2},
-\quad i\in C_c,
+\quad X_i\in D_c,
 \qquad
 \overline{\mathscr B}_c
-=\frac1{|C_c|}\sum_{i\in C_c}\mathscr B_{c,i}
+=\frac1{|D_c|}\sum_{X_i\in D_c}\mathscr B_{c,i}
 =\mathcal V_c.
 }
 \end{equation}
@@ -665,10 +665,10 @@ $R=\log K$ تنها در صورتی رخ می‌دهد
 \boxed{
 \begin{aligned}
 R_{B,c}
-&:=\frac1{|C_c|}\sum_{i\in C_c}
+&:=\frac1{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr B_{c,i},\mathcal V_c)\\
 &=H(\mathcal V_c)
--\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr B_{c,i}).
+-\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr B_{c,i}).
 \end{aligned}}
 \end{equation}
 از سوی دیگر، هویت آنتروپی
@@ -688,8 +688,8 @@ d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
 \begin{equation}\label{eq:app-ch3-R-JS-midpoint-proof}
 \begin{aligned}
 R_{c,\mathrm{JS}}
-&=\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr B_{c,i})
--\frac1{2|C_c|}\sum_{i\in C_c}H(\mathscr Y_i)
+&=\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr B_{c,i})
+-\frac1{2|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i)
 -\frac12H(\mathcal V_c)\\
 &=\bigl(H(\mathcal V_c)-R_{B,c}\bigr)
 -\frac12\bigl(H(\mathcal V_c)-R_c\bigr)
@@ -732,14 +732,14 @@ $\mathscr B_{c,i}$ و $\mathscr Y_i$
 
 
 \paragraph{هویت زوجی JS و هزینه تجمیع میانگین‌های همه زوج‌ها.}
-با $n_c=|C_c|$، همهٔ زوج‌های مرتب، شامل زوج‌های
+با $n_c=|D_c|$، همهٔ زوج‌های مرتب، شامل زوج‌های
 خودی، را در نظر می‌گیریم:
 \begin{equation}\label{cmp:eq:ch3-R-JS-pairwise-distributions}
 \boxed{
 \mathscr B_{c,ij}^{\mathrm{pair}}
 =\frac{\mathscr Y_i+\mathscr Y_j}{2},
 \qquad
-\frac1{|C_c|^2}\sum_{i,j\in C_c}
+\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
 \mathscr B_{c,ij}^{\mathrm{pair}}
 =\mathcal V_c.
 }
@@ -751,11 +751,11 @@ $\mathscr B_{c,i}$ و $\mathscr Y_i$
 \boxed{
 \begin{aligned}
 R_{B,c}^{\mathrm{pair}}
-&=\frac1{|C_c|^2}\sum_{i,j\in C_c}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
 d_{\mathrm{KL}}\!
 \left(\mathscr B_{c,ij}^{\mathrm{pair}},\mathcal V_c\right),\\
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
-&=\frac1{|C_c|^2}\sum_{i,j\in C_c}
+&=\frac1{|D_c|^2}\sum_{X_i,X_j\in D_c}
 d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j).
 \end{aligned}}
 \end{equation}
@@ -764,7 +764,7 @@ d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j).
 \begin{equation}\label{eq:app-ch3-RB-pairwise-entropy}
 R_{B,c}^{\mathrm{pair}}
 =H(\mathcal V_c)
--\frac1{n_c^2}\sum_{i,j\in C_c}
+-\frac1{n_c^2}\sum_{X_i,X_j\in D_c}
 H(\mathscr B_{c,ij}^{\mathrm{pair}}).
 \end{equation}
 از طرف دیگر، تعریف دوتوزیعی JSD
@@ -779,12 +779,12 @@ d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
 \begin{equation}\label{eq:app-ch3-R-JS-pairwise-proof}
 \begin{aligned}
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
-&=\frac1{n_c^2}\sum_{i,j\in C_c}
+&=\frac1{n_c^2}\sum_{X_i,X_j\in D_c}
 H(\mathscr B_{c,ij}^{\mathrm{pair}})
--\frac1{2n_c^2}\sum_{i,j\in C_c}
+-\frac1{2n_c^2}\sum_{X_i,X_j\in D_c}
 \bigl(H(\mathscr Y_i)+H(\mathscr Y_j)\bigr)\\
 &=\bigl(H(\mathcal V_c)-R_{B,c}^{\mathrm{pair}}\bigr)
--\frac1{n_c}\sum_{i\in C_c}H(\mathscr Y_i)\\
+-\frac1{n_c}\sum_{X_i\in D_c}H(\mathscr Y_i)\\
 &=R_c-R_{B,c}^{\mathrm{pair}}.
 \end{aligned}
 \end{equation}
@@ -817,7 +817,7 @@ $i<j$ را با وزن برابر میانگین بگیریم،
 به‌جای آن مقدار
 \[
 \frac{1}{\binom{n_c}{2}}
-\sum_{\substack{i,j\in C_c\\i<j}}
+\sum_{\substack{X_i,X_j\in D_c\\i<j}}
 d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
 =\frac{n_c}{n_c-1}
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
@@ -836,20 +836,20 @@ $R_{c,\mathrm{JS}}$
 
 در این بخش، روابط~\eqref{cmp:eq:ch3-KL-pair-decomposition}
 تا~\eqref{cmp:eq:ch3-KL-mask-corrected-pair} را برای
-طبقهٔ غیرتهی $C_c$ و مرکز حسابی آن بررسی می‌کنیم.
+طبقهٔ غیرتهی $D_c$ و مرکز حسابی آن بررسی می‌کنیم.
 همهٔ لگاریتم‌ها طبیعی‌اند.
 
 \subsection{تجزیهٔ زوجی و شرط متناهی بودن}
-برای هر $j\in C_c$، اگر تکیه‌گاه مرکز در تکیه‌گاه
+برای هر $X_j\in D_c$، اگر تکیه‌گاه مرکز در تکیه‌گاه
 $\mathscr Y_j$ قرار گیرد، از هویت مدل‌سازی مشترک
 رابطه~\eqref{cmp:eq:ch3-KL-decomposition} نتیجه می‌شود:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j)
+\frac1{|D_c|}\sum_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j)
 =R_c+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_j).
 \]
 در غیر این صورت، چون
 $\operatorname{supp}(\mathcal V_c)
-=\bigcup_{i\in C_c}\operatorname{supp}(\mathscr Y_i)$،
+=\bigcup_{X_i\in D_c}\operatorname{supp}(\mathscr Y_i)$،
 حداقل یکی از جمله‌های سمت چپ و جملهٔ معکوس سمت راست
 نامتناهی است. پس این رابطه در اعداد حقیقی تعمیم‌یافتهٔ
 نامنفی نیز برقرار می‌ماند. میانگین‌گیری نسبت به $j$
@@ -894,8 +894,8 @@ H(\mathcal V_c)-(1-p)H(\mathcal V_{c\mid\mathcal U_i})
 با قراردادهای روابط~\eqref{cmp:eq:ch3-KL-mask-support}
 تا~\eqref{cmp:eq:ch3-KL-mask-mixture} و اختصار
 $p=p_{c,i}^{\mathrm{out}}$، از
-$\mathcal V_c(u)\ge \mathscr Y_i(u)/|C_c|$ نتیجه می‌شود
-که $1-p\ge 1/|C_c|>0$. بنابراین توزیع شرطی مرکز روی
+$\mathcal V_c(u)\ge \mathscr Y_i(u)/|D_c|$ نتیجه می‌شود
+که $1-p\ge 1/|D_c|>0$. بنابراین توزیع شرطی مرکز روی
 $\mathcal U_i$ همواره تعریف شده و دارای تکیه‌گاه
 دقیقاً برابر با $\mathcal U_i$ است.
 
@@ -1048,17 +1048,17 @@ $R_c$ (به‌واسطهٔ هویت آنتروپی
 مسئلهٔ رابطه~\eqref{cmp:eq:ch3-kl-enclosing-region}
 حالت متناهی قضیهٔ شعاع اطلاعاتی و ظرفیت کانال است
 (قضیهٔ ۱۳.۱.۱، بخش ۱۳.۱ از \cite{CoverThomas2006}).
-برای مجموعهٔ ناتهی $S_c$، سیمپلکس وزن‌ها
-$\Delta(S_c)=\{w:w_i\ge0,\ \sum_{i\in S_c}w_i=1\}$
-و توزیع مخلوط $Q_w=\sum_{i\in S_c}w_i\mathscr Y_i$
+برای مجموعهٔ ناتهی $D'_c$، سیمپلکس وزن‌ها
+$\Delta(D'_c)=\{w:w_i\ge0,\ \sum_{X_i\in D'_c}w_i=1\}$
+و توزیع مخلوط $Q_w=\sum_{X_i\in D'_c}w_i\mathscr Y_i$
 را در نظر می‌گیریم. در جمع‌های وزن‌دار، اعضای با وزن
 صفر کنار گذاشته می‌شوند. با استفاده از هویت تجزیهٔ KL
 برای مخلوط‌ها، داریم:
 \[
-\sum_{i\in S_c}w_id_{\mathrm{KL}}(\mathscr Y_i,Q)
+\sum_{X_i\in D'_c}w_id_{\mathrm{KL}}(\mathscr Y_i,Q)
 =J(w)+d_{\mathrm{KL}}(Q_w,Q),
 \quad
-J(w)=H(Q_w)-\sum_{i\in S_c}w_iH(\mathscr Y_i).
+J(w)=H(Q_w)-\sum_{X_i\in D'_c}w_iH(\mathscr Y_i).
 \]
 تابع $J$ پیوسته و مقعر است و روی سیمپلکس فشردهٔ
 وزن‌ها بیشینه دارد. برای هر بیشینه‌کنندهٔ $w^*$،
@@ -1077,7 +1077,7 @@ $w_i^*>0$ تساوی برقرار است.
 
 از سوی دیگر، برای هر $Q\in\Delta_K$،
 \[
-\max_{i\in S_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
 \ge J(w^*)+d_{\mathrm{KL}}(Q_{w^*},Q)
 \ge J(w^*).
 \]
@@ -1085,10 +1085,10 @@ $w_i^*>0$ تساوی برقرار است.
 با این کران پایین برابر می‌شود. بنابراین:
 \begin{equation}\label{cmp:eq:ch3-kl-information-radius-dual}
 \boxed{\begin{aligned}
-\mathfrak r_c^{(\mathrm{KL})}(S_c)
-&=\max_{w\in\Delta(S_c)}
-\left[H(Q_w)-\sum_{i\in S_c}w_iH(\mathscr Y_i)\right],\\
-Q_c^*(S_c)&=Q_{w^*}.
+\mathfrak r_c^{(\mathrm{KL})}(D'_c)
+&=\max_{w\in\Delta(D'_c)}
+\left[H(Q_w)-\sum_{X_i\in D'_c}w_iH(\mathscr Y_i)\right],\\
+Q_c^*(D'_c)&=Q_{w^*}.
 \end{aligned}}
 \end{equation}
 نامنفی بودن KL و شرط تساوی آن در کران پایین،
@@ -1295,12 +1295,12 @@ $t_{\sigma^\star}=\max_\sigma t_\sigma=BT(\mathcal V)$ باشد.
 
 با قرارداد انتخاب مبدأ در متن اصلی،
 $C_0=y_{J_0}$ و $C_\xi=y_{J_\xi}$ هستند.
-برای $i\in C_c$ داریم:
+برای $X_i\in D_c$ داریم:
 \[
-\mathrm P(J_0=i)=\frac{\omega_c}{|C_c|},
+\mathrm P(J_0=i)=\frac{\omega_c}{|D_c|},
 \qquad
 \mathrm P(J_0=i,C_\xi=d)
-=\frac{\omega_c}{|C_c|}\mathscr Y_i(d).
+=\frac{\omega_c}{|D_c|}\mathscr Y_i(d).
 \]
 توزیع حاشیه‌ای $C_\xi$ برابر
 $\overline{\mathcal V}$ است. بنابراین، از تعریف
@@ -1308,11 +1308,11 @@ $\overline{\mathcal V}$ است. بنابراین، از تعریف
 \[
 \begin{aligned}
 \mathcal I(J_0;C_\xi)
-&=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
-\sum_{i\in C_c}
+&=\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
+\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})\\
 &=\sum_{c=1}^{K}\omega_c\left[
-\frac{1}{|C_c|}\sum_{i\in C_c}
+\frac{1}{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
 +d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V})
 \right]\\

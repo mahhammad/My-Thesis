@@ -30,9 +30,9 @@ $\partial\ell_j/\partial d_{i,c}=0$.
 \[
 \begin{aligned}
 \frac{\partial\mathcal L_{\mathrm{tr}}}{\partial d_{i,c}}
-&=\sum_{k=1}^{K}\frac{\omega_k}{|C_k|}
-\sum_{j\in C_k}\frac{\partial\ell_j}{\partial d_{i,c}}\\
-&=\frac{\omega_{y_i}}{|C_{y_i}|}
+&=\sum_{k=1}^{K}\frac{\omega_k}{|D_k|}
+\sum_{X_j\in D_k}\frac{\partial\ell_j}{\partial d_{i,c}}\\
+&=\frac{\omega_{y_i}}{|D_{y_i}|}
 \frac{\partial\ell_i}{\partial d_{i,c}},
 \end{aligned}
 \]
@@ -215,7 +215,7 @@ $\mathbf1\{r=r_i(c)\}-\mathbf1\{r=c\}$
 بودن مجموع مستقیماً از
 رابطه~\eqref{cmp:eq:ch3-gradient-softplus-distance}
 نتیجه می‌شود. در نهایت با ضرب در وزن ثابت
-$\omega_{y_i}/|C_{y_i}|$،
+$\omega_{y_i}/|D_{y_i}|$،
 رابطه~\eqref{cmp:eq:ch3-gradient-loss-zero-sum}
 به دست می‌آید.
 
@@ -468,7 +468,7 @@ $u,v\in\{1,\ldots,K\}$ داریم:
 \[
 \frac{\partial\mathcal V_c(u)}
 {\partial\mathscr Y_s(v)}
-=\frac{\mathbf1\{y_s=c\}}{|C_c|}
+=\frac{\mathbf1\{y_s=c\}}{|D_c|}
 \mathbf1\{u=v\}.
 \]
 بنابراین ژاکوبین نگاشت مرکز نسبت به
@@ -476,7 +476,7 @@ $u,v\in\{1,\ldots,K\}$ داریم:
 \begin{equation}\label{eq:app-ch3-gradient-center-jacobian}
 \boxed{
 \frac{\partial\mathcal V_c}{\partial\mathscr Y_s}
-=\frac{\mathbf1\{y_s=c\}}{|C_c|}I_K.
+=\frac{\mathbf1\{y_s=c\}}{|D_c|}I_K.
 }
 \end{equation}
 در اینجا $I_K$ ماتریس همانی مرتبهٔ $K$ است.
@@ -487,7 +487,7 @@ $u,v\in\{1,\ldots,K\}$ داریم:
 \begin{equation}\label{cmp:eq:ch3-margin-center-policy-derivative}
 \boxed{
 \nabla_\theta\mathcal V_c(u)
-=\frac1{|C_c|}\sum_{j\in C_c}
+=\frac1{|D_c|}\sum_{X_j\in D_c}
 \nabla_\theta\mathscr Y_j(u).
 }
 \end{equation}
@@ -545,9 +545,9 @@ $\mathscr Y_s$ وابسته‌اند. بنابراین سهم مستقیم
 {\partial\mathscr Y_s}\right)^{\mathsf T}
 \nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}
 &=\sum_{c=1}^{K}
-\frac{\mathbf1\{y_s=c\}}{|C_c|}
+\frac{\mathbf1\{y_s=c\}}{|D_c|}
 \nabla_{\mathcal V_c}\mathcal L_{\mathrm{tr}}\\
-&=\frac1{|C_{y_s}|}
+&=\frac1{|D_{y_s}|}
 \nabla_{\mathcal V_{y_s}}\mathcal L_{\mathrm{tr}}.
 \end{aligned}
 \]
@@ -590,7 +590,7 @@ $(1-\eta)$ برابر دیفرانسیل ورودی خام است.
 =(1-\eta)\Bigg[
 &\sum_{c=1}^{K}g_{s,c}^{(\psi)}
 \nabla_P d_\psi(\mathscr Y_s^{(\eta)},\mathcal V_c^{(\eta)})\\
-&+\frac1{|C_{y_s}|}\sum_{i=1}^{n}
+&+\frac1{|D_{y_s}|}\sum_{i=1}^{n}
 g_{i,y_s}^{(\psi)}
 \nabla_Q d_\psi(\mathscr Y_i^{(\eta)},\mathcal V_{y_s}^{(\eta)})
 \Bigg].
@@ -651,7 +651,7 @@ $V_r=\mathcal V_r$ و $S_{i,r}=s(U_i,V_r)$،
 =-\frac1{2\log2}\sum_{u=1}^{K}\Bigg[
 &\log\frac{2U_i(u)}{U_i(u)+V_r(u)}\,\nabla_z U_i(u)\\
 +&\log\frac{2V_r(u)}{U_i(u)+V_r(u)}
-\,\frac1{|C_r|}\sum_{j\in C_r}\nabla_z U_j(u)
+\,\frac1{|D_r|}\sum_{X_j\in D_r}\nabla_z U_j(u)
 \Bigg].
 \end{aligned}
 \end{equation}
@@ -715,7 +715,7 @@ P_{\mathcal S_s}^{t-1}\mathsf M_s^{(Y)}\\
 (\mathrm dP_{\mathcal S_s})
 P_{\mathcal S_s}^{t-2-j}\mathsf M_s^{(Y)},\\
 \mathrm d\mathcal V_c
-={}&|C_c|^{-1}\sum_{s\in C_c}\mathrm d\mathscr Y_s.
+={}&|D_c|^{-1}\sum_{X_s\in D_c}\mathrm d\mathscr Y_s.
 \end{aligned}
 \end{equation}
 این صورت علاوه بر انتشار گرادیان برای محاسبهٔ
@@ -1137,11 +1137,11 @@ $Z^{(y_s)}$ انتخاب می‌شود. ازاین‌رو:
 \begin{equation}\label{eq:app-ch3-gradient-class-scores}
 \begin{aligned}
 \frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z^{(c)}_{ab}}
-&=\sum_{s\in C_c}
+&=\sum_{X_s\in D_c}
 \sum_{\substack{i\ne s\\a,b\in A_{X_i}}}
 g_{s;i,a,b}^{(z)},\\
 \frac{\partial\mathcal L_{\mathrm{tr}}}{\partial z^{(c)}_{\bot b}}
-&=\sum_{\substack{s\in C_c\\b\in A_{X_s}}}
+&=\sum_{\substack{X_s\in D_c\\b\in A_{X_s}}}
 g_{s;s,\bot,b}^{(z)}.
 \end{aligned}
 \end{equation}
@@ -1173,7 +1173,7 @@ $b\in A_{X_i}$ در سطر آغاز داریم:
 \begin{aligned}
 \frac{\partial\mathcal L_{\mathrm{tr}}}
 {\partial z^{(c)}_{i,a,b}}
-&=\sum_{\substack{s\in C_c\\s\ne i}}
+&=\sum_{\substack{X_s\in D_c\\s\ne i}}
 g_{s;i,a,b}^{(z)},\\
 \frac{\partial\mathcal L_{\mathrm{tr}}}
 {\partial z^{(c)}_{i,\bot,b}}

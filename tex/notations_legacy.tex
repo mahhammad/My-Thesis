@@ -197,24 +197,24 @@
 \notationgroup{نمونه‌های پرت و برآورد مقاوم مرکز}
 \notationrow{d_i^{(c)}}{واگرایی KL بازنمایی نمونه از مرکز ثابت طبقه واقعی}{cmp:eq:ch3-outlier-forward-kl}
 \notationrow{r,\ i_{c,r}^{(\psi,\mathrm{fix})},\ d_{c,(r)}^{(\psi)}}{رتبه یا شمار اعضای منتخب، شناسهٔ عضو دارای رتبهٔ $r$ و ناهمانندی مرتب‌شده در قرارداد مرکز ثابت}{cmp:eq:ch3-quantile-order}
-\notationrow{i_{c,r}^{(\psi,\mathrm{rec})},\ S_{c,r}}{شناسهٔ عضو دارای رتبهٔ $r$ در ترتیب سلسله‌مراتبی و مجموعهٔ اعضای باقی‌مانده در آن مرحله؛ وابستگی مجموعه به سنجه ضمنی است}{cmp:eq:ch3-recursive-order}
+\notationrow{i_{c,r}^{(\psi,\mathrm{rec})},\ D_c^{[r]}}{شناسهٔ عضو دارای رتبهٔ $r$ در ترتیب سلسله‌مراتبی و مجموعهٔ اعضای باقی‌مانده در آن مرحله؛ وابستگی مجموعه به سنجه ضمنی است}{cmp:eq:ch3-recursive-order}
 \notationrow{d_{c,r}^{(\psi,\mathrm{rec})}}{ناهمانندی عضو دارای رتبهٔ $r$ نسبت به مرکز حسابی اعضای دارای رتبهٔ کمتر}{cmp:eq:ch3-recursive-order-distance}
 \notationrow{r_\alpha,\ R_{c,\alpha}^{(\psi)},\ \widehat G_{c,\psi}(\rho)}{شمار اعضای متناظر با سطح پوشش، شعاع چندکی و تابع پوشش تجربی حول مرکز ثابت با سنجهٔ منتخب؛ شکل‌های بدون شناسه برای KL}{cmp:eq:ch3-outlier-quantile-coverage}
 \notationrow{\mathcal V_{c,r_\alpha}^{(\psi,\mathrm{rec})},\ R_{c,\alpha}^{(\psi,\mathrm{rec})}}{مرکز بازبرآوردشده از نخستین $r_\alpha$ عضو ترتیب سلسله‌مراتبی و شعاع پوشش آن‌ها در سطح $\alpha$}{cmp:eq:ch3-recursive-quantile-coverage}
 \notationrow{C_{c,\alpha}^{(\psi)}}{کمینهٔ شعاع چندکی با مرکز آزاد در سیمپلکس؛ شکل بدون شناسه برای KL}{cmp:eq:ch3-outlier-optimized-quantile}
 \notationrow{x_i=\Phi(\mathscr Y_i)}{تصویر هیلبرتی بازنمایی نمونه، با قرارداد سیاست ثابت}{cmp:eq:ch3-js-Hilbert-map}
 \notationrow{\overline{\Phi}_c}{میانگین حسابی نگاشت بازنمایی‌های اعضای طبقه در فضای هیلبرت}{cmp:eq:ch3-js-hilbert-mean}
-\notationrow{S_c}{زیرمجموعهٔ ناتهی اندیس‌های اعضای طبقه برای پوشش}{cmp:eq:ch3-kl-enclosing-region}
-\notationrow{\mathfrak r_c^{(\mathrm{KL})}(S_c),\ Q_c^*(S_c)}{شعاع اطلاعاتی و مرکز یکتای ناحیهٔ کمینهٔ پوشانندهٔ KL}{cmp:eq:ch3-kl-enclosing-region}
-\notationrow{\mathcal B_c^{(\mathrm{KL})}(S_c)}{ناحیهٔ کمینهٔ پوشاننده بر اساس KL در سیمپلکس}{cmp:eq:ch3-kl-enclosing-set}
-\notationrow{\zeta_c(S_c)}{مرکز آزاد هیلبرتی توپ کمینهٔ پوشاننده}{cmp:eq:ch3-outlier-js-meb-primal}
-\notationrow{\mathscr S=(S_1,\ldots,S_K)}{بردار زیرمجموعه‌های منتخب برای محاسبه توپ‌های طبقات}{cmp:eq:ch3-outlier-js-ball-gap}
-\notationrow{\mathfrak r_c(S_c)}{شعاع توپ کمینه پوشاننده تصاویر نمونه‌های طبقه}{cmp:eq:ch3-outlier-js-meb-primal}
-\notationrow{\mathcal B_c(S_c)}{توپ بسته هیلبرتی با مرکز و شعاع کمینه برای طبقه}{cmp:eq:ch3-meb-ball}
-\notationrow{w_i^*,\ \Delta(S_c)}{وزن دوگان بهینه و سیمپلکس وزن‌های مجموعه پوشش}{cmp:eq:ch3-outlier-js-meb-dual}
+\notationrow{D'_c}{زیرمجموعهٔ ناتهی نمونه‌های طبقه برای پوشش}{cmp:eq:ch3-kl-enclosing-region}
+\notationrow{\mathfrak r_c^{(\mathrm{KL})}(D'_c),\ Q_c^*(D'_c)}{شعاع اطلاعاتی و مرکز یکتای ناحیهٔ کمینهٔ پوشانندهٔ KL}{cmp:eq:ch3-kl-enclosing-region}
+\notationrow{\mathcal B_c^{(\mathrm{KL})}(D'_c)}{ناحیهٔ کمینهٔ پوشاننده بر اساس KL در سیمپلکس}{cmp:eq:ch3-kl-enclosing-set}
+\notationrow{\zeta_c(D'_c)}{مرکز آزاد هیلبرتی توپ کمینهٔ پوشاننده}{cmp:eq:ch3-outlier-js-meb-primal}
+\notationrow{\mathscr S=(D'_1,\ldots,D'_K)}{بردار زیرمجموعه‌های منتخب برای محاسبه توپ‌های طبقات}{cmp:eq:ch3-outlier-js-ball-gap}
+\notationrow{\mathfrak r_c(D'_c)}{شعاع توپ کمینه پوشاننده تصاویر نمونه‌های طبقه}{cmp:eq:ch3-outlier-js-meb-primal}
+\notationrow{\mathbb B_c(D'_c)}{توپ بسته هیلبرتی با مرکز و شعاع کمینه برای طبقه}{cmp:eq:ch3-meb-ball}
+\notationrow{w_i^*,\ \Delta(D'_c)}{وزن دوگان بهینه و سیمپلکس وزن‌های مجموعه پوشش}{cmp:eq:ch3-outlier-js-meb-dual}
 \notationrow{\kappa_{\mathrm{JS}}(P,Q)}{کرنل هیلبرتیِ متناظر با واگرایی جنسن--شنون}{cmp:eq:ch3-outlier-js-svdd-kernel}
 \notationrow{C_{\mathrm{SVDD}}}{ضریب مثبت جریمهٔ متغیرهای شُل در مدل مرز نرم SVDD}{cmp:eq:ch3-outlier-js-svdd-soft-primal}
-\notationrow{\mathcal S_c(S_c)}{مجموعه نمونه‌های روی مرز توپ کمینه}{cmp:eq:ch3-outlier-js-meb-boundary}
+\notationrow{\mathcal S_c(D'_c)}{مجموعه نمونه‌های روی مرز توپ کمینه}{cmp:eq:ch3-outlier-js-meb-boundary}
 \notationrow{g_{cr}(\mathscr S)}{شکاف میان توپ‌های بسته دو طبقه در فضای هیلبرت}{cmp:eq:ch3-outlier-js-ball-gap}
 \notationrow{\delta_{\mathrm{sep}}}{شکاف مثبت هدف برای جداکردن توپ‌های طبقه‌ها}{cmp:eq:ch3-outlier-js-total-overlap}
 \notationrow{\Omega_{\delta_{\mathrm{sep}}}(\mathscr S)}{هزینه تجمعی هم‌پوشانی و کمبود شکاف توپ‌های طبقه‌ها}{cmp:eq:ch3-outlier-js-total-overlap}
