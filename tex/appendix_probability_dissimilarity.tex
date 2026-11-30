@@ -149,8 +149,8 @@ D_{\mathrm{KL}}(P\|e_j)=
 خود JSD متریک نیست: اگر $P=e_1$، $R=e_2$ و $Q=(e_1+e_2)/2$، آنگاه
 \begin{equation}\label{eq:app-pd-js-not-metric}
 \begin{aligned}
-\operatorname{JSD}(P,R)&=\log2,\\
-\operatorname{JSD}(P,Q)+\operatorname{JSD}(Q,R)
+d_{\mathrm{JS}}(P,R)&=\log2,\\
+d_{\mathrm{JS}}(P,Q)+d_{\mathrm{JS}}(Q,R)
 &=\tfrac32\log(4/3)<\log2.
 \end{aligned}
 \end{equation}
@@ -273,7 +273,7 @@ p_c\log\frac{p_c+q_c}{p_c}
 p_c\log\frac{2p_c}{p_c+q_c}
 +q_c\log\frac{2q_c}{p_c+q_c}
 \right]\\
-&=\operatorname{JSD}(P,Q).
+&=d_{\mathrm{JS}}(P,Q).
 \end{aligned}
 \end{equation}
 در تمام سطرها، عبارت‌های دارای ضریب صفر با مقدار حدی آن‌ها تفسیر می‌شوند. بنابراین:
@@ -288,14 +288,14 @@ d_{\sqrt{\mathrm{JS}}}(P,R)\le
 d_{\sqrt{\mathrm{JS}}}(P,Q)+d_{\sqrt{\mathrm{JS}}}(Q,R).
 \end{equation}
 به‌علاوه، چون همه مؤلفه‌های $\Phi(P)(t)$ و $\Phi(Q)(t)$ نامنفی‌اند، ضرب داخلی آن‌ها نامنفی است. از رابطه مربع فاصله نتیجه می‌شود
-$0\le\operatorname{JSD}(P,Q)\le\log2$؛
+$0\led_{\mathrm{JS}}(P,Q)\le\log2$؛
 پس فاصله مزبور متناهی و کراندار است.
 
 \section{هندسهٔ تصویر و شباهت نرمال‌شده}
 \paragraph{شباهت تصاویر و رابطه آن با شباهت نرمال‌شده.}
 از محاسبه فاصله دو تصویر و ثابت‌بودن نرم‌ها داریم:
 \begin{equation}\label{cmp:eq:ch3-js-Hilbert-cosine}
-\operatorname{JSD}(P,Q)=\log2-2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}.
+d_{\mathrm{JS}}(P,Q)=\log2-2\langle\Phi(P),\Phi(Q)\rangle_{\mathcal H}.
 \end{equation}
 پس با تعریف شباهت کسینوسی دو تصویر:
 \begin{equation}\label{cmp:eq:ch3-js-similarity}
@@ -356,7 +356,7 @@ $P,Q$، ضرب داخلی تصاویر آن‌ها
 در مقابل، تصاویر بردارهای یک‌داغ
 $e_j$ و $e_k$ برای $j\ne k$
 متعامدند: برای این دو توزیع
-تکیه‌گاه جدا، $\operatorname{JSD}(e_j,e_k)=\log2$
+تکیه‌گاه جدا، $d_{\mathrm{JS}}(e_j,e_k)=\log2$
 و از رابطه~\eqref{cmp:eq:ch3-js-Hilbert-cosine}
 ضرب داخلی صفر می‌شود.
 بنابراین تصویر صرفاً زیرمجموعه‌ای از بخش نامنفی کره است، نه تمام آن.
@@ -399,10 +399,10 @@ d_{\sqrt{\mathrm{JS}}}(e_c,P)^2
 \paragraph{تحدب مشترک واگرایی و تقعر مشترک شباهت.}
 با مشتق‌گیری از صورت جمع مؤلفه‌ای رابطهٔ JSD، با ثابت گرفتن $Q$ و برای $p_c>0$، داریم:
 \[
-\frac{\partial^2\operatorname{JSD}(P,Q)}{\partial p_c^2}
+\frac{\partial^2d_{\mathrm{JS}}(P,Q)}{\partial p_c^2}
 =\frac{q_c}{2p_c(p_c+q_c)}\ge0,
 \qquad
-\frac{\partial^2\operatorname{JSD}(P,Q)}
+\frac{\partial^2d_{\mathrm{JS}}(P,Q)}
 {\partial p_c\partial p_r}=0\quad(c\ne r).
 \]
 بنابراین JSD نسبت به $P$ محدب و $s(P,Q)$ نسبت به $P$ مقعر است. به دلیل تقارن، حکم مشابه برای $Q$ با ثابت‌بودن $P$ نیز برقرار است. نتیجه به مرز سیمپلکس با پیوستگی تعمیم می‌یابد.
@@ -411,7 +411,7 @@ d_{\sqrt{\mathrm{JS}}}(e_c,P)^2
 \[
 f(p,q)=\tfrac12[p\log p+q\log q-(p+q)\log((p+q)/2)]
 \]
-را در نظر بگیرید که $\operatorname{JSD}(P,Q)=\sum_jf(p_j,q_j)$ است. برای $p,q>0$، هسین آن برابر است با
+را در نظر بگیرید که $d_{\mathrm{JS}}(P,Q)=\sum_jf(p_j,q_j)$ است. برای $p,q>0$، هسین آن برابر است با
 \begin{equation}\label{eq:app-pd-js-joint-convexity}
 \nabla^2 f(p,q)=\frac{1}{2(p+q)}
 \begin{pmatrix}
@@ -455,7 +455,7 @@ $P=(p_1,\ldots,p_K)\in\Delta_K$،
 در دست‌کم یکی از رأس‌های $e_j$
 سیمپلکس به‌دست می‌آید.
 از تحدب مشترک اثبات‌شده در رابطه~\eqref{eq:app-pd-js-joint-convexity}،
-$Q\mapsto\operatorname{JSD}(P,Q)$
+$Q\mapstod_{\mathrm{JS}}(P,Q)$
 روی درون سیمپلکس محدب است
 و این خاصیت با پیوستگی
 تا مرز سیمپلکس ادامه می‌یابد.
@@ -471,7 +471,7 @@ $Q=\sum_{j=1}^{K}q_je_j$ می‌نویسیم.
 به ما می‌دهد:
 \begin{equation}\label{eq:app-ch3-js-farthest-vertex-formula}
 \begin{aligned}
-\operatorname{JSD}(P,e_j)
+d_{\mathrm{JS}}(P,e_j)
 &=\log2\,[1-s(P,e_j)]\\
 &=\log2-\frac12\left[
 (1+p_j)\log(1+p_j)-p_j\log p_j
@@ -558,7 +558,7 @@ $g(p)=(1+p)\log(1+p)-p\log p$ از بحث پیشین،
 \begin{equation}\label{cmp:eq:ch3-js-family-vertex-bounds}
 \begin{aligned}
 \log2-\tfrac12g(p_{\max})
-&\le\operatorname{JSD}(P,e_j)
+&\led_{\mathrm{JS}}(P,e_j)
 \le\log2-\tfrac12g(p_{\min}),\\
 \sqrt{\log2-\tfrac12g(p_{\max})}
 &\le d_{\sqrt{\mathrm{JS}}}(P,e_j)
@@ -572,7 +572,7 @@ $g(p)=(1+p)\log(1+p)-p\log p$ از بحث پیشین،
 $Q\in\Delta_K$ نیز کران‌های تیز زیر برقرارند:
 \begin{equation}\label{cmp:eq:ch3-js-family-fixed-distribution-bounds}
 \begin{aligned}
-0&\le\operatorname{JSD}(P,Q)
+0&\led_{\mathrm{JS}}(P,Q)
 \le\log2-\tfrac12g(p_{\min}),\\
 0&\le d_{\sqrt{\mathrm{JS}}}(P,Q)
 \le\sqrt{\log2-\tfrac12g(p_{\min})},\\
