@@ -361,6 +361,23 @@ BTNL(\mathcal V)\ge-\log BT(\mathcal V).
 چه میزان اطلاعات دربارهٔ طبقهٔ آن نمونه در اختیار
 ما قرار می‌دهد؟
 
+برای دو متغیر تصادفی گسستهٔ $A$ و $B$، اطلاعات
+متقابل \cite{CoverThomas2006} به صورت
+\begin{equation}\label{cmp:eq:ch3-mutual-information-definition}
+\begin{aligned}
+\mathcal I(A;B)
+&=d_{\mathrm{KL}}(P_{A,B},P_A P_B)\\
+&=H(A)-H(A\mid B)\\
+&=H(B)-H(B\mid A)
+\end{aligned}
+\end{equation}
+تعریف می‌شود؛ در این رابطه $P_{A,B}$ توزیع مشترک
+و $P_A P_B$ حاصل‌ضرب توزیع‌های حاشیه‌ای است.
+اطلاعات متقابل، میزان کاهش متوسط عدم‌قطعیت دربارهٔ
+یکی از دو متغیر پس از مشاهدهٔ متغیر دیگر را
+اندازه می‌گیرد. این کمیت متقارن و نامنفی است و
+اگر و تنها اگر دو متغیر مستقل باشند، صفر است.
+
 \paragraph{تعریف معیار تمایز اطلاعاتی.}
 ابتدا طبقهٔ $c$ را با احتمال $\omega_c$ انتخاب
 می‌کنیم و سپس یکی از اعضای آن طبقه را به‌صورت
@@ -433,8 +450,8 @@ I(\mathcal V)=d_{\mathrm{KL}}\!\left(
 \end{equation}
 در این رابطه، KL روی تمام درایه‌های متناظر
 دو ماتریس احتمال مشترک محاسبه می‌شود. این
-کمیت، طبق تعریف اطلاعات متقابل
-\cite{CoverThomas2006}، برابر است با
+کمیت، طبق تعریف اطلاعات متقابل در
+رابطه~\eqref{cmp:eq:ch3-mutual-information-definition}، برابر است با
 \begin{equation}\label{cmp:eq:ch3-center-channel-mutual-information}
 I(\mathcal V)=\mathcal I(C_0;C_\xi).
 \end{equation}
