@@ -447,7 +447,7 @@ $q_u\in[L_{c,u},\overline U_{c,u}]$،
 تجمیع قطعی برچسب‌ها به دو حالت «$u$» و «غیر $u$»
 و نامساوی داده‌پردازی می‌دهد
 \[
-\operatorname{JSD}(p,q)\ge
+d_{\mathrm{JS}}(p,q)\ge
 \operatorname{JSD}_2(p_u,q_u),\qquad
 \operatorname{JSD}_2(a,b)
 =h((a+b)/2)-\tfrac12(h(a)+h(b)),
@@ -466,7 +466,7 @@ $b-a$ است؛ در مرزهای سیمپلکس نیز حکم با پیوستگ�
 پس اگر
 $b^\star=\min\{\overline U_{c,u},\max\{L_{c,u},p_u\}\}$،
 \begin{equation}\label{eq:app-ch3-feasibility-js-lower}
-\boxed{\operatorname{JSD}(p,q)\ge
+\boxed{d_{\mathrm{JS}}(p,q)\ge
 \operatorname{JSD}_2(p_u,b^\star)
 \ge\tfrac12\operatorname{dist}(p_u,
 [L_{c,u},\overline U_{c,u}])^2.}
@@ -1087,7 +1087,7 @@ $y_i$ در خانوادهٔ طبقه‌محور، انتخاب می‌شود.
 \[
 U_i(z)=\mathscr Y_i(z),\qquad
 V_r(z)=\frac1{|C_r|}\sum_{j\in C_r}U_j(z),\qquad
-S_{i,r}=1-\frac{\operatorname{JSD}(U_i,V_r)}{\log2}.
+S_{i,r}=1-\frac{d_{\mathrm{JS}}(U_i,V_r)}{\log2}.
 \]
 در $S_{i,r}$، اندیس $r$ تنها مرکز مقایسه
 است و فرضیه‌ای برای گشتِ آموزشی از $i$
@@ -1466,7 +1466,7 @@ w_i\|x_i-\zeta\|^2
 &=\frac12\sum_{i,j\in S}
 w_iw_j\|x_i-x_j\|^2\\
 &=\frac12\sum_{i,j\in S}
-w_iw_j\operatorname{JSD}
+w_iw_jd_{\mathrm{JS}}
 (\mathscr Y_i,\mathscr Y_j).
 \end{aligned}
 \end{equation}
@@ -1529,7 +1529,7 @@ $i$ نیز شدنی‌اند و
 \begin{equation}\label{eq:app-ch3-js-meb-gram}
 G_{ij}
 :=\langle x_i,x_j\rangle_{\mathcal H}
-=\frac{\log2-\operatorname{JSD}
+=\frac{\log2-d_{\mathrm{JS}}
 (\mathscr Y_i,\mathscr Y_j)}{2}.
 \end{equation}
 بنابراین نه‌تنها شعاع،
@@ -1548,7 +1548,7 @@ $\sum_ia_i=0$، داریم:
 \|\zeta_c-\zeta_r\|_{\mathcal H}^2
 &=\sum_{i,j}a_i a_jG_{ij}\\
 &=-\frac12\sum_{i,j}a_i a_j
-\operatorname{JSD}
+d_{\mathrm{JS}}
 (\mathscr Y_i,\mathscr Y_j).
 \end{aligned}}
 \end{equation}
@@ -1560,11 +1560,11 @@ $\sum_ia_i=0$، داریم:
 \begin{aligned}
 \|x_i-\zeta_r\|_{\mathcal H}^2
 ={}&\sum_{j\in S_r}
-w_j^{(r)}\operatorname{JSD}
+w_j^{(r)}d_{\mathrm{JS}}
 (\mathscr Y_i,\mathscr Y_j)\\
 &-\frac12\sum_{j,k\in S_r}
 w_j^{(r)}w_k^{(r)}
-\operatorname{JSD}
+d_{\mathrm{JS}}
 (\mathscr Y_j,\mathscr Y_k).
 \end{aligned}
 \end{equation}
@@ -1632,7 +1632,7 @@ $\sum_c(n_c-\lceil\alpha n_c\rceil)$
 \subsection{خطای بازیابی مراکز هدف}
 اگر $\mathfrak P$ فضای سیاست‌های مؤثر مجاز باشد، به‌جای حل قید دقیق مراکز می‌توان مقدار
 \begin{equation}\label{cmp:eq:ch3-geometry-inverse-infimum}
-\inf_{\pi\in\mathfrak P}\sum_{c=1}^K\omega_c\operatorname{JSD}(\mathcal V_c(\pi),\mathcal V_c^{\mathrm{tar}})
+\inf_{\pi\in\mathfrak P}\sum_{c=1}^K\omega_cd_{\mathrm{JS}}(\mathcal V_c(\pi),\mathcal V_c^{\mathrm{tar}})
 \end{equation}
 را بررسی کرد، که در آن وزن‌های طبقه‌ها اکیداً مثبت فرض می‌شوند. اما حتی با محدب بودن واگرایی جنسن--شنون، ترکیب آن با نگاشت چندجمله‌ای سیاست به مراکز الزاماً محدب نیست. شکست یک حلگر یا رسیدن آن به مقدار مثبت، دلیل دست‌نیافتنی بودن هدف نیست. در قرارداد بسته، فضای سیاست گره‌محور فشرده است و نگاشت پیوسته؛ بنابراین برای زیان بالا کمینه حاصل می‌شود. در قرارداد اصلی، اینفیمم صفر ممکن است صرفاً بیانگر دستیابی حدی باشد. برای تشخیص محدودیت ساختاری مستقل از رفتار حلگر، در ادامه یک رهاسازی خطی از نگاشت سیاست می‌سازیم.
 
@@ -1645,7 +1645,7 @@ $\sum_c(n_c-\lceil\alpha n_c\rceil)$
 تمام اعضای این مجموعه در بازه‌های ضروری رابطه~\eqref{cmp:eq:ch3-center-component-upper} قرار می‌گیرند. نه دست‌یافتنی‌بودن هدف بیزی در یک داده به همهٔ داده‌ها تعمیم دارد و نه برابرشدن مراکز بیزی و گشت، برابری پسین‌های نمونه‌ای یا بهبود دقت متوازن را تضمین می‌کند.
 
 برای هدف $p=\mathcal V_c^{\mathrm{tar}}$، اگر مختصهٔ $u$ بیرون بازهٔ $[L_{c,u},\overline U_{c,u}]$ باشد، برای هر مرکز مجاز $q$ از نامساوی داده‌پردازی و کران پینسکر با لگاریتم طبیعی نتیجه می‌شود
-$\operatorname{JSD}(p,q)\ge \frac12\operatorname{dist}(p_u,[L_{c,u},\overline U_{c,u}])^2$.
+$d_{\mathrm{JS}}(p,q)\ge \frac12\operatorname{dist}(p_u,[L_{c,u},\overline U_{c,u}])^2$.
 صورت دقیق‌تر برنولی در پیوست اثبات شده است و \emph{کران‌های یک سطر را نمی‌توان بدون برهان روی مختصات جمع کرد.}
 این قضیه در حساب دقیق برقرار است؛ تفسیر خروجی محاسبات شناور به‌عنوان گواه قطعی، مستلزم محصورسازی مستقل خطای هسته، ضرایب، بازگشت‌ها و هدف است. صرف شکست حلگر یا مشاهده شکاف در \lr{float64} چنین گواهی نیست.
 
@@ -1715,7 +1715,7 @@ R_\psi(\mathscr Y;\mathcal V^{\mathrm{ref}})
 \begin{aligned}
 \frac{\partial D_{\rm KL}(x\|q)}{\partial x_u}
 &=1+\log\frac{x_u}{q_u},\\
-\frac{\partial\operatorname{JSD}(x,q)}{\partial x_u}
+\frac{\partiald_{\mathrm{JS}}(x,q)}{\partial x_u}
 &=\frac12\log\frac{2x_u}{x_u+q_u}.
 \end{aligned}
 \end{equation}
@@ -1724,7 +1724,7 @@ R_\psi(\mathscr Y;\mathcal V^{\mathrm{ref}})
 \begin{aligned}
 \frac{\partial^2 D_{\rm KL}(x\|q)}{\partial x_u^2}
 &=\frac1{x_u},\\
-\frac{\partial^2\operatorname{JSD}(x,q)}{\partial x_u^2}
+\frac{\partial^2d_{\mathrm{JS}}(x,q)}{\partial x_u^2}
 &=\frac{q_u}{2x_u(x_u+q_u)}.
 \end{aligned}
 \end{equation}
