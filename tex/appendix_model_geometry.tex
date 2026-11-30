@@ -53,7 +53,7 @@ $\overline{\Phi}_c$ کمینه‌کنندهٔ یکتای میانگین مربع
 احتمال محدود باشد، با قرار دادن $z=\Phi(Q)$ برای
 هر $Q\in\Delta_K$ در همان هویت، داریم:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}\operatorname{JSD}(\mathscr Y_i,Q)
+\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)
 =\frac12 R_{c,\mathrm{JS}}^{\mathrm{pair}}
 +\|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
 \]
@@ -61,7 +61,7 @@ $\overline{\Phi}_c$ کمینه‌کنندهٔ یکتای میانگین مربع
 \begin{equation}\label{cmp:eq:ch3-js-optimal-center-projection}
 \boxed{\begin{aligned}
 &\underset{Q\in\Delta_K}{\arg\min}\;
-\frac1{|C_c|}\sum_{i\in C_c}\operatorname{JSD}(\mathscr Y_i,Q)\\
+\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{JS}}(\mathscr Y_i,Q)\\
 &\qquad=\underset{Q\in\Delta_K}{\arg\min}\;
 \|\Phi(Q)-\overline{\Phi}_c\|_{\mathcal H}^{2}.
 \end{aligned}}
@@ -680,7 +680,7 @@ D_{\mathrm{KL}}(\mathscr B_{c,i}\|\mathcal V_c)\\
 با قرار دادن $P=\mathscr Y_i$ و
 $Q=\mathcal V_c$ می‌دهد:
 \[
-\operatorname{JSD}(\mathscr Y_i,\mathcal V_c)
+d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
 =H(\mathscr B_{c,i})
 -\frac12H(\mathscr Y_i)
 -\frac12H(\mathcal V_c).
@@ -762,7 +762,7 @@ D_{\mathrm{KL}}\!
 \mathcal V_c\right),\\
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
 &=\frac1{|C_c|^2}\sum_{i,j\in C_c}
-\operatorname{JSD}(\mathscr Y_i,\mathscr Y_j).
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j).
 \end{aligned}}
 \end{equation}
 پس با اعمال هویت آنتروپی مخلوط
@@ -776,7 +776,7 @@ H(\mathscr B_{c,ij}^{\mathrm{pair}}).
 از طرف دیگر، تعریف دوتوزیعی JSD
 می‌دهد:
 \[
-\operatorname{JSD}(\mathscr Y_i,\mathscr Y_j)
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
 =H(\mathscr B_{c,ij}^{\mathrm{pair}})
 -\frac12H(\mathscr Y_i)
 -\frac12H(\mathscr Y_j).
@@ -819,12 +819,12 @@ $1/n_c^2$ و \emph{تمام زوج‌های مرتب}
 است. اگر برای $n_c>1$ صرفاً زوج‌های
 \emph{بدون تکرار و با اندیس‌های متمایز}
 $i<j$ را با وزن برابر میانگین بگیریم،
-به دلیل $\operatorname{JSD}(P,P)=0$،
+به دلیل $d_{\mathrm{JS}}(P,P)=0$،
 به‌جای آن مقدار
 \[
 \frac{1}{\binom{n_c}{2}}
 \sum_{\substack{i,j\in C_c\\i<j}}
-\operatorname{JSD}(\mathscr Y_i,\mathscr Y_j)
+d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
 =\frac{n_c}{n_c-1}
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
 \]
@@ -1500,18 +1500,18 @@ d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_r)
 \begin{equation}\label{eq:app-ch3-js-error-indicator}
 \mathbf1_{\{\widehat y_i\ne c\}}
 \le\mathbf1_{\{d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\ge\delta_c/2\}}
-\le\frac{4\,\operatorname{JSD}(\mathscr Y_i,\mathcal V_c)}
+\le\frac{4\,d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)}
 {\delta_c^2}.
 \end{equation}
 میانگین‌گیری روی نمونه‌های طبقه $c$ و استفاده از کران بدیهی یک، نامساوی اول رابطه~\eqref{cmp:eq:ch3-js-class-error-bound} را نتیجه می‌دهد. همچنین از تعریف شباهت:
 \[
-\operatorname{JSD}(\mathscr Y_i,\mathcal V_c)
+d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
 =\log2\,[1-s(\mathscr Y_i,\mathcal V_c)]
 \]
 و
 \[
 \delta_c^2
-=\min_{r\ne c}\operatorname{JSD}(\mathcal V_c,\mathcal V_r)
+=\min_{r\ne c}d_{\mathrm{JS}}(\mathcal V_c,\mathcal V_r)
 =\log2\,[1-\max_{r\ne c}s(\mathcal V_c,\mathcal V_r)].
 \]
 با ساده‌سازی عامل $\log2$، صورت دوم همان کران حاصل می‌شود. این استدلال کاملاً به قاعده نزدیک‌ترین مرکز و متریک‌بودن جذر JSD مربوط است؛ هیچ استفاده‌ای از NLL یا نرمال‌سازی با بیشینهٔ هموار ندارد. این کران برای توزیع تجربی نمونه‌های طبقه معتبر است و تضمین تعمیم‌پذیری روی نمونه‌های جدید نیست.
