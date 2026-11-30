@@ -221,7 +221,7 @@ R_\psi^{\mathrm{pair}}=\sum_{c:\omega_c>0}\omega_cR_{c,\psi}^{\mathrm{pair}}.
 \begin{equation}\label{cmp:eq:ch3-R-class}
 R_c=R_{c,\mathrm{KL}}
 =\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \end{equation}
 بنابراین، نتیجهٔ آماری پیشین تعبیری هندسی نیز دارد:
 برای بازنمایی‌های ثابت اعضای طبقه، مرکز حسابی یگانه
@@ -229,7 +229,7 @@ D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
 مرکز را کمینه می‌کند:
 \begin{equation}\label{cmp:eq:ch3-KL-min-mean-radius}
 R_c=\min_{Q\in\Delta_K}\frac1{|C_c|}
-\sum_{i\in C_c}D_{\mathrm{KL}}(\mathscr Y_i\|Q).
+\sum_{i\in C_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
 \end{equation}
 به این معنا، مرکز حسابی دارای کمترین شعاع متوسط
 در معنای KL است؛ این نتیجه دربارهٔ میانگین ناهمانندی
@@ -263,13 +263,13 @@ R_{\mathrm{KL}}=\sum_{c=1}^K\omega_c R_c.
 \begin{equation}\label{cmp:eq:ch3-KL-pair}
 R_{c,\mathrm{KL}}^{\mathrm{pair}}
 =\frac1{|C_c|^2}\sum_{i,j\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathscr Y_j).
+d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j).
 \end{equation}
 این معیار به مجموع صورت مرکزی مستقیم و معکوس
 تجزیه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-KL-reverse}
 R_c^{\mathrm{rev}}=\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathcal V_c\|\mathscr Y_i),
+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i),
 \end{equation}
 \begin{equation}\label{cmp:eq:ch3-KL-pair-decomposition}
 R_{c,\mathrm{KL}}^{\mathrm{pair}}=R_c+R_c^{\mathrm{rev}}.
@@ -310,8 +310,8 @@ p_{c,i}^{\mathrm{out}}=\sum_{u\in\mathcal U_i^{\complement}}
 می‌شود:
 \begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-dissimilarity}
 \boxed{\begin{aligned}
-\widetilde D_{\mathrm{KL}}(\mathcal V_c\|\mathscr Y_i)
-={}&(1-p)D_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i}\|\mathscr Y_i)\\
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i)
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
 &+pH(\mathcal V_{c\mid\mathcal U_i^{\complement}}).
 \end{aligned}}
 \end{equation}
@@ -321,7 +321,7 @@ p_{c,i}^{\mathrm{out}}=\sum_{u\in\mathcal U_i^{\complement}}
 می‌سنجد. در سطح طبقه، معیارهای اصلاح‌شده عبارت‌اند از:
 \begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-reverse}
 \widetilde R_c^{\mathrm{rev}}=\frac1{|C_c|}\sum_{i\in C_c}
-\widetilde D_{\mathrm{KL}}(\mathcal V_c\|\mathscr Y_i),
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i),
 \end{equation}
 \begin{equation}\label{cmp:eq:ch3-KL-mask-corrected-pair}
 \boxed{\widetilde R_{c,\mathrm{KL}}^{\mathrm{pair}}
@@ -1113,17 +1113,17 @@ KL و توپ کمینهٔ پوشاننده در فضای هیلبرت را تع�
 \boxed{\begin{aligned}
 \mathfrak r_c^{(\mathrm{KL})}(S_c)
 &=\min_{Q\in\Delta_K}
-\max_{i\in S_c}D_{\mathrm{KL}}(\mathscr Y_i\|Q),\\
+\max_{i\in S_c}d_{\mathrm{KL}}(\mathscr Y_i,Q),\\
 Q_c^*(S_c)
 &\in\underset{Q\in\Delta_K}{\arg\min}\;
-\max_{i\in S_c}D_{\mathrm{KL}}(\mathscr Y_i\|Q).
+\max_{i\in S_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
 \end{aligned}}
 \end{equation}
 ناحیهٔ پوشانندهٔ متناظر عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-set}
 \mathcal B_c^{(\mathrm{KL})}(S_c)=
 \{P\in\Delta_K:
-D_{\mathrm{KL}}(P\|Q_c^*(S_c))
+d_{\mathrm{KL}}(P,Q_c^*(S_c))
 \le\mathfrak r_c^{(\mathrm{KL})}(S_c)\}.
 \end{equation}
 این ناحیه محدب است، اما چون KL متریک نیست،
@@ -1153,7 +1153,7 @@ $C_{c,1}^{(\mathrm{KL})}$ در
 همچنین چون مرکز حسابی یکی از مراکز مجاز است،
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-fixed-bound}
 \mathfrak r_c^{(\mathrm{KL})}(S_c)
-\le\max_{i\in S_c}D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
+\le\max_{i\in S_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \end{equation}
 همین کران نسبت به مرکز حسابی مجموعهٔ منتخب نیز برقرار است.
 
@@ -1379,7 +1379,7 @@ T(\mathcal V)=\sum_{c=1}^{K}\omega_c\mathcal V_{cc}
 \begin{equation}\label{cmp:eq:ch3-trace-log-cost}
 \begin{aligned}
 TNL(\mathcal V)&=-\sum_{c=1}^{K}\omega_c\log\mathcal V_{cc}\\
-&=\sum_{c=1}^{K}\omega_c D_{\mathrm{KL}}(e_c\|\mathcal V_c).
+&=\sum_{c=1}^{K}\omega_c d_{\mathrm{KL}}(e_c,\mathcal V_c).
 \end{aligned}
 \end{equation}
 این معیار منفی لگاریتم درست‌نمایی وزن‌دار الگوهای
@@ -1423,7 +1423,7 @@ BTNL(\mathcal V)
 \left[-\sum_{c=1}^{K}\omega_c\log\mathcal V_{c,\sigma(c)}\right]\\
 &=\min_{\sigma\in\mathfrak{S}_K}
 \sum_{c=1}^{K}\omega_c
-D_{\mathrm{KL}}(e_{\sigma(c)}\|\mathcal V_c).
+d_{\mathrm{KL}}(e_{\sigma(c)},\mathcal V_c).
 \end{aligned}
 \end{equation}
 در این دو معیار، انتساب الگوهای مرجع با حل یک
@@ -1634,10 +1634,8 @@ $\overline{\mathcal V}$. در ساخت توزیع دوم،
 معیار تمایز اطلاعاتی مراکز تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-center-information-matrix}
 \boxed{
-I(\mathcal V)=D_{\mathrm{KL}}\!\left(
-\operatorname{diag}(\Omega)\mathcal V
-\,\middle\|\,
-\Omega^\top\overline{\mathcal V}
+I(\mathcal V)=d_{\mathrm{KL}}\!\left(
+\operatorname{diag}(\Omega)\mathcal V,\Omega^\top\overline{\mathcal V}
 \right).
 }
 \end{equation}
@@ -1656,7 +1654,7 @@ I(\mathcal V)
 \log\frac{\omega_c\mathcal V_{cd}}
 {\omega_c\overline{\mathcal V}(d)}\\
 &=\sum_{c=1}^{K}\omega_c
-D_{\mathrm{KL}}(\mathcal V_c\|\overline{\mathcal V}).
+d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V}).
 \end{aligned}
 \end{equation}
 جمله‌های با احتمال صفر مطابق قرارداد KL تفسیر
@@ -1761,7 +1759,7 @@ $H(\Omega)=\log K$. بنابراین، $I$ و دو
 همان نتیجه در سطح مراکز به دست می‌آید:
 \[
 I(\mathcal V)=\min_{Q\in\Delta_K}
-\sum_{c=1}^{K}\omega_c D_{\mathrm{KL}}(\mathcal V_c\|Q).
+\sum_{c=1}^{K}\omega_c d_{\mathrm{KL}}(\mathcal V_c,Q).
 \]
 پس $R_{c,\mathrm{KL}}$ کمترین هزینهٔ تجمیع
 بازنمایی‌های اعضای یک طبقه در یک توزیع مشترک
@@ -1787,7 +1785,7 @@ I(\mathcal V)=\min_{Q\in\Delta_K}
 \begin{aligned}
 \mathcal I(J_0;C_\xi\mid C_0=c)
 &=\frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)\\
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 &=R_{c,\mathrm{KL}}.
 \end{aligned}
 \]
@@ -1828,7 +1826,7 @@ $Q=\overline{\mathcal V}$ در
 \[
 \sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\overline{\mathcal V})
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})
 =I(\mathcal V)+R_{\mathrm{KL}}.
 \]
 جزئیات تکمیلی این دو تعبیر در
@@ -2096,8 +2094,8 @@ m_{c,r}^{(\psi)}(P)=0,\
 رابطه~\eqref{cmp:eq:ch3-pairwise-margin}، داریم:
 \begin{align*}
 m_{c,r}^{(\mathrm{KL})}(P)
-&=D_{\mathrm{KL}}(P\|\mathcal V_r)
--D_{\mathrm{KL}}(P\|\mathcal V_c)\\
+&=d_{\mathrm{KL}}(P,\mathcal V_r)
+-d_{\mathrm{KL}}(P,\mathcal V_c)\\
 &=\sum_{u=1}^{K}P(u)\log\frac{P(u)}{\mathcal V_r(u)}
 -\sum_{u=1}^{K}P(u)\log\frac{P(u)}{\mathcal V_c(u)}.
 \end{align*}
@@ -2154,7 +2152,7 @@ m_{c,r}^{(\mathrm{KL})}(P)
 داریم:
 \[
 \delta_{c,\mathrm{KL}}=
-\min_{r\ne c}D_{\mathrm{KL}}(\mathcal V_c\|\mathcal V_r).
+\min_{r\ne c}d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r).
 \]
 نامتقارن بودن KL سبب می‌شود جهت مقایسه اهمیت
 داشته باشد؛ ممکن است مرکز یک طبقه نزدیک‌ترین
