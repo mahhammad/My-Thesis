@@ -193,7 +193,7 @@ R_\psi^{\mathrm{pair}}=\sum_{c:\omega_c>0}\omega_cR_{c,\psi}^{\mathrm{pair}}.
           \draw[link] (0,0) -- (gp2);
           \foreach \k in {1,...,8}{\filldraw[sample] (gp\k) circle (2pt);}
           \filldraw[freemark] (-0.07,-0.07) rectangle (0.07,0.07);
-          \node[panelsub,above] at (0.72,0.06) {$\mathfrak r_c(D_c)$};
+          \node[panelsub,above] at (0.72,0.06) {$R_{c,1}^{(\mathcal H,\mathrm{free})}$};
           \node[panelsub] at (0,-1.72) {\rl{مرکز آزاد توپ}};
       \fi
     \end{scope}
@@ -1112,64 +1112,42 @@ w_i=\mathbf1\{d_\psi(\mathscr Y_i,\mathcal V_c)
 \label{cmp:fig:ch3-quantile-weighted-centers}
 \end{figure}
 
-\paragraph{پوشش چندکی با مرکز آزاد.}
-اگر علاوه بر شعاع، انتخاب توزیع مرکزی نیز آزاد
-باشد، کمیت زیر را تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-outlier-optimized-quantile}
-\begin{aligned}
-R_{c,\alpha}^{(\psi,\mathrm{free})}
-&=\inf_{v\in\Delta_K}
-\operatorname{Quantile}_{\alpha}
-\{d_\psi(\mathscr Y_i,v):X_i\in D_c\},\\
-R_{c,\alpha}^{(\psi,\mathrm{free})}&\le R_{c,\alpha}^{(\psi,\mathrm{fix})}.
-\end{aligned}
-\end{equation}
-در این رابطه، چندک با همان قرارداد آمارهٔ ترتیبی
-رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage}
-محاسبه می‌شود. مرکز حسابی یکی از گزینه‌های مجاز است،
-اما لزوماً شعاع چندکی را کمینه نمی‌کند و انتخاب
-مرکز بهینه ممکن است با تغییر سطح پوشش تغییر کند.
-برای KL، نماد اختصاری
-$R_{c,\alpha}^{(\mathrm{free})}=R_{c,\alpha}^{(\mathrm{KL},\mathrm{free})}$ را
-به کار می‌بریم. در $\alpha=1$، این کمیت مسئلهٔ
-کمینه‌سازی بیشترین واگرایی KL را بیان می‌کند،
-نه کمینه‌سازی میانگین آن.
-
-شعاع چندکی با مرکز آزاد در این تعریف، مرکز را
-به فضای توزیع‌های احتمال محدود می‌کند. در حالت
-متریک جنسن--شنون می‌توان مسئلهٔ پوشش را با آزادی
-انتخاب مرکز در کل فضای هیلبرت نیز بررسی کرد؛
-این صورت در بحث توپ‌های کمینهٔ پوشاننده مطرح
-می‌شود.
+\paragraph{پوشش با مرکز آزاد.}
+در قراردادهای مرکزی پیشین، مرکز از همهٔ اعضا یا
+از اعضای منتخب تشکیل می‌شود. در مقابل، می‌توان
+انتخاب مرکز را نیز به مسئلهٔ کمینه‌سازی شعاع
+واگذار کرد. این مدل را در زیربخش بعد، نخست برای
+پوشش کامل طبقه و سپس برای پوشش چندکی، بررسی می‌کنیم.
 
 \subsection{ناحیه‌ها و توپ‌های کمینهٔ پوشاننده}
 \label{cmp:subsec:ch3-minimum-enclosing-ball}
 
-در زیربخش~\ref{cmp:subsec:ch3-quantile-coverage}،
-شعاع پوشش را نسبت به مرکز ثابت، بازبرآوردشده و
-آزاد بررسی کردیم. اکنون برای زیرمجموعهٔ ناتهی
-$D'_c\subseteq D_c$، ناحیهٔ کمینهٔ پوشاننده در معنای
-KL و توپ کمینهٔ پوشاننده در فضای هیلبرت را تعریف
-می‌کنیم. بازنمایی‌ها در این محاسبات ثابت‌اند.
+در ادامهٔ زیربخش~\ref{cmp:subsec:ch3-quantile-coverage}،
+انتخاب مرکز را آزاد می‌گذاریم و کمترین شعاع لازم
+برای پوشش اعضای طبقه را بررسی می‌کنیم. ابتدا
+پوشش کامل، یعنی $\alpha=1$، و سپس پوشش چندکی
+را در نظر می‌گیریم. در تمام این محاسبات،
+بازنمایی‌ها ثابت‌اند و $n_c=|D_c|>0$ است.
 
 \paragraph{ناحیهٔ کمینهٔ پوشاننده بر اساس KL.}
-با حفظ جهت واگرایی از بازنمایی به مرکز، تعریف می‌کنیم:
+برای پوشش تمام اعضای طبقه و با حفظ جهت واگرایی
+از بازنمایی به مرکز، داریم:
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-region}
 \boxed{\begin{aligned}
-\mathfrak r_c^{(\mathrm{KL})}(D'_c)
+R_{c,1}^{(\mathrm{KL},\mathrm{free})}
 &=\min_{Q\in\Delta_K}
-\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q),\\
-Q_c^*(D'_c)
+\max_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q),\\
+\mathcal V_{c,n_c}^{(\mathrm{KL},\mathrm{free})}
 &\in\underset{Q\in\Delta_K}{\arg\min}\;
-\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
+\max_{X_i\in D_c}d_{\mathrm{KL}}(\mathscr Y_i,Q).
 \end{aligned}}
 \end{equation}
 ناحیهٔ پوشانندهٔ متناظر عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-set}
-\mathcal B_c^{(\mathrm{KL})}(D'_c)=
-\{P\in\Delta_K:
-d_{\mathrm{KL}}(P,Q_c^*(D'_c))
-\le\mathfrak r_c^{(\mathrm{KL})}(D'_c)\}.
+\mathcal B_{c,1}^{(\mathrm{KL})}=
+\left\{P\in\Delta_K:
+d_{\mathrm{KL}}\left(P,\mathcal V_{c,n_c}^{(\mathrm{KL},\mathrm{free})}\right)
+\le R_{c,1}^{(\mathrm{KL},\mathrm{free})}\right\}.
 \end{equation}
 این ناحیه محدب است، اما چون KL متریک نیست،
 توپ متریک به شمار نمی‌رود. شعاع اطلاعاتی آن
@@ -1181,105 +1159,195 @@ d_{\mathrm{KL}}(P,Q_c^*(D'_c))
 مسئلهٔ بالا همان صورت کمینه--بیشینهٔ شعاع اطلاعاتی
 در نظریهٔ اطلاعات است. بنا بر قضیهٔ ۱۳.۱.۱ در
 بخش ۱۳.۱ کتاب کاور و توماس \cite{CoverThomas2006}،
-اگر بازنمایی‌های منتخب را سطرهای ماتریس انتقال
-یک کانال گسسته در نظر بگیریم، شعاع اطلاعاتی دقیقاً
-برابر ظرفیت آن کانال است. در این حالت، ورودی کانال
-شناسهٔ عضو منتخب و خروجی آن برچسب همسایگی است؛
-مرکز بهینه نیز توزیع خروجی متناظر با توزیع ورودی
-بیشینه‌کنندهٔ اطلاعات متقابل است. صورت وزن‌دار،
-اثبات و حالت خاص دو بازنمایی در
-بخش~\ref{app:geometry-kl-information-radius} از پیوست
-هندسهٔ مدل ارائه شده‌اند. این تعبیر مستلزم تغییر
+اگر بازنمایی‌های اعضای طبقه را سطرهای ماتریس انتقال
+یک کانال گسسته در نظر بگیریم، شعاع اطلاعاتی برابر
+ظرفیت آن کانال است. ورودی کانال شناسهٔ عضو و
+خروجی آن برچسب همسایگی است. با وزن‌های نامنفی
+$w_i$ با مجموع یک و مخلوط
+$Q_w=\sum_{X_i\in D_c}w_i\mathscr Y_i$،
+شعاع اطلاعاتی برابر بیشینهٔ عبارت
+\[
+H(Q_w)-\sum_{X_i\in D_c}w_iH(\mathscr Y_i)
+\]
+نسبت به وزن‌هاست و مرکز بهینه همان مخلوط متناظر
+با وزن‌های بهینه است. مرکز یکتا است، هرچند
+وزن‌های بهینه لزوماً یکتا نیستند. اثبات و حالت خاص
+دو بازنمایی در بخش~\ref{app:geometry-kl-information-radius}
+از پیوست هندسهٔ مدل آمده‌اند. این تعبیر مستلزم تغییر
 سیاست یا تعریف مرکز اصلی طبقه نیست.
 
-با انتخاب $D'_c=D_c$، این شعاع همان
-$C_{c,1}^{(\mathrm{KL})}$ در
-رابطه~\eqref{cmp:eq:ch3-outlier-optimized-quantile} است.
-همچنین چون مرکز حسابی یکی از مراکز مجاز است،
+چون مرکز حسابی یکی از مراکز مجاز است،
 \begin{equation}\label{cmp:eq:ch3-kl-enclosing-fixed-bound}
-\mathfrak r_c^{(\mathrm{KL})}(D'_c)
-\le\max_{X_i\in D'_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
+R_{c,1}^{(\mathrm{KL},\mathrm{free})}
+\le R_{c,1}^{(\mathrm{KL},\mathrm{fix})}.
 \end{equation}
-همین کران نسبت به مرکز حسابی مجموعهٔ منتخب نیز برقرار است.
 
 \paragraph{توپ کمینهٔ پوشاننده در فضای هیلبرت.}
-مطابق نگاشت هیلبرتی معرفی‌شده در
+با استفاده از نگاشت هیلبرتی
 رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}،
-$x_i=\Phi(\mathscr Y_i)\in\mathcal H$ است.
-برای هر زیرمجموعهٔ ناتهی $D'_c\subseteq D_c$،
-شعاع و مرکز توپ کمینهٔ پوشاننده به‌ترتیب با
-مسئلهٔ زیر تعیین می‌شوند:
+مرکز توپ را در کل فضای $\mathcal H$ آزاد می‌گذاریم.
+برای پوشش کامل، شعاع و مرکز به‌ترتیب عبارت‌اند از:
 \begin{equation}\label{cmp:eq:ch3-outlier-js-meb-primal}
-\boxed{
-\begin{aligned}
-\mathfrak r_c(D'_c)^2
+\boxed{\begin{aligned}
+R_{c,1}^{(\mathcal H,\mathrm{free})}
 &=\min_{\zeta\in\mathcal H}
-\max_{X_i\in D'_c}\|x_i-\zeta\|_{\mathcal H}^2,\\
-\zeta_c(D'_c)
-&\in\operatorname*{arg\,min}_{\zeta\in\mathcal H}
-\max_{X_i\in D'_c}\|x_i-\zeta\|_{\mathcal H}^2.
+\max_{X_i\in D_c}\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},\\
+\zeta_{c,1}^{\mathrm{opt}}
+&\in\underset{\zeta\in\mathcal H}{\arg\min}\;
+\max_{X_i\in D_c}\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H}.
 \end{aligned}}
 \end{equation}
-توپ بستهٔ متناظر عبارت است از:
+با استفاده از تعریف توپ بسته در
+رابطه~\eqref{cmp:eq:ch3-hilbert-sphere-ball}،
+توپ متناظر را به صورت
 \begin{equation}\label{cmp:eq:ch3-meb-ball}
-\mathbb B_c(D'_c)=
-\mathbb B\bigl(\zeta_c(D'_c),\mathfrak r_c(D'_c)\bigr).
+\mathbb B_{c,1}=
+\mathbb B\left(\zeta_{c,1}^{\mathrm{opt}},
+R_{c,1}^{(\mathcal H,\mathrm{free})}\right)
 \end{equation}
-برای مجموعه‌ای متناهی و ناتهی، مرکز این توپ
-وجود دارد و یکتاست (پیوست~\ref{app:ch3-js-enclosing-balls}).
-با قرار دادن $D'_c=D_c$، کوچک‌ترین توپ پوشانندهٔ
-تمام بازنمایی‌های اعضای طبقه به دست می‌آید.
-مرکز توپ در فضای هیلبرت آزاد است و لزوماً
-نگاشت هیچ توزیع احتمالی در $\Delta_K$ نیست؛
-بنابراین نباید آن را با نگاشت مرکز حسابی
+نشان می‌دهیم. برای مجموعه‌ای متناهی و ناتهی،
+مرکز این توپ وجود دارد و یکتاست
+(پیوست~\ref{app:ch3-js-enclosing-balls}).
+این مرکز لزوماً تصویر هیچ توزیعی در $\Delta_K$
+نیست؛ ازاین‌رو نباید آن را با نگاشت مرکز حسابی
 $\Phi(\mathcal V_c)$ یکی دانست.
-شعاع این توپ، کمترین شعاع لازم برای پوشش
-تمام بازنمایی‌های مجموعهٔ منتخب با مرکز آزاد
-در فضای هیلبرت است. از آنجا که نگاشت مرکز
-حسابی نیز یکی از مکان‌های مجاز مرکز توپ است،
-داریم:
+از آنجا که تصویر مرکز حسابی نیز یکی از مکان‌های
+مجاز مرکز توپ است، داریم:
 \begin{equation}\label{cmp:eq:ch3-meb-fixed-radius-bound}
-\mathfrak r_c(D'_c)
-\le
-\max_{X_i\in D'_c}
-\|\Phi(\mathscr Y_i)-\Phi(\mathcal V_c)\|_{\mathcal H}.
+R_{c,1}^{(\mathcal H,\mathrm{free})}
+\le R_{c,1}^{(\sqrt{\mathrm{JS}},\mathrm{fix})}.
 \end{equation}
-همین کران با جایگزینی مرکز حسابی اعضای مجموعهٔ
-منتخب به‌جای مرکز حسابی کامل طبقه نیز برقرار
-است. بنابراین آزادگذاشتن مکان مرکز، شعاع لازم
-برای پوشش مجموعه‌ای ثابت از بازنمایی‌ها را
-افزایش نمی‌دهد.
+بالانویس $\mathcal H$ به معنای آزادی مرکز در
+کل فضای هیلبرت است، نه تعریف سنجه‌ای تازه.
 
-\paragraph{پوشش چندکی.}
-هر دو معیار کمینهٔ پوشاننده به بازنمایی‌های دورافتاده
-حساس‌اند؛ زیرا بیشترین ناهمانندی یا فاصله ملاک است.
-برای کاهش این حساسیت، از پوشش چندکی زیربخش
-\ref{cmp:subsec:ch3-quantile-coverage}
-استفاده می‌کنیم. برای سطح پوشش $0<\alpha\le1$،
-مجموعهٔ $D'_c$ را از نخستین $n_{c,\alpha}$ عضو در ترتیب
-منتخب انتخاب می‌کنیم؛ $n_{c,\alpha}$ در
-رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage}
-تعریف شده است. برای ناحیهٔ KL، یکی از دو ترتیب
-مبتنی بر مرکز با واگرایی KL و برای توپ هیلبرتی،
-هر یک از چهار ترتیب معرفی‌شده با متریک جذر
-جنسن--شنون قابل استفاده است. در قراردادهای
-سلسله‌مراتبی، مجموعهٔ منتخب همان $D_{c,\sigma}^{[:n_{c,\alpha}]}$
-در رابطه~\eqref{cmp:eq:ch3-recursive-order} یا
-\eqref{cmp:eq:ch3-pairwise-recursive-order} است.
+\paragraph{پوشش چندکی با مرکز آزاد.}
+با کاهش سطح پوشش از یک، دیگر نیازی به پوشاندن
+تمام اعضای طبقه نیست. برای پوشش دست‌کم سهم
+$0<\alpha\le1$ از اعضا، تعداد لازم همان
+$n_{c,\alpha}$ در رابطه~
+\eqref{cmp:eq:ch3-outlier-quantile-coverage} است.
+برخلاف ترتیب‌های زیربخش پیشین، در اینجا انتخاب
+اعضای تحت پوشش به مکان مرکز نامزد وابسته است.
 
-هر ناحیه یا توپ حاصل، دست‌کم سهم $\alpha$ از اعضای
-طبقه را پوشش می‌دهد و شعاع آن از آستانه یا شعاع
-پوشش همان اعضا نسبت به مرکز ثابت یا بازبرآوردشده
-بیشتر نیست. در هر یک از ترتیب‌های معرفی‌شده، مجموعه‌های
-منتخب با افزایش $\alpha$ در یکدیگر قرار می‌گیرند؛
-بنابراین هر دو شعاع کمینه نسبت به $\alpha$ غیرنزولی‌اند.
-در $\alpha=1$، پوشش تمام اعضای طبقه به دست می‌آید.
-این صورت چندکی برای اعضای منتخب در ترتیب مورد نظر
-کمینه است و لزوماً کمترین شعاع در میان تمام
-زیرمجموعه‌های دارای $n_{c,\alpha}$ عضو نیست.
+برای مرکز آزاد در سیمپلکس و سنجهٔ $d_\psi$،
+از جمله KL، تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-outlier-optimized-quantile}
+\boxed{\begin{aligned}
+R_{c,\alpha}^{(\psi,\mathrm{free})}
+&=\min_{Q\in\Delta_K}
+\max_{X_i\in D_{c,\sigma_Q}^{[:n_{c,\alpha}]}}
+d_\psi(\mathscr Y_i,Q),\\
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{free})}
+&\in\underset{Q\in\Delta_K}{\arg\min}\;
+\max_{X_i\in D_{c,\sigma_Q}^{[:n_{c,\alpha}]}}
+d_\psi(\mathscr Y_i,Q).
+\end{aligned}}
+\end{equation}
+در این رابطه، برای هر مرکز نامزد $Q$، ترتیب
+$\sigma_Q$ با مرتب‌سازی صعودی ناهمانندی‌های اعضا
+از آن مرکز به دست می‌آید:
+\begin{equation}\label{cmp:eq:ch3-free-simplex-order}
+\begin{aligned}
+d_i(Q)&=d_\psi(\mathscr Y_i,Q),\qquad X_i\in D_c,\\
+d_{\sigma_Q(1)}(Q)&\le\cdots\le d_{\sigma_Q(n_c)}(Q).
+\end{aligned}
+\end{equation}
+در صورت تساوی، ترتیب صعودی شناسه‌ها ملاک است.
+برای هر $Q$، بیشینهٔ ناهمانندی در مجموعهٔ
+$D_{c,\sigma_Q}^{[:n_{c,\alpha}]}$ همان آمارهٔ
+ترتیبی $n_{c,\alpha}$ام است؛ بنابراین مسئلهٔ بالا
+کمترین شعاع ممکن را در میان همهٔ مراکز و همهٔ
+زیرمجموعه‌های دارای شمار اعضای لازم به دست می‌دهد.
+در حالت KL، رابطه~
+\eqref{cmp:eq:ch3-kl-enclosing-set} با جایگزینی
+$\alpha$ به‌جای $1$ و $n_{c,\alpha}$ به‌جای $n_c$،
+ناحیهٔ $\mathcal B_{c,\alpha}^{(\mathrm{KL})}$ را
+برای یکی از مراکز بهینه تعیین می‌کند.
+برای KL از صورت اختصاری
+$R_{c,\alpha}^{(\mathrm{free})}
+=R_{c,\alpha}^{(\mathrm{KL},\mathrm{free})}$ نیز
+می‌توان استفاده کرد.
+
+برای مرکز آزاد در کل فضای هیلبرت نیز داریم:
+\begin{equation}\label{cmp:eq:ch3-free-hilbert-quantile}
+\boxed{\begin{aligned}
+R_{c,\alpha}^{(\mathcal H,\mathrm{free})}
+&=\min_{\zeta\in\mathcal H}
+\max_{X_i\in D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}}
+\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},\\
+\zeta_{c,\alpha}^{\mathrm{opt}}
+&\in\underset{\zeta\in\mathcal H}{\arg\min}\;
+\max_{X_i\in D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}}
+\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H}.
+\end{aligned}}
+\end{equation}
+برای هر مکان نامزد $\zeta$، ترتیب را از
+\begin{equation}\label{cmp:eq:ch3-free-hilbert-order}
+\begin{aligned}
+d_i(\zeta)&=\|\Phi(\mathscr Y_i)-\zeta\|_{\mathcal H},
+\qquad X_i\in D_c,\\
+d_{\sigma_\zeta(1)}(\zeta)&\le\cdots\le
+d_{\sigma_\zeta(n_c)}(\zeta)
+\end{aligned}
+\end{equation}
+و با همان قرارداد شکستن تساوی تعیین می‌کنیم.
+توپ $\mathbb B_{c,\alpha}$ نیز از
+رابطه~\eqref{cmp:eq:ch3-meb-ball} با جایگزینی
+$\alpha$ به‌جای $1$ حاصل می‌شود.
+
+\paragraph{خواص پوشش با مرکز آزاد.}
+برای هر زیرمجموعهٔ ثابت و ناتهی، کمینهٔ شعاع
+در سیمپلکس محقق می‌شود؛ برای KL از نیمه‌پیوستگی
+پایین و فشردگی سیمپلکس و برای دو سنجهٔ جنسن--شنون
+از پیوستگی و فشردگی آن نتیجه می‌شود. در فضای
+هیلبرت نیز توپ کمینهٔ پوشاننده وجود دارد. چون
+تعداد زیرمجموعه‌های با شمار اعضای لازم متناهی
+است، کمینه در مدل آزاد چندکی نیز محقق می‌شود.
+
+در KL و فضای هیلبرت، مرکز برای هر زیرمجموعهٔ
+ثابت یکتاست، اما با آزاد بودن انتخاب اعضا، ممکن
+است چند مرکز بهینه با شعاع یکسان وجود داشته باشد.
+برای تعیین یک جواب مشخص، از میان پیشوندهای
+$D_{c,\sigma_Q}^{[:n_{c,\alpha}]}$ یا
+$D_{c,\sigma_\zeta}^{[:n_{c,\alpha}]}$ متناظر با
+مراکز بهینه، زیرمجموعه‌ای را برمی‌گزینیم که دنبالهٔ
+صعودی شناسه‌های اعضای آن در ترتیب واژه‌نامه‌ای
+کوچک‌ترین باشد. مرکز هر یک از این پیشوندها خود
+مرکز کمینهٔ پوشانندهٔ همان زیرمجموعه است؛ در نتیجه،
+در KL و فضای هیلبرت این قرارداد جواب منتخب را
+یکتا می‌کند، نه مجموعهٔ جواب‌های بهینه را.
+
+با کاهش $\alpha$، شعاع بهینه ثابت می‌ماند یا کاهش
+می‌یابد؛ زیرا هر مرکز و شعاعی که پوشش بیشتری را
+تأمین کند، برای پوشش کمتر نیز مجاز است. این شعاع
+نسبت به $\alpha$ پله‌ای است. بااین‌حال، مرکز بهینه
+و ترتیب متناظر با آن ممکن است تغییر کنند و
+زیرمجموعه‌های منتخب لزوماً تودرتو نیستند. در
+$\alpha=1$ پوشش کامل و در $n_{c,\alpha}=1$
+شعاع صفر به دست می‌آید.
+
+چون مرکز ثابت و مرکز بازبرآوردشده از گزینه‌های
+مجاز در سیمپلکس هستند، داریم:
+\[
+R_{c,\alpha}^{(\psi,\mathrm{free})}
+\le \min\left\{
+R_{c,\alpha}^{(\psi,\mathrm{fix})},
+R_{c,\alpha}^{(\psi,\mathrm{rec})}\right\}.
+\]
+همچنین آزادی مرکز در کل فضای هیلبرت از آزادی آن
+در تصویر سیمپلکس کمتر نیست؛ بنابراین
+\[
+R_{c,\alpha}^{(\mathcal H,\mathrm{free})}
+\le R_{c,\alpha}^{(\sqrt{\mathrm{JS}},\mathrm{free})}.
+\]
+برای هر یک از چهار ترتیب زیربخش پیشین نیز
+می‌توان ابتدا زیرمجموعه را ثابت کرد و سپس مرکز
+کمینهٔ پوشانندهٔ آن را یافت. این راه شعاعی شدنی
+برای مدل آزاد به دست می‌دهد، اما لزوماً کمینهٔ
+سراسری را محقق نمی‌کند. دوگان شعاع اطلاعاتی و
+خواص توپ کمینه برای چنین زیرمجموعهٔ ثابتی برقرارند.
 
 معیارهای این بخش تراکم و گستردگی بازنمایی‌های یک
 طبقه را توصیف می‌کنند. بررسی موقعیت نسبی طبقه‌ها
 و جدایی آن‌ها موضوع بخش~\ref{cmp:sec:ch3-interclass-geometry}
 است.
-
