@@ -62,16 +62,43 @@ R_{c,\psi}^{\mathrm{pair}}&=\frac1{|D_c|^2}
 بهینه است، اما این بهینگی لزوماً برای سایر سنجه‌ها
 برقرار نیست.
 
-برای بررسی هندسهٔ خانوادهٔ جنسن--شنون، از نگاشت
-$\Phi:\Delta_K\longrightarrow\mathcal H$ به فضای هیلبرت
-$\mathcal H=L^2((0,\infty);\mathbb R^K)$ استفاده می‌کنیم.
-این نگاشت نسبت به متریک جذر جنسن--شنون ایزومتریک است؛
+برای بررسی هندسهٔ خانوادهٔ جنسن--شنون، فضای هیلبرت
+$\mathcal H=L^2((0,\infty);\mathbb R^K)$
+را با اندازهٔ لبگ و ضرب داخلی
+\[
+\langle f,g\rangle_{\mathcal H}
+=\sum_{j=1}^K\int_0^\infty f_j(t)g_j(t)\,dt
+\]
+در نظر می‌گیریم. برای هر توزیع
+$P=(p_1,\ldots,p_K)\in\Delta_K$، نگاشت
+$\Phi:\Delta_K\longrightarrow\mathcal H$
+را به‌صورت زیر تعریف می‌کنیم:
+\begin{equation}\label{cmp:eq:ch3-js-Hilbert-map}
+\boxed{
+\Phi(P)(t)=
+\left(\frac{1-e^{-p_1t}}{2t},\ldots,
+\frac{1-e^{-p_Kt}}{2t}\right),\qquad t>0.
+}
+\end{equation}
+این نگاشت یک‌به‌یک است و ترتیب مؤلفه‌های احتمال
+را در مؤلفه‌های تصویر برای هر $t>0$ حفظ می‌کند.
+برای $K\ge2$، نگاشت غیرخطی است؛ به‌ویژه، تصویر
+میانگین دو توزیع متمایز لزوماً با میانگین تصاویر
+آن‌ها یکسان نیست. مربع نرم تصویر هر توزیع ثابت است:
+\[
+\|\Phi(P)\|_{\mathcal H}^2=\frac{\log2}{2}.
+\]
+بنابراین تصویر سیمپلکس روی کره‌ای به مرکز مبدأ
+و شعاع $\sqrt{\log2/2}$ در فضای هیلبرت قرار دارد.
+مؤلفه‌های تصاویر نامنفی‌اند، اما تصویر سیمپلکس
+تمام بخش نامنفی این کره را در بر نمی‌گیرد.
+نگاشت نسبت به متریک جذر جنسن--شنون ایزومتریک است؛
 یعنی برای هر $P,Q\in\Delta_K$ داریم:
 \[
 d_{\sqrt{\mathrm{JS}}}(P,Q)=\|\Phi(P)-\Phi(Q)\|_{\mathcal H}.
 \]
-صورت صریح نگاشت در رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map}
-و اثبات این خاصیت در پیوست~\ref{app:probability-dissimilarity-proofs}
+اثبات این خواص و محاسبات مربوط به نگاشت در
+پیوست~\ref{app:probability-dissimilarity-proofs}
 آمده است.
 
 حتی در خانوادهٔ جنسن--شنون، انتخاب
@@ -432,7 +459,7 @@ R_{\sqrt{\mathrm{JS}}}=\sum_{c=1}^K\omega_c R_{c,\sqrt{\mathrm{JS}}}.
 \paragraph{ارتباط هندسی معیارهای مرکزی و زوجی.}
 مطابق نگاشت هیلبرتی $\Phi$ معرفی‌شده در
 رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map} از
-پیوست~\ref{app:probability-dissimilarity}،
+زیربخش~\ref{cmp:subsec:ch3-within-class-compactness}،
 $\Phi(\mathcal V_c)$ نگاشت مرکز حسابی طبقه در فضای
 هیلبرت است. میانگین حسابی نگاشت بازنمایی‌های اعضای
 طبقه در این فضا برابر است با:

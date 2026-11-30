@@ -160,22 +160,10 @@ d_{\mathrm{JS}}(P,Q)+d_{\mathrm{JS}}(Q,R)
 \label{app:probability-dissimilarity-proofs}
 متریک‌بودن جذر JSD و وجود نمایش هیلبرتی در پژوهش‌های پیشین شناخته شده‌اند \cite{EndresSchindelin2003,FugledeTopsoe2004}. در اینجا یک ساخت صریح را با اثبات کامل ارائه می‌کنیم، بدون ادعای نوآوری در اصل این نتایج. انگیزه این است که با نگاشتی به فضای ضرب داخلی، هم متریک و هم شباهت را از یک هندسهٔ واحد به دست آوریم. شکل نمایی نگاشت امکان استفاده از هویت انتگرالی لگاریتم را فراهم می‌کند؛ تغییر مقیاس در متغیر انتگرال نیز موجب تناسب مربع نرم مؤلفه‌ها با احتمال متناظر می‌شود.
 
-\paragraph{تعریف نگاشت.}
-فضای هیلبرت
-$\mathcal H=L^2((0,\infty);\mathbb R^K)$
-را با اندازهٔ لبگ و ضرب داخلی
-\[
-\langle f,g\rangle_{\mathcal H}=\sum_{j=1}^K\int_0^\infty f_j(t)g_j(t)\,dt
-\]
-در نظر می‌گیریم و نگاشت
-$\Phi:\Delta_K\longrightarrow\mathcal H$ را مستقیماً به‌صورت زیر تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-js-Hilbert-map}
-\boxed{
-\Phi(P)(t)=
-\left(\frac{1-e^{-p_1t}}{2t},\ldots,
-\frac{1-e^{-p_Kt}}{2t}\right),\qquad t>0.
-}
-\end{equation}
+\paragraph{خوش‌تعریف بودن نگاشت.}
+فضای هیلبرت و نگاشت $\Phi$ را مطابق
+زیربخش~\ref{cmp:subsec:ch3-within-class-compactness}
+و رابطه~\eqref{cmp:eq:ch3-js-Hilbert-map} در نظر می‌گیریم.
 برای بررسی مؤلفه‌ها، فقط از نماد کوتاه
 $\phi_a(t)=(1-e^{-at})/(2t)$، برای $a\ge0$، استفاده می‌کنیم. از
 $0\le1-e^{-at}\le\min\{at,1\}$ نتیجه می‌شود
