@@ -646,6 +646,49 @@ d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})
 بخش~\ref{app:geometry-kl-information-radius}
 که در آن توزیع ورودی روی اعضای منتخب بهینه می‌شود.
 
+از نامنفی بودن آنتروپی شرطی و دو صورت معادل
+اطلاعات متقابل در
+رابطه~\eqref{cmp:eq:ch3-mutual-information-definition}
+نتیجه می‌شود که
+$\mathcal I(J_0;C_\xi)$ از هیچ‌یک از
+$H(J_0)$ و $H(C_\xi)$ بیشتر نیست.
+از آنجا که $C_0$ تابعی از $J_0$ است،
+طبق قاعدهٔ زنجیره‌ای آنتروپی داریم:
+\[
+\begin{aligned}
+H(J_0)
+&=H(J_0,C_0)\\
+&=H(C_0)+H(J_0\mid C_0)\\
+&=H(\Omega)+\sum_{c=1}^{K}\omega_c\log|D_c|.
+\end{aligned}
+\]
+تساوی آخر از انتخاب یکنواخت نمونهٔ مبدأ در
+هر طبقه حاصل می‌شود؛ طبقه‌های دارای وزن صفر
+در این میانگین سهمی ندارند. همچنین،
+$H(C_\xi)=H(\overline{\mathcal V})\leq\log K$،
+زیرا برچسب همسایگی حداکثر $K$ مقدار ممکن دارد.
+در نتیجه، با استفاده از
+رابطه~\eqref{cmp:eq:ch3-interclass-intraclass-information-chain}،
+داریم:
+\begin{equation}\label{cmp:eq:ch3-total-information-bound}
+\begin{aligned}
+0\leq I(\mathcal V)+R
+&=\mathcal I(J_0;C_\xi)\\
+&\leq\min\{H(J_0),H(C_\xi)\}\\
+&=\min\left\{
+H(\Omega)+\sum_{c=1}^{K}\omega_c\log|D_c|,
+H(\overline{\mathcal V})\right\}\\
+&\leq\log K.
+\end{aligned}
+\end{equation}
+کران بالای عمومی $\log K$ در فضای بازنمایی‌های
+احتمالی تیز است و حتی با وزن‌های غیریکنواخت و
+$R>0$ نیز می‌تواند محقق شود؛ نمونه‌ای از این حالت
+در زیربخش~\ref{app:geometry-R-I-sharpness}
+از پیوست هندسه آمده است. البته تیزی این کران
+به معنای تحقق آن برای هر توزیع وزن مبدأ یا
+هر گراف و خانوادهٔ سیاست مشخص نیست.
+
 از دید مسئلهٔ طبقه‌بندی، صرف وجود اطلاعات
 در بازنمایی‌ها مطلوب نیست، بلکه نوع اطلاعات
 نهفته در آن‌ها نیز اهمیت دارد. مطلوب آن است
