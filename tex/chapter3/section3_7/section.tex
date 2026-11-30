@@ -735,13 +735,12 @@ D_{c,\sigma}^{[:r-1]}&=D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}.
 $R_{\mathrm{cut}}\ge0$، شعاع چندکی با مرکز ثابت و تابع پوشش
 تجربی با استفاده از ترتیب مرکز ثابت
 رابطه~\eqref{cmp:eq:ch3-quantile-order}
-به‌ترتیب عبارت‌اند از (وابستگی $r_\alpha$
-به طبقهٔ $c$ به‌صورت ضمنی در نظر گرفته می‌شود):
+به‌ترتیب عبارت‌اند از:
 \begin{equation}\label{cmp:eq:ch3-outlier-quantile-coverage}
 \boxed{\begin{aligned}
-r_\alpha&=\lceil\alpha|D_c|\rceil,\\
+n_{c,\alpha}&=\lceil\alpha|D_c|\rceil,\\
 R_{c,\alpha}^{(\psi,\mathrm{fix})}
-&=d_{\sigma(r_\alpha)},\\
+&=d_{\sigma(n_{c,\alpha})},\\
 \widehat F_{c,\psi}(R_{\mathrm{cut}})
 &=\frac1{|D_c|}\sum_{X_i\in D_c}
 \mathbf1\{d_\psi(\mathscr Y_i,\mathcal V_c)\le R_{\mathrm{cut}}\}.
@@ -804,36 +803,36 @@ R_{c,\alpha}^{(\mathrm{JS},\mathrm{fix})}
 \paragraph{شعاع پوشش چندکی با بازبرآورد مرکز.}
 با استفاده از ترتیب سلسله‌مراتبی
 رابطه~\eqref{cmp:eq:ch3-recursive-order}، برای سطح
-پوشش $0<\alpha\le1$، تعداد اعضای مورد نظر همان $r_\alpha$ در
+پوشش $0<\alpha\le1$، تعداد اعضای مورد نظر همان $n_{c,\alpha}$ در
 رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage} است.
-مرکز حسابی نخستین $r_\alpha$ عضو این ترتیب و شعاع
+مرکز حسابی نخستین $n_{c,\alpha}$ عضو این ترتیب و شعاع
 پوشانندهٔ آن‌ها برابرند با:
 \begin{equation}\label{cmp:eq:ch3-recursive-quantile-coverage}
 \boxed{\begin{aligned}
-\mathcal V_{c,r_\alpha}^{(\psi,\mathrm{rec})}
-&=\frac{1}{r_\alpha}\sum_{X_i\in D_{c,\sigma}^{[:r_\alpha]}}
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{rec})}
+&=\frac{1}{n_{c,\alpha}}\sum_{X_i\in D_{c,\sigma}^{[:n_{c,\alpha}]}}
 \mathscr Y_i,\\
 R_{c,\alpha}^{(\psi,\mathrm{rec})}
-&=\max_{X_i\in D_{c,\sigma}^{[:r_\alpha]}}
+&=\max_{X_i\in D_{c,\sigma}^{[:n_{c,\alpha}]}}
 d_\psi\left(
 \mathscr Y_i,
-\mathcal V_{c,r_\alpha}^{(\psi,\mathrm{rec})}
+\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{rec})}
 \right).
 \end{aligned}}
 \end{equation}
 در این قرارداد، شعاع نسبت به مرکز بازبرآوردشده
-محاسبه می‌شود و دست‌کم $r_\alpha$ عضو از طبقه را پوشش
+محاسبه می‌شود و دست‌کم $n_{c,\alpha}$ عضو از طبقه را پوشش
 می‌دهد. این شعاع با ناهمانندی عضو دارای رتبهٔ
-$r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
+$n_{c,\alpha}$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 متفاوت است؛ در آن رابطه، خود عضو در تشکیل مرکز
 مشارکت ندارد. به‌دلیل تغییر مرکز، شعاع پوشش
 سلسله‌مراتبی لزوماً نسبت به $\alpha$ غیرنزولی
 نیست و کمینهٔ شعاع پوشش میان تمام زیرمجموعه‌ها
 و مراکز ممکن را نیز تضمین نمی‌کند. در $\alpha=1$،
 مرکز و شعاع حاصل با صورت مرکز ثابت یکسان‌اند،
-و برای $r_\alpha=1$ شعاع برابر صفر است.
+و برای $n_{c,\alpha}=1$ شعاع برابر صفر است.
 
-در دو ترتیب زوجی نیز می‌توان نخستین $r_\alpha$
+در دو ترتیب زوجی نیز می‌توان نخستین $n_{c,\alpha}$
 عضو را برای پوشش انتخاب کرد و شعاع پوشش نسبت
 به مرکز حسابی همین زیرمجموعه را با جایگزینی
 اعضای منتخب در رابطه~
@@ -852,22 +851,22 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \label{cmp:alg:ch3-fixed-quantile-radius}
 \begin{algorithmic}[1]
 \REQUIRE بازنمایی‌های $(\mathscr Y_i)_{X_i\in D_c}$؛ طبقهٔ ناتهی $D_c$؛ مرکز حسابی $\mathcal V_c$؛ سنجهٔ $\psi$؛ سطح پوشش $0<\alpha\le1$
-\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{fix})}$ و مجموعهٔ منتخب $D_{c,\sigma}^{[:r_\alpha]}$
-\STATE $r_\alpha\gets\lceil\alpha|D_c|\rceil$
+\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{fix})}$ و مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $n_{c,\alpha}\gets\lceil\alpha|D_c|\rceil$
 \FORALL{$X_i\in D_c$ \textbf{به‌صورت موازی}}
     \STATE $u_i\gets d_\psi(\mathscr Y_i,\mathcal V_c)$
 \ENDFOR
 \STATE $(\sigma(1),\ldots,\sigma(|D_c|))\gets$ ترتیب صعودی زوج‌های $(u_i,i)$
-\STATE $D_{c,\sigma}^{[:r_\alpha]}\gets\{X_{\sigma(j)}:1\le j\le r_\alpha\}$
-\STATE \textbf{بازگردان} $u_{\sigma(r_\alpha)},D_{c,\sigma}^{[:r_\alpha]}$
+\STATE $D_{c,\sigma}^{[:n_{c,\alpha}]}\gets\{X_{\sigma(j)}:1\le j\le n_{c,\alpha}\}$
+\STATE \textbf{بازگردان} $u_{\sigma(n_{c,\alpha})},D_{c,\sigma}^{[:n_{c,\alpha}]}$
 \end{algorithmic}
 \end{algorithm}
 
-مجموعهٔ منتخب دقیقاً $r_\alpha$ عضو دارد؛ ناحیهٔ
+مجموعهٔ منتخب دقیقاً $n_{c,\alpha}$ عضو دارد؛ ناحیهٔ
 پوشش واقعی ممکن است به‌علت تساوی ناهمانندی‌ها اعضای
 بیشتری را در بر گیرد. اگر فقط شعاع و مجموعهٔ منتخب
 مورد نیاز باشند، به‌جای مرتب‌سازی کامل می‌توان
-آمارهٔ ترتیبی $r_\alpha$ام را با همان قرارداد شکستن
+آمارهٔ ترتیبی $n_{c,\alpha}$ام را با همان قرارداد شکستن
 تساوی انتخاب کرد.
 
 الگوریتم~\ref{cmp:alg:ch3-recursive-quantile-radius}
@@ -876,7 +875,7 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 را پیاده می‌کند. در هر مرحله مجموع بازنمایی‌های
 باقی‌مانده، با نماد محلی $b$، تنها با یک تفریق
 برداری به‌روز می‌شود. برای یک سطح پوشش مشخص،
-حذف اعضا به‌محض رسیدن به $r_\alpha$ متوقف
+حذف اعضا به‌محض رسیدن به $n_{c,\alpha}$ متوقف
 می‌شود؛ بنابراین ساخت کل ترتیب ضرورت ندارد.
 در این حالت، $D_{c,\sigma}^{[:r]}$ در مراحل حذف
 مجموعهٔ اعضای باقی‌مانده در پیشوند ترتیب نهایی است،
@@ -887,10 +886,10 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \label{cmp:alg:ch3-recursive-quantile-radius}
 \begin{algorithmic}[1]
 \REQUIRE بازنمایی‌های $(\mathscr Y_i)_{X_i\in D_c}$؛ طبقهٔ ناتهی $D_c$؛ سنجهٔ $\psi$؛ سطح پوشش $0<\alpha\le1$
-\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{rec})}$، مرکز بازبرآوردشده و مجموعهٔ منتخب $D_{c,\sigma}^{[:r_\alpha]}$
-\STATE $r\gets|D_c|$؛ $D_{c,\sigma}^{[:r]}\gets D_c$؛ $r_\alpha\gets\lceil\alpha r\rceil$
+\ENSURE شعاع $R_{c,\alpha}^{(\psi,\mathrm{rec})}$، مرکز بازبرآوردشده و مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $r\gets|D_c|$؛ $D_{c,\sigma}^{[:r]}\gets D_c$؛ $n_{c,\alpha}\gets\lceil\alpha r\rceil$
 \STATE $b\gets\sum_{X_i\in D_{c,\sigma}^{[:r]}}\mathscr Y_i$
-\WHILE{$r>r_\alpha$}
+\WHILE{$r>n_{c,\alpha}$}
     \FORALL{$X_i\in D_{c,\sigma}^{[:r]}$ \textbf{به‌صورت موازی}}
         \STATE $u_i\gets d_\psi(\mathscr Y_i,(b-\mathscr Y_i)/(r-1))$
     \ENDFOR
@@ -902,7 +901,7 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \FORALL{$X_i\in D_{c,\sigma}^{[:r]}$ \textbf{به‌صورت موازی}}
     \STATE $u_i\gets d_\psi(\mathscr Y_i,v)$
 \ENDFOR
-\STATE \textbf{بازگردان} $\max_{X_i\in D_{c,\sigma}^{[:r]}}u_i,v,D_{c,\sigma}^{[:r_\alpha]}$
+\STATE \textbf{بازگردان} $\max_{X_i\in D_{c,\sigma}^{[:r]}}u_i,v,D_{c,\sigma}^{[:n_{c,\alpha}]}$
 \end{algorithmic}
 \end{algorithm}
 
@@ -929,23 +928,23 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \label{cmp:alg:ch3-pairwise-quantile-subset}
 \begin{algorithmic}[1]
 \REQUIRE بازنمایی‌های طبقهٔ ناتهی $D_c$؛ $\psi\in\{\mathrm{JS},\sqrt{\mathrm{JS}}\}$؛ سطح پوشش $0<\alpha\le1$؛ قرارداد ثابت یا سلسله‌مراتبی
-\ENSURE مجموعهٔ منتخب $D_{c,\sigma}^{[:r_\alpha]}$
-\STATE $n_c\gets|D_c|$؛ $r_\alpha\gets\lceil\alpha n_c\rceil$
+\ENSURE مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
+\STATE $n_c\gets|D_c|$؛ $n_{c,\alpha}\gets\lceil\alpha n_c\rceil$
 \FORALL{$X_i,X_j\in D_c,\ i\le j$ \textbf{به‌صورت موازی}}
     \STATE $B_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $B_{ji}\gets B_{ij}$
 \ENDFOR
 \STATE $\mathbf b^{(n_c)}\gets B\mathbf1$؛ $D_{c,\sigma}^{[:n_c]}\gets D_c
 \IF{قرارداد ثابت}
     \STATE $(\sigma(1),\ldots,\sigma(n_c))\gets$ ترتیب صعودی $(b_i^{(n_c)},i)$
-    \STATE $D_{c,\sigma}^{[:r_\alpha]}\gets\{X_{\sigma(j)}:1\le j\le r_\alpha\}$
+    \STATE $D_{c,\sigma}^{[:n_{c,\alpha}]}\gets\{X_{\sigma(j)}:1\le j\le n_{c,\alpha}\}$
 \ELSE
-    \FOR{$r=n_c,\ldots,r_\alpha+1$}
+    \FOR{$r=n_c,\ldots,n_{c,\alpha}+1$}
         \STATE $\sigma(r)\gets\min(\arg\max_{i:\,X_i\in D_{c,\sigma}^{[:r]}}b_i^{(r)})$
         \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-B_{:,\sigma(r)}$
         \STATE $D_{c,\sigma}^{[:r-1]}\gets D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}$
     \ENDFOR
 \ENDIF
-\STATE \textbf{بازگردان} $D_{c,\sigma}^{[:r_\alpha]}$
+\STATE \textbf{بازگردان} $D_{c,\sigma}^{[:n_{c,\alpha}]}$
 \end{algorithmic}
 \end{algorithm}
 
@@ -967,10 +966,10 @@ $r_\alpha$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 اولیه و محاسبهٔ شعاع نهایی، از مرتبهٔ زیر است:
 \begin{equation}\label{cmp:eq:ch3-recursive-quantile-complexity}
 \begin{aligned}
-&O\left(K\left[n_c+r_\alpha+
-\sum_{r=r_\alpha+1}^{n_c}r\right]\right)\\
+&O\left(K\left[n_c+n_{c,\alpha}+
+\sum_{r=n_{c,\alpha}+1}^{n_c}r\right]\right)\\
 &=O\left(K\left[n_c+
-(n_c-r_\alpha)(n_c+r_\alpha+1)\right]\right).
+(n_c-n_{c,\alpha})(n_c+n_{c,\alpha}+1)\right]\right).
 \end{aligned}
 \end{equation}
 بنابراین هزینهٔ ساخت کل ترتیب، $O(Kn_c^2)$
@@ -988,7 +987,7 @@ $O(\log\min(r,\mathrm{PC}))$ زمان به دست آورد.
 هزینهٔ جابه‌جایی داده‌ها و سربار زمان‌بندی،
 زمان کل مرحله‌های حذف از مرتبهٔ
 \[
-O\left(\sum_{r=r_\alpha+1}^{n_c}
+O\left(\sum_{r=n_{c,\alpha}+1}^{n_c}
 \left[K\lceil r/\mathrm{PC}\rceil+
 \log\min(r,\mathrm{PC})\right]\right)
 \]
@@ -1262,14 +1261,14 @@ $\Phi(\mathcal V_c)$ یکی دانست.
 برای کاهش این حساسیت، از پوشش چندکی زیربخش
 \ref{cmp:subsec:ch3-quantile-coverage}
 استفاده می‌کنیم. برای سطح پوشش $0<\alpha\le1$،
-مجموعهٔ $D'_c$ را از نخستین $r_\alpha$ عضو در ترتیب
-منتخب انتخاب می‌کنیم؛ $r_\alpha$ در
+مجموعهٔ $D'_c$ را از نخستین $n_{c,\alpha}$ عضو در ترتیب
+منتخب انتخاب می‌کنیم؛ $n_{c,\alpha}$ در
 رابطه~\eqref{cmp:eq:ch3-outlier-quantile-coverage}
 تعریف شده است. برای ناحیهٔ KL، یکی از دو ترتیب
 مبتنی بر مرکز با واگرایی KL و برای توپ هیلبرتی،
 هر یک از چهار ترتیب معرفی‌شده با متریک جذر
 جنسن--شنون قابل استفاده است. در قراردادهای
-سلسله‌مراتبی، مجموعهٔ منتخب همان $D_c^{[r_\alpha]}$
+سلسله‌مراتبی، مجموعهٔ منتخب همان $D_{c,\sigma}^{[:n_{c,\alpha}]}$
 در رابطه~\eqref{cmp:eq:ch3-recursive-order} یا
 \eqref{cmp:eq:ch3-pairwise-recursive-order} است.
 
@@ -1282,7 +1281,7 @@ $\Phi(\mathcal V_c)$ یکی دانست.
 در $\alpha=1$، پوشش تمام اعضای طبقه به دست می‌آید.
 این صورت چندکی برای اعضای منتخب در ترتیب مورد نظر
 کمینه است و لزوماً کمترین شعاع در میان تمام
-زیرمجموعه‌های دارای $r_\alpha$ عضو نیست.
+زیرمجموعه‌های دارای $n_{c,\alpha}$ عضو نیست.
 
 معیارهای این بخش تراکم و گستردگی بازنمایی‌های یک
 طبقه را توصیف می‌کنند. بررسی موقعیت نسبی طبقه‌ها
