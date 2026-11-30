@@ -251,7 +251,7 @@ $\mathrm P(C_0=c\mid C_\xi=d)=\omega_c\mathcal V_{cd}/\overline{\mathcal V}(d)$ 
 \boxed{
 \sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}\bigl(\mathscr Y_i\|\overline{\mathcal V}\bigr)
+d_{\mathrm{KL}}\bigl(\mathscr Y_i,\overline{\mathcal V}\bigr)
 =R+I(\mathcal V).
 }
 \end{equation}
@@ -264,10 +264,8 @@ D_{\mathrm{KL}}\bigl(\mathscr Y_i\|\overline{\mathcal V}\bigr)
 \begin{equation}\label{cmp:eq:ch3-I-vs-T}
 \boxed{
 I(\mathcal V)\ge
-D_{\mathrm{KL}}\!\left(
-\operatorname{Bern}\bigl(T(\mathcal V)\bigr)
-\middle\|
-\operatorname{Bern}(q)
+d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}\bigl(T(\mathcal V)\bigr),\operatorname{Bern}(q)
 \right),\qquad
 q=\sum_{c=1}^{K}\omega_c\overline{\mathcal V}(c).
 }
@@ -280,18 +278,16 @@ t_\sigma=\sum_{c=1}^{K}\omega_c\mathcal V_{c,\sigma(c)},
 \qquad
 q_\sigma=\sum_{c=1}^{K}\omega_c\overline{\mathcal V}\bigl(\sigma(c)\bigr).
 \end{equation}
-همان استدلال پردازش داده‌ها برای هر جایگشت برقرار است و $I(\mathcal V)\ge D_{\mathrm{KL}}(\operatorname{Bern}(t_\sigma)\|\operatorname{Bern}(q_\sigma))$ را نتیجه می‌دهد. در حالت وزن‌های یکنواخت $\omega_c=1/K$، چون $\sigma$ یک جایگشت است، جمع احتمال‌های مقصد در $q_\sigma$ برابر یک می‌شود و \emph{برای هر جایگشت} داریم $q_\sigma=1/K$. اگر $\sigma^\star$ جایگشتی باشد که امتیاز $BT$ را بیشینه می‌کند، آنگاه $t_{\sigma^\star}=BT(\mathcal V)$ و در نتیجه:
+همان استدلال پردازش داده‌ها برای هر جایگشت برقرار است و $I(\mathcal V)\ge d_{\mathrm{KL}}(\operatorname{Bern}(t_\sigma),\operatorname{Bern}(q_\sigma))$ را نتیجه می‌دهد. در حالت وزن‌های یکنواخت $\omega_c=1/K$، چون $\sigma$ یک جایگشت است، جمع احتمال‌های مقصد در $q_\sigma$ برابر یک می‌شود و \emph{برای هر جایگشت} داریم $q_\sigma=1/K$. اگر $\sigma^\star$ جایگشتی باشد که امتیاز $BT$ را بیشینه می‌کند، آنگاه $t_{\sigma^\star}=BT(\mathcal V)$ و در نتیجه:
 \begin{equation}\label{cmp:eq:ch3-I-vs-BT}
 \boxed{
 I(\mathcal V)\ge
-D_{\mathrm{KL}}\!\left(
-\operatorname{Bern}\bigl(BT(\mathcal V)\bigr)
-\middle\|
-\operatorname{Bern}(1/K)
+d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}\bigl(BT(\mathcal V)\bigr),\operatorname{Bern}(1/K)
 \right),\qquad \omega_c=\frac{1}{K}.
 }
 \end{equation}
-این کران ارتباط مشخصی میان دو معیار فراهم می‌کند. در بخش~\ref{cmp:subsubsec:ch3-BT} ثابت کردیم $1/K\le BT(\mathcal V)\le1$. از سوی دیگر، تابع $D_{\mathrm{KL}}(\operatorname{Bern}(x)\|\operatorname{Bern}(1/K))$ روی بازه $[1/K,1]$ اکیداً صعودی است. بنابراین، \textbf{با افزایش $BT$، کران پایین تضمین‌شده برای $I$ نیز افزایش می‌یابد}؛ هرچند از این نتیجه نمی‌توان نتیجه گرفت که مقدار واقعی $I$ در هر مرحله بهینه‌سازی الزاماً افزایش پیدا می‌کند.
+این کران ارتباط مشخصی میان دو معیار فراهم می‌کند. در بخش~\ref{cmp:subsubsec:ch3-BT} ثابت کردیم $1/K\le BT(\mathcal V)\le1$. از سوی دیگر، تابع $d_{\mathrm{KL}}(\operatorname{Bern}(x),\operatorname{Bern}(1/K))$ روی بازه $[1/K,1]$ اکیداً صعودی است. بنابراین، \textbf{با افزایش $BT$، کران پایین تضمین‌شده برای $I$ نیز افزایش می‌یابد}؛ هرچند از این نتیجه نمی‌توان نتیجه گرفت که مقدار واقعی $I$ در هر مرحله بهینه‌سازی الزاماً افزایش پیدا می‌کند.
 
 در نقطه ایده‌آل $BT(\mathcal V)=1$، سمت راست رابطه~\eqref{cmp:eq:ch3-I-vs-BT} به $\log K$ می‌رسد. چون برای وزن‌های یکنواخت $I(\mathcal V)\le\log K$ است، در این حالت الزاماً $I(\mathcal V)=\log K$ خواهد بود. بدین‌ترتیب، هر دو معیار بر روی مجموعه ماتریس‌های احتمالی سطری، در ماتریس‌های جایگشتی به پاسخ ایده‌آل یکسانی می‌رسند؛ ولی شکل تابع هدف و مسیر بهینه‌سازی آن‌ها می‌تواند متفاوت باشد. اثبات تفصیلی کران‌ها و صعودی بودن آن‌ها در بخش~\ref{app:ch3-I-bounds-proof} از پیوست~\ref{app:model-geometry} آمده است. برای وزن‌های غیریکنواخت نیز کران برنولی با پارامتر $q_\sigma$ برقرار می‌ماند، اما این پارامتر دیگر لزوماً برابر $1/K$ نیست.
 
@@ -332,7 +328,7 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 \lim_{n\to\infty}\frac1n\log\frac{L_n^{\star}}{L_n(Q)}
 &=\sum_{r=1}^{g}\eta_r
 \sum_{d=1}^{K}P_r(d)\log\frac{P_r(d)}{Q(d)}\\
-&=\sum_{r=1}^{g}\eta_rD_{\mathrm{KL}}(P_r\|Q).
+&=\sum_{r=1}^{g}\eta_rd_{\mathrm{KL}}(P_r,Q).
 \end{aligned}
 \end{equation}
 این همان تفاوت متوسط لگاریتم درست‌نمایی مدل آگاه از مبدأ و مدل مشترک است. چنانچه $Q$ در مؤلفه‌ای که توزیع مخلوط به آن احتمال مثبت می‌دهد، صفر باشد، مدل مشترک برای مشاهده آن مؤلفه درست‌نمایی صفر خواهد داشت و زیان لگاریتمی آن نامتناهی می‌شود.
@@ -343,7 +339,7 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 برای توزیع مشترک $Q$، منفی لگاریتم درست‌نمایی مورد انتظار برابر $-\mathcal L(Q)$ است؛ بنابراین با استفاده از رابطه~\eqref{eq:app-ch3-mixture-MLE-proof}، کمترین مقدار آن در $Q=\overline P$ برابر $H(\overline P)$ خواهد بود. اگر به‌جای یک مدل مشترک، مدل جداگانه $Q_r$ برای مشاهده‌های گروه $r$ در اختیار داشته باشیم، هزینه هر گروه از رابطه
 \[
 -\sum_d P_r(d)\log Q_r(d)
-=H(P_r)+D_{\mathrm{KL}}(P_r\|Q_r)
+=H(P_r)+d_{\mathrm{KL}}(P_r,Q_r)
 \]
 به‌دست می‌آید. این هزینه برای $Q_r=P_r$ کمینه می‌شود؛ ازاین‌رو کمترین هزینه میانگین مدل‌های اختصاصی $\sum_r\eta_rH(P_r)$ است. در نتیجه اختلاف دو مقدار بهینه برابر است با:
 \begin{equation}\label{eq:app-ch3-NLL-compression-gap}
@@ -351,7 +347,7 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 \operatorname{NLL}_{\min}^{\mathrm{shared}}
 -\operatorname{NLL}_{\min}^{\mathrm{individual}}
 &=H(\overline P)-\sum_r\eta_rH(P_r)\\
-&=\sum_r\eta_rD_{\mathrm{KL}}(P_r\|\overline P)
+&=\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
 \ge0.
 \end{aligned}
 \end{equation}
@@ -372,16 +368,16 @@ L_n(Q)=\prod_{r=1}^{g}\prod_{t=1}^{n_r}Q(Z_{r,t}).
 \begin{equation}\label{eq:ch3-KL-proof}
 \begin{aligned}
 \frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|U)
+d_{\mathrm{KL}}(\mathscr Y_i,U)
 &=\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)\\
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 &\quad+\sum_d
 \left(\frac1{|C_c|}\sum_{i\in C_c}\mathscr Y_i(d)\right)
 \log\frac{\mathcal V_c(d)}{U(d)}\\
-&=R_c+D_{\mathrm{KL}}(\mathcal V_c\|U).
+&=R_c+d_{\mathrm{KL}}(\mathcal V_c,U).
 \end{aligned}
 \end{equation}
-این همان قضیه~\ref{cmp:thm:ch3-KL-decomposition} است. چون برای هر مؤلفه $d$، برابری $\mathcal V_c(d)=0$ همراه با نامنفی‌بودن $\mathscr Y_i(d)$ها مستلزم $\mathscr Y_i(d)=0$ برای همه اعضای طبقه است، جمله‌های دارای مؤلفه صفر را می‌توان با قرارداد معمول KL محاسبه کرد. اگر در مؤلفه‌ای $\mathcal V_c(d)>0$ اما $U(d)=0$ باشد، هر دو طرفِ عبارت مربوط به مدل $U$ نامتناهی‌اند و تفسیر مستقیم لگاریتم درست‌نمایی برقرار نیست؛ به همین دلیل قضیه با شرط متناهی‌بودن واگرایی‌ها بیان شده است. نامنفی‌بودن $D_{\mathrm{KL}}(\mathcal V_c\|U)$ ثابت می‌کند که نماینده بهینه دقیقاً $\mathcal V_c$ است. همچنین در این صورت، هویت~\eqref{cmp:eq:ch3-R-entropy} تفسیرِ هزینه تجمیع را در قالب آنتروپی و میانگین KL ارائه می‌کند.
+این همان قضیه~\ref{cmp:thm:ch3-KL-decomposition} است. چون برای هر مؤلفه $d$، برابری $\mathcal V_c(d)=0$ همراه با نامنفی‌بودن $\mathscr Y_i(d)$ها مستلزم $\mathscr Y_i(d)=0$ برای همه اعضای طبقه است، جمله‌های دارای مؤلفه صفر را می‌توان با قرارداد معمول KL محاسبه کرد. اگر در مؤلفه‌ای $\mathcal V_c(d)>0$ اما $U(d)=0$ باشد، هر دو طرفِ عبارت مربوط به مدل $U$ نامتناهی‌اند و تفسیر مستقیم لگاریتم درست‌نمایی برقرار نیست؛ به همین دلیل قضیه با شرط متناهی‌بودن واگرایی‌ها بیان شده است. نامنفی‌بودن $d_{\mathrm{KL}}(\mathcal V_c,U)$ ثابت می‌کند که نماینده بهینه دقیقاً $\mathcal V_c$ است. همچنین در این صورت، هویت~\eqref{cmp:eq:ch3-R-entropy} تفسیرِ هزینه تجمیع را در قالب آنتروپی و میانگین KL ارائه می‌کند.
 
 \paragraph{هزینه مدل‌کردن یک طبقه با توزیع مشترک.}
 با استفاده از مرکز حسابی تعریف‌شده در رابطه~\eqref{cmp:eq:ch3-class-center} و توجیه درست‌نمایی آن در بخش~\ref{cmp:subsec:ch3-mean-center-justification}، برای طبقهٔ $c$، با وزن‌های یکسان $1/|C_c|$، \emph{کمترین میانگین منفی لگاریتم درست‌نمایی مورد انتظار} برای مدل مشترک به‌دست می‌آید:
@@ -404,7 +400,7 @@ R_c
 &=H(\mathcal V_c)
 -\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr Y_i)\\
 &=\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \end{aligned}}
 \end{equation}
 برابری آخر از تعریف آنتروپی و میانگین‌بودن $\mathcal V_c$ حاصل می‌شود. بنابراین $R_c\ge0$؛ اگر توزیع همسایگی همه نمونه‌های طبقه یکسان باشد، این هزینه صفر است. برای مثال، دو توزیع $(1,0)$ و $(0,1)$ و نیز دو توزیع یکسان $(1/2,1/2)$ هر دو مرکز $(1/2,1/2)$ دارند؛ اما هزینه تجمیع در حالت اول $\log2$ و در حالت دوم صفر است. پس آنتروپی مرکز به‌تنهایی پراکندگی توزیع‌های اعضای طبقه را مشخص نمی‌کند.
@@ -416,16 +412,16 @@ D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
 \begin{equation}\label{cmp:eq:ch3-KL-decomposition}
 \boxed{
 \frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|U)
-=R_c+D_{\mathrm{KL}}(\mathcal V_c\|U).}
+d_{\mathrm{KL}}(\mathscr Y_i,U)
+=R_c+d_{\mathrm{KL}}(\mathcal V_c,U).}
 \end{equation}
 \end{theorem}
-در نتیجه، جمله $R_c$ هزینه ناشی از خلاصه‌کردن توزیع‌های متفاوت با \emph{یک} نماینده است و جمله $D_{\mathrm{KL}}(\mathcal V_c\|U)$ زیان اضافیِ برگزیدن نماینده‌ای غیر از میانگین بهینه را نشان می‌دهد. به‌ویژه:
+در نتیجه، جمله $R_c$ هزینه ناشی از خلاصه‌کردن توزیع‌های متفاوت با \emph{یک} نماینده است و جمله $d_{\mathrm{KL}}(\mathcal V_c,U)$ زیان اضافیِ برگزیدن نماینده‌ای غیر از میانگین بهینه را نشان می‌دهد. به‌ویژه:
 \begin{equation}\label{cmp:eq:ch3-KL-opt-center}
 \boxed{\mathcal V_c=
 \underset{U}{\arg\min}\;
 \frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|U).}
+d_{\mathrm{KL}}(\mathscr Y_i,U).}
 \end{equation}
 تجزیهٔ عمومی و اثبات صورت درون‌طبقه‌ای این رابطه در همین بخش ارائه شدند.
 
@@ -435,7 +431,7 @@ D_{\mathrm{KL}}(\mathscr Y_i\|U).}
 \phantomsection\label{cmp:par:ch3-KL-legacy-clip}
 در تعریف دقیق از قرارداد $0\log(0/q)=0$ برای $q\ge0$
 استفاده می‌شود و هرگاه $p_u>0$ ولی $q_u=0$ باشد،
-$D_{\mathrm{KL}}(P\|Q)=+\infty$ است.
+$d_{\mathrm{KL}}(P,Q)=+\infty$ است.
 برای $R_{\mathrm{KL}}$ که مرکز همان میانگین حسابی
 نمونه‌های هر طبقه است، چنین ناسازگاریِ تکیه‌گاه
 در جهت $\mathscr Y_i\|\mathcal V_c$ رخ نمی‌دهد
@@ -512,7 +508,7 @@ $\mathscr Y_i(Z_{i,t})$
 &\qquad
 =\sum_{u=1}^{K}\mathscr Y_i(u)
 \log\frac{\mathscr Y_i(u)}{\mathcal V_c(u)}
-=D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
+=d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \end{aligned}}
 \end{equation}
 این حد برای تکرارهای مستقل
@@ -536,7 +532,7 @@ $\mathscr Y_i(Z_{i,t})$
 $-\sum_u\mathscr Y_i(u)
 \log\mathcal V_c(u)
 =H(\mathscr Y_i)+
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)$
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)$
 نیز هست. منظور، مدل‌کردن
 \emph{برچسب‌های مشاهده‌شده در گشت}
 است، نه درست‌نمایی برچسب
@@ -573,7 +569,7 @@ $\mathscr Y_i$ برای $i\in C_c$ است،
 \begin{aligned}
 R_c
 &=\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
 \ge0,\\
 R_c
 &=H(\mathcal V_c)-\frac1{|C_c|}
@@ -616,7 +612,7 @@ $\mathcal V_c(u)\ge
 پس $\mathscr Y_i(u)/\mathcal V_c(u)
 \le |C_c|$ و در نتیجه
 \[
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
 \le\log|C_c|.
 \]
 بنابراین در اندازه نمونه ثابت، کران
@@ -670,7 +666,7 @@ $R=\log K$ تنها در صورتی رخ می‌دهد
 \begin{aligned}
 R_{B,c}
 &:=\frac1{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr B_{c,i}\|\mathcal V_c)\\
+d_{\mathrm{KL}}(\mathscr B_{c,i},\mathcal V_c)\\
 &=H(\mathcal V_c)
 -\frac1{|C_c|}\sum_{i\in C_c}H(\mathscr B_{c,i}).
 \end{aligned}}
@@ -722,11 +718,10 @@ $R_{c,\mathrm{JS}}$ و $R_{B,c}$
 مستقیماً نیز از محدب‌بودن KL
 نسبت به ورودی اول اثبات کرد:
 \[
-D_{\mathrm{KL}}\!\left(
-\frac{\mathscr Y_i+\mathcal V_c}{2}
-\,\middle\|\,\mathcal V_c\right)
+d_{\mathrm{KL}}\!\left(
+\frac{\mathscr Y_i+\mathcal V_c}{2},\mathcal V_c\right)
 \le\frac12
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c).
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c).
 \]
 تمام این روابط با قراردادهای حدی
 آنتروپی و KL در مؤلفه‌های صفر
@@ -757,9 +752,8 @@ $\mathscr B_{c,i}$ و $\mathscr Y_i$
 \begin{aligned}
 R_{B,c}^{\mathrm{pair}}
 &=\frac1{|C_c|^2}\sum_{i,j\in C_c}
-D_{\mathrm{KL}}\!
-\left(\mathscr B_{c,ij}^{\mathrm{pair}}\middle\|
-\mathcal V_c\right),\\
+d_{\mathrm{KL}}\!
+\left(\mathscr B_{c,ij}^{\mathrm{pair}},\mathcal V_c\right),\\
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
 &=\frac1{|C_c|^2}\sum_{i,j\in C_c}
 d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j).
@@ -850,8 +844,8 @@ $R_{c,\mathrm{JS}}$
 $\mathscr Y_j$ قرار گیرد، از هویت مدل‌سازی مشترک
 رابطه~\eqref{cmp:eq:ch3-KL-decomposition} نتیجه می‌شود:
 \[
-\frac1{|C_c|}\sum_{i\in C_c}D_{\mathrm{KL}}(\mathscr Y_i\|\mathscr Y_j)
-=R_c+D_{\mathrm{KL}}(\mathcal V_c\|\mathscr Y_j).
+\frac1{|C_c|}\sum_{i\in C_c}d_{\mathrm{KL}}(\mathscr Y_i,\mathscr Y_j)
+=R_c+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_j).
 \]
 در غیر این صورت، چون
 $\operatorname{supp}(\mathcal V_c)
@@ -877,9 +871,9 @@ $h_{\mathrm b}(p)=-p\log p-(1-p)\log(1-p)$
 واگرایی معکوس عبارت است از:
 \begin{equation}\label{cmp:eq:ch3-KL-mask-reverse-decomposition}
 \begin{aligned}
-D_{\mathrm{KL}}(\mathcal V_c\|\mathscr Y_i)
-={}&(1-p)D_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i}\|\mathscr Y_i)\\
-&+pD_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}}\|\mathscr Y_i)
+d_{\mathrm{KL}}(\mathcal V_c,\mathscr Y_i)
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
+&+pd_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}},\mathscr Y_i)
 -h_{\mathrm b}(p).
 \end{aligned}
 \end{equation}
@@ -912,13 +906,12 @@ $\mathcal U_i$ همواره تعریف شده و دارای تکیه‌گاه
 \begin{aligned}
 \sum_{u\in\mathcal U_i}\mathcal V_c(u)
 \log\frac{\mathcal V_c(u)}{\mathscr Y_i(u)}
-={}&(1-p)D_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i}\|\mathscr Y_i)\\
+={}&(1-p)d_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i},\mathscr Y_i)\\
 &+(1-p)\log(1-p).
 \end{aligned}
 \]
 برای بخش مکمل، رابطهٔ متناظر در معنای تعمیم‌یافته
-برابر $pD_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}}
-\|\mathscr Y_i)+p\log p$ است و مقدار آن نامتناهی
+برابر $pd_{\mathrm{KL}}(\mathcal V_{c\mid\mathcal U_i^{\complement}},\mathscr Y_i)+p\log p$ است و مقدار آن نامتناهی
 خواهد بود. جمع دو بخش، تجزیهٔ
 رابطه~\eqref{cmp:eq:ch3-KL-mask-reverse-decomposition}
 را نتیجه می‌دهد.
@@ -970,7 +963,7 @@ $\tfrac12$ و توزیع شرطی روی تکیه‌گاه با بازنمایی
 مرکز روی $\mathcal U_i=\{j\}$ نیز برابر $e_j$ است؛
 در نتیجه، با قرارداد جملهٔ صفر برای جرم صفر:
 \begin{equation}\label{eq:app-geometry-KL-mask-onehot}
-\widetilde D_{\mathrm{KL}}(\mathcal V_c\|e_j)
+\widetilde d_{\mathrm{KL}}(\mathcal V_c,e_j)
 =(1-\mathcal V_c(j))H(\mathcal V_{c\mid\{j\}^{\complement}}).
 \end{equation}
 برچسب $j$ در این رابطه لزوماً برچسب واقعی طبقهٔ
@@ -981,8 +974,8 @@ $c$ نیست. در حالت دودویی، بخش مکمل حداکثر یک
 $\mathscr Y_i(u)=0$ خارج از $\mathcal U_i$،
 هویت زیر برقرار است:
 \begin{equation}\label{eq:app-geometry-KL-forward-mask}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)
-=D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_{c\mid\mathcal U_i})
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
+=d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_{c\mid\mathcal U_i})
 -\log(1-p).
 \end{equation}
 پس اثر جرم حذف‌شده در KL مستقیم باقی می‌ماند،
@@ -1021,8 +1014,8 @@ P_\varepsilon=(1-\varepsilon,\varepsilon),
 رابطه~\eqref{cmp:eq:ch3-KL-mask-corrected-dissimilarity}،
 \[
 \begin{aligned}
-\widetilde D_{\mathrm{KL}}(\mathcal V_c(\varepsilon)\|P_\varepsilon)
-&=D_{\mathrm{KL}}(\mathcal V_c(\varepsilon)\|P_\varepsilon)\\
+\widetilde d_{\mathrm{KL}}(\mathcal V_c(\varepsilon),P_\varepsilon)
+&=d_{\mathrm{KL}}(\mathcal V_c(\varepsilon),P_\varepsilon)\\
 &=\frac{1-\varepsilon}{2}\log\frac12
 +\frac{1+\varepsilon}{2}\log\frac{1+\varepsilon}{2\varepsilon}
 \xrightarrow[\varepsilon\to0^+]{}+\infty.
@@ -1031,7 +1024,7 @@ P_\varepsilon=(1-\varepsilon,\varepsilon),
 اما در $\varepsilon=0$، هر دو توزیع شرطی مرکز
 نسبت به تکیه‌گاه و مکمل $P_0$ یک‌داغ‌اند و
 \[
-\widetilde D_{\mathrm{KL}}\bigl((1/2,1/2)\|(1,0)\bigr)=0.
+\widetilde d_{\mathrm{KL}}\bigl((1/2,1/2),(1,0)\bigr)=0.
 \]
 برای عضو دوم $Q$ نیز معیار معکوس اصلاح‌شده در تمام
 این مثال صفر است، زیرا $Q$ یک‌داغ و فضای برچسب‌ها
@@ -1062,8 +1055,8 @@ $\Delta(S_c)=\{w:w_i\ge0,\ \sum_{i\in S_c}w_i=1\}$
 صفر کنار گذاشته می‌شوند. با استفاده از هویت تجزیهٔ KL
 برای مخلوط‌ها، داریم:
 \[
-\sum_{i\in S_c}w_iD_{\mathrm{KL}}(\mathscr Y_i\|Q)
-=J(w)+D_{\mathrm{KL}}(Q_w\|Q),
+\sum_{i\in S_c}w_id_{\mathrm{KL}}(\mathscr Y_i,Q)
+=J(w)+d_{\mathrm{KL}}(Q_w,Q),
 \quad
 J(w)=H(Q_w)-\sum_{i\in S_c}w_iH(\mathscr Y_i).
 \]
@@ -1076,7 +1069,7 @@ J(w)=H(Q_w)-\sum_{i\in S_c}w_iH(\mathscr Y_i).
 $+\infty$ می‌رساند و با بهینگی ناسازگار است.
 مشتق راست $J((1-t)w^*+t e_i)$ در $t=0$، که
 $e_i$ در اینجا بردار یکه در فضای وزن‌هاست، برابر
-$D_{\mathrm{KL}}(\mathscr Y_i\|Q_{w^*})-J(w^*)$
+$d_{\mathrm{KL}}(\mathscr Y_i,Q_{w^*})-J(w^*)$
 است. از بهینگی نتیجه می‌شود که این مقدار برای
 تمام اعضا نامثبت است. چون میانگین وزن‌دار این
 واگرایی‌ها برابر $J(w^*)$ است، برای اعضای با
@@ -1084,8 +1077,8 @@ $w_i^*>0$ تساوی برقرار است.
 
 از سوی دیگر، برای هر $Q\in\Delta_K$،
 \[
-\max_{i\in S_c}D_{\mathrm{KL}}(\mathscr Y_i\|Q)
-\ge J(w^*)+D_{\mathrm{KL}}(Q_{w^*}\|Q)
+\max_{i\in S_c}d_{\mathrm{KL}}(\mathscr Y_i,Q)
+\ge J(w^*)+d_{\mathrm{KL}}(Q_{w^*},Q)
 \ge J(w^*).
 \]
 در $Q=Q_{w^*}$، کران بالا حاصل از شرط بهینگی
@@ -1125,7 +1118,7 @@ J_a=H(M_a)-aH(P)-(1-a)H(Q).
 مشتق نخست و دوم آن عبارت‌اند از:
 \[
 \begin{aligned}
-J_a'&=D_{\mathrm{KL}}(P\|M_a)-D_{\mathrm{KL}}(Q\|M_a),\\
+J_a'&=d_{\mathrm{KL}}(P,M_a)-d_{\mathrm{KL}}(Q,M_a),\\
 J_a''&=-\sum_{u:P(u)+Q(u)>0}
 \frac{(P(u)-Q(u))^2}{M_a(u)}<0.
 \end{aligned}
@@ -1240,7 +1233,7 @@ H(C_0\mid C_\xi)
 \paragraph{اثبات رابطه معیار اطلاعات متقابل با $T$ و $BT$.}
 توزیع مشترک طبقه آغازین و برچسب مشاهده‌شده را با
 $p(c,d)=\omega_c\mathcal V_{cd}$ و حاصل‌ضرب حاشیه‌های آن‌ها را با
-$q(c,d)=\omega_c\overline{\mathcal V}(d)$ نشان می‌دهیم. طبق تعریف اطلاعات متقابل در رابطه~\eqref{cmp:eq:ch3-I-mutual-info}، داریم $D_{\mathrm{KL}}(p\|q)=I(\mathcal V)$. برای هر جایگشت $\sigma\in \mathfrak{S}_K$، نگاشت دودویی
+$q(c,d)=\omega_c\overline{\mathcal V}(d)$ نشان می‌دهیم. طبق تعریف اطلاعات متقابل در رابطه~\eqref{cmp:eq:ch3-I-mutual-info}، داریم $d_{\mathrm{KL}}(p,q)=I(\mathcal V)$. برای هر جایگشت $\sigma\in \mathfrak{S}_K$، نگاشت دودویی
 $z_\sigma(c,d)=\mathbf 1_{\{d=\sigma(c)\}}$ را در نظر می‌گیریم. با اعمال این نگاشت به هر دو توزیع، احتمال رخداد مقدار یک به‌ترتیب برابر می‌شود با:
 \begin{equation}\label{eq:app-ch3-I-BT-Bernoulli-params}
 \begin{aligned}
@@ -1256,10 +1249,9 @@ $z_\sigma(c,d)=\mathbf 1_{\{d=\sigma(c)\}}$ را در نظر می‌گیریم. 
 \end{equation}
 نامساوی پردازش داده‌ها برای واگرایی KL می‌گوید که واگرایی دو توزیع پس از اعمال نگاشت یکسان نمی‌تواند از مقدار اولیه بیشتر باشد. در نتیجه، برای \emph{هر} جایگشت $\sigma$:
 \begin{equation}\label{eq:app-ch3-I-BT-data-processing}
-I(\mathcal V)=D_{\mathrm{KL}}(p\|q)
-\ge D_{\mathrm{KL}}\!\left(
-\operatorname{Bern}(t_\sigma)\middle\|
-\operatorname{Bern}(q_\sigma)\right).
+I(\mathcal V)=d_{\mathrm{KL}}(p,q)
+\ge d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}(t_\sigma),\operatorname{Bern}(q_\sigma)\right).
 \end{equation}
 با انتخاب جایگشت همانی، $t_\sigma=T(\mathcal V)$ و
 $q_\sigma=\sum_c\omega_c\overline{\mathcal V}(c)$ می‌شود. بنابراین رابطه~\eqref{cmp:eq:ch3-I-vs-T} به‌دست می‌آید.
@@ -1278,9 +1270,8 @@ $t_{\sigma^\star}=\max_\sigma t_\sigma=BT(\mathcal V)$ باشد.
 \begin{equation}\label{eq:app-ch3-I-BT-monotonicity}
 \begin{aligned}
 \phi_K(x)
-&=D_{\mathrm{KL}}\!\left(
-\operatorname{Bern}(x)\middle\|
-\operatorname{Bern}(1/K)\right)\\
+&=d_{\mathrm{KL}}\!\left(
+\operatorname{Bern}(x),\operatorname{Bern}(1/K)\right)\\
 &=x\log(Kx)
 +(1-x)\log\frac{K(1-x)}{K-1},\\
 \phi_K'(x)
@@ -1319,11 +1310,11 @@ $\overline{\mathcal V}$ است. بنابراین، از تعریف
 \mathcal I(J_0;C_\xi)
 &=\sum_{c=1}^{K}\frac{\omega_c}{|C_c|}
 \sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\overline{\mathcal V})\\
+d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})\\
 &=\sum_{c=1}^{K}\omega_c\left[
 \frac{1}{|C_c|}\sum_{i\in C_c}
-D_{\mathrm{KL}}(\mathscr Y_i\|\mathcal V_c)
-+D_{\mathrm{KL}}(\mathcal V_c\|\overline{\mathcal V})
+d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)
++d_{\mathrm{KL}}(\mathcal V_c,\overline{\mathcal V})
 \right]\\
 &=R_{\mathrm{KL}}+I(\mathcal V).
 \end{aligned}
