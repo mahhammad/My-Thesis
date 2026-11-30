@@ -921,7 +921,7 @@ $n_{c,\alpha}$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 الگوریتم~\ref{cmp:alg:ch3-pairwise-quantile-subset}
 زیرمجموعهٔ منتخب را برای هر یک از دو ترتیب زوجی
 تعیین می‌کند. اندیس سطرها و ستون‌های ماتریس
-محلی $B$ شناسهٔ اعضای طبقه است.
+محلی $\Psi$ شناسهٔ اعضای طبقه است.
 
 \begin{algorithm}[!htbp]
 \caption{زیرروال $\operatorname{PairwiseQuantileSubset}$: انتخاب چندکی با ترتیب زوجی}
@@ -931,16 +931,16 @@ $n_{c,\alpha}$ در رابطه~\eqref{cmp:eq:ch3-recursive-order-distance}
 \ENSURE مجموعهٔ منتخب $D_{c,\sigma}^{[:n_{c,\alpha}]}$
 \STATE $n_c\gets|D_c|$؛ $n_{c,\alpha}\gets\lceil\alpha n_c\rceil$
 \FORALL{$X_i,X_j\in D_c,\ i\le j$ \textbf{به‌صورت موازی}}
-    \STATE $B_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $B_{ji}\gets B_{ij}$
+    \STATE $\Psi_{ij}\gets d_\psi(\mathscr Y_i,\mathscr Y_j)$؛ $\Psi_{ji}\gets \Psi_{ij}$
 \ENDFOR
-\STATE $\mathbf b^{(n_c)}\gets B\mathbf1$؛ $D_{c,\sigma}^{[:n_c]}\gets D_c
+\STATE $\mathbf b^{(n_c)}\gets \Psi\mathbf1$؛ $D_{c,\sigma}^{[:n_c]}\gets D_c
 \IF{قرارداد ثابت}
     \STATE $(\sigma(1),\ldots,\sigma(n_c))\gets$ ترتیب صعودی $(b_i^{(n_c)},i)$
     \STATE $D_{c,\sigma}^{[:n_{c,\alpha}]}\gets\{X_{\sigma(j)}:1\le j\le n_{c,\alpha}\}$
 \ELSE
     \FOR{$r=n_c,\ldots,n_{c,\alpha}+1$}
         \STATE $\sigma(r)\gets\min(\arg\max_{i:\,X_i\in D_{c,\sigma}^{[:r]}}b_i^{(r)})$
-        \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-B_{:,\sigma(r)}$
+        \STATE $\mathbf b^{(r-1)}\gets\mathbf b^{(r)}-\Psi_{:,\sigma(r)}$
         \STATE $D_{c,\sigma}^{[:r-1]}\gets D_{c,\sigma}^{[:r]}\setminus\{X_{\sigma(r)}\}$
     \ENDFOR
 \ENDIF
