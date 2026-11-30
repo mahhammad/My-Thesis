@@ -553,7 +553,7 @@ $H(\Omega)=\log K$. بنابراین، $I$ و دو
 I(\mathcal V)=\min_{Q\in\Delta_K}
 \sum_{c=1}^{K}\omega_c d_{\mathrm{KL}}(\mathcal V_c,Q).
 \]
-پس $R_{c,\mathrm{KL}}$ کمترین هزینهٔ تجمیع
+پس $R_c$ کمترین هزینهٔ تجمیع
 بازنمایی‌های اعضای یک طبقه در یک توزیع مشترک
 و $I$ کمترین هزینهٔ تجمیع خود مراکز در یک
 توزیع مشترک است.
@@ -578,16 +578,16 @@ I(\mathcal V)=\min_{Q\in\Delta_K}
 \mathcal I(J_0;C_\xi\mid C_0=c)
 &=\frac{1}{|D_c|}\sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
-&=R_{c,\mathrm{KL}}.
+&=R_c.
 \end{aligned}
 \]
 با میانگین‌گیری روی طبقه‌ها و استفاده از
 رابطه~\eqref{cmp:eq:ch3-R-average}، نتیجه می‌شود:
 \[
-\mathcal I(J_0;C_\xi\mid C_0)=R_{\mathrm{KL}}.
+\mathcal I(J_0;C_\xi\mid C_0)=R.
 \]
 به این ترتیب، $I$ اطلاعات مربوط به طبقهٔ
-مبدأ و $R_{\mathrm{KL}}$ اطلاعات اضافی
+مبدأ و $R$ اطلاعات اضافی
 دربارهٔ شناسهٔ عضو مبدأ پس از معلوم بودن
 طبقهٔ آن را اندازه می‌گیرند.
 
@@ -607,7 +607,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)\\
 جزء تجزیه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-interclass-intraclass-information-chain}
 \boxed{
-\mathcal I(J_0;C_\xi)=I(\mathcal V)+R_{\mathrm{KL}}.
+\mathcal I(J_0;C_\xi)=I(\mathcal V)+R.
 }
 \end{equation}
 این تجزیه از دید هندسی نیز همان هویت
@@ -619,7 +619,7 @@ $Q=\overline{\mathcal V}$ در
 \sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
 \sum_{X_i\in D_c}
 d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})
-=I(\mathcal V)+R_{\mathrm{KL}}.
+=I(\mathcal V)+R.
 \]
 جزئیات تکمیلی این دو تعبیر در
 بخش~\ref{app:geometry-R-I-channel}
@@ -639,7 +639,7 @@ d_{\mathrm{KL}}(\mathscr Y_i,\overline{\mathcal V})
 نشان می‌دهد که تراکم درون‌طبقه‌ای و تمایز
 میان‌طبقه‌ای در حالت مبتنی بر KL دو مؤلفهٔ
 مکمل از یک تجزیهٔ اطلاعاتی هستند. ازاین‌رو،
-کاهش $R_{\mathrm{KL}}$ و افزایش $I$ دو
+کاهش $R$ و افزایش $I$ دو
 جهت مطلوب در ارزیابی کیفیت بازنمایی‌ها هستند.
 البته مجموع این دو ثابت نیست و کاهش یکی
 لزوماً به افزایش دیگری منجر نمی‌شود؛ هر دو
