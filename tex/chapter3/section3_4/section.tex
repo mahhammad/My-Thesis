@@ -767,11 +767,12 @@ $[-B,B]^K$ تیز است، اما لزوماً برای بازنمایی‌ها�
 \paragraph{کنترل مقیاس با نرمال‌سازی بردار امتیازها.}
 به‌دلیل ناوردایی نسبت به انتقال مشترک، می‌توان ابتدا
 بردار حاشیه‌ها را حول میانگین مؤلفه‌های آن مرکز کرد. ایدهٔ کنترل نرم امتیازهای خام پیش از نرمال‌سازی با بیشینهٔ هموار در روش نرمال‌سازی امتیازها نیز به کار رفته است \cite{Wei2022LogitNorm}؛ در اینجا آن را برای بردار حاشیه‌های تعلق صورت‌بندی می‌کنیم:
+در سراسر این پژوهش، $\mathbf1_j\in\mathbb R^{j\times1}$ بردار ستونی همه‌یک با $j$ مؤلفه است؛ هرگاه بعد آن از متن مشخص باشد، زیرنویس را حذف می‌کنیم.
 \begin{equation}\label{cmp:eq:ch3-centered-margin-vector}
 \overline\gamma_i^{(\psi)}=\frac1K\sum_c\gamma_{i,c}^{(\psi)},
 \qquad
 \boldsymbol v_i^{(\psi)}=\boldsymbol\gamma_i^{(\psi)}
--\overline\gamma_i^{(\psi)}\mathbf1.
+-\overline\gamma_i^{(\psi)}\mathbf1_K^\top.
 \end{equation}
 برای $\boldsymbol v_i^{(\psi)}\ne0$ و نرم $q\in\{1,2\}$، تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-margin-norm-scaling}
@@ -943,7 +944,7 @@ $[-B,B]^K$ تیز است، اما لزوماً برای بازنمایی‌ها�
 \ENSURE $\widehat{\boldsymbol p}\in\Delta_K$
 \STATE $z\gets\boldsymbol\gamma$
 \IF{$q\ne\bot$}
-    \STATE $v\gets z-K^{-1}(\sum_c z_c)\mathbf1$
+    \STATE $v\gets z-K^{-1}(\sum_c z_c)\mathbf1_K^\top$
     \IF{$\|v\|_q>0$}
         \STATE $z\gets v/\|v\|_q$
     \ELSE
