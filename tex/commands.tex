@@ -9,13 +9,13 @@
 \usepackage{mathrsfs} % پشتیبانی از نمادهای \mathscr مانند \mathscr{Y}, \mathscr{H}
 \usepackage{longtable} % جدول چندصفحه‌ای نمادها
 % بسته‌ای برای تنطیم حاشیه‌های بالا، پایین، چپ و راست صفحه
-\usepackage[a4paper, top=40mm, bottom=40mm, outer=25mm, inner=35mm]{geometry}
+\usepackage[a4paper, top=40mm, bottom=40mm, outer=25mm, inner=35mm, headheight=16pt]{geometry}
 % بسته‌‌ای برای ظاهر شدن شکل‌ها و تعیین آدرس تصاویر
 \usepackage[final]{graphicx}
 \graphicspath{{./img/}}
 % بسته‌های مورد نیاز برای نوشتن کدها، رنگ‌آمیزی آنها و تعیین پوشهٔ کدها
 \usepackage[final]{listings}
-\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage[dvipsnames,svgnames,table]{xcolor}
 \lstset{inputpath=./code/}
 % بسته‌ای برای رسم کادر
 \usepackage{framed} 
@@ -176,7 +176,7 @@ colorlinks,linkcolor=blue,citecolor=blue,final]{hyperref}
 % تعریف و نحوه ظاهر شدن عنوان قضیه‌ها، تعریف‌ها، مثال‌ها و ...
 \theoremstyle{definition}
 \newtheorem{definition}{تعریف}[section]
-\theoremstyle{theorem}
+\theoremstyle{plain}
 \newtheorem{theorem}[definition]{قضیه}
 \newtheorem{lemma}[definition]{لم}
 \newtheorem{proposition}[definition]{گزاره}
