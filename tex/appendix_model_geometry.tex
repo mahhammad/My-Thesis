@@ -1567,7 +1567,7 @@ I(\mathcal V)+R
 \label{app:geometry-kl-smoothed-distance}
 برای اثبات رابطه~\eqref{cmp:eq:ch3-kl-limit-distance}
 از زیربخش~\ref{cmp:subsec:ch3-dissimilarity-decision-geometry}،
-دو مرکز متمایز و مجموعه‌های $S_0,S_+,S_-$ تعریف‌شده
+دو مرکز متمایز و مجموعه‌های $\mathcal U_0,\mathcal U_+,\mathcal U_-$ تعریف‌شده
 در همان زیربخش را در نظر می‌گیریم. مطابق
 رابطه~\eqref{cmp:eq:ch3-stable-smoothed-representations}،
 برای هر توزیع $Q$، هموارسازی مشترک
@@ -1587,10 +1587,10 @@ h_{c,r}^{(\mathrm{KL},\eta)}(P)
 a_\eta(u)=
 \begin{cases}
 \log(\mathcal V_c(u)/\mathcal V_r(u))+O(\eta),
-&u\in S_0,\\
-\log(1/\eta)+O(1),&u\in S_+,\\
--\log(1/\eta)+O(1),&u\in S_-,\\
-0,&u\notin S_0\cup S_+\cup S_-.
+&u\in \mathcal U_0,\\
+\log(1/\eta)+O(1),&u\in \mathcal U_+,\\
+-\log(1/\eta)+O(1),&u\in \mathcal U_-,\\
+0,&u\notin \mathcal U_0\cup \mathcal U_+\cup \mathcal U_-.
 \end{cases}
 \]
 در سطر آخر، هر دو احتمال صفرند و نسبت مؤلفه‌های
@@ -1603,12 +1603,12 @@ $P^{(\eta)}\to P$. پیوستگی ضرب داخلی و نرم،
 را اثبات می‌کند.
 
 اگر تکیه‌گاه‌ها متفاوت باشند، با تعریف محلی
-$b=\mathbf 1_{S_+}-\mathbf 1_{S_-}$، که در آن
+$b=\mathbf 1_{\mathcal U_+}-\mathbf 1_{\mathcal U_-}$، که در آن
 $\mathbf 1_S$ بردار شاخص مجموعهٔ مؤلفه‌های $S$ است،
 داریم:
 \[
 a_\eta=\log(1/\eta)b+O(1),
-\qquad \|b\|_2=\sqrt{|S_+|+|S_-|}>0.
+\qquad \|b\|_2=\sqrt{|\mathcal U_+|+|\mathcal U_-|}>0.
 \]
 با توجه به $P^{(\eta)}=P+O(\eta)$ و
 $\eta\log(1/\eta)\to0$ نتیجه می‌شود:
@@ -1619,7 +1619,7 @@ m_{c,r}^{(\mathrm{KL})}(P^{(\eta)})
 &=\langle P^{(\eta)},a_\eta\rangle_2\\
 &=\log(1/\eta)\langle P,b\rangle_2+O(1),\\
 \|a_\eta\|_2
-&=\log(1/\eta)\sqrt{|S_+|+|S_-|}+O(1).
+&=\log(1/\eta)\sqrt{|\mathcal U_+|+|\mathcal U_-|}+O(1).
 \end{aligned}
 \]
 با تقسیم صورت و مخرج بر $\log(1/\eta)$، حالت
