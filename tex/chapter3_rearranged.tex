@@ -1659,7 +1659,7 @@ e_{c,r}
 می‌گذرد، فاصلهٔ علامت‌دار تصویر بازنمایی
 از آن در فضای محیط برابر است با:
 \begin{equation}\label{cmp:eq:ch3-js-signed-hyperplane-distance}
-h_{c,r}(P)=\langle\Phi(P),e_{c,r}\rangle_{\mathcal H}.
+h_{c,r}^{(\mathrm{JS})}(P)=\langle\Phi(P),e_{c,r}\rangle_{\mathcal H}.
 \end{equation}
 با جایگذاری در
 رابطه~\eqref{cmp:eq:ch3-js-inner-product-margin}
@@ -1669,17 +1669,31 @@ h_{c,r}(P)=\langle\Phi(P),e_{c,r}\rangle_{\mathcal H}.
 \begin{equation}\label{cmp:eq:ch3-js-margin-separation-factorization}
 \boxed{
 \begin{aligned}
-m_{c,r}^{(\mathrm{JS})}(P)&=2\delta_{c,r}h_{c,r}(P),\\
-m_{c,r}^{(s)}(P)&=\frac{2\delta_{c,r}}{\log2}h_{c,r}(P).
+m_{c,r}^{(\mathrm{JS})}(P)&=2\delta_{c,r}h_{c,r}^{(\mathrm{JS})}(P),\\
+m_{c,r}^{(s)}(P)&=\frac{2\delta_{c,r}}{\log2}h_{c,r}^{(\mathrm{JS})}(P).
 \end{aligned}
 }
 \end{equation}
+با توجه به برابری نرم تصاویر دو مرکز،
+ابرصفحهٔ تساوی عمودمنصف پاره‌خط میان آن‌هاست؛
+بنابراین:
+\[
+h_{c,r}^{(\mathrm{JS})}(\mathcal V_c)
+=-h_{c,r}^{(\mathrm{JS})}(\mathcal V_r)
+=\frac{\delta_{c,r}}{2}.
+\]
 به‌علاوه، از نامساوی کوشی--شوارتس و
 ثابت بودن نرم تصاویر نتیجه می‌شود:
 \[
+\begin{aligned}
+|h_{c,r}^{(\mathrm{JS})}(P)|
+&\leq\sqrt{\frac{\log2}{2}},\\
 |m_{c,r}^{(s)}(P)|
-\le\sqrt{\frac{2}{\log2}}\,\delta_{c,r}.
+&\leq\sqrt{\frac{2}{\log2}}\,\delta_{c,r}.
+\end{aligned}
 \]
+دستیابی به کران فاصلهٔ علامت‌دار در تصویر
+سیمپلکس تضمین نمی‌شود.
 بنابراین اندازهٔ حاشیه هم از جدایی مراکز
 و هم از موقعیت جهت‌دار بازنمایی اثر می‌پذیرد.
 حاشیهٔ کوچک ممکن است ناشی از نزدیک بودن
@@ -1688,7 +1702,7 @@ m_{c,r}^{(s)}(P)&=\frac{2\delta_{c,r}}{\log2}h_{c,r}(P).
 در مقابل دو رقیب لزوماً به معنی فاصلهٔ
 هندسی برابر از ابرصفحه‌های متناظر نیستند.
 
-توجه کنیم که $h_{c,r}(P)$ فاصلهٔ علامت‌دار
+توجه کنیم که $h_{c,r}^{(\mathrm{JS})}(P)$ فاصلهٔ علامت‌دار
 از کل ابرصفحه در فضای محیط است، نه الزاماً
 فاصله از بخش فعال آن در تصویر سیمپلکس.
 اگر دو مرکز منطبق باشند، حاشیهٔ متناظر
