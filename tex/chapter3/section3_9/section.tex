@@ -1,0 +1,114 @@
+\section{هندسهٔ سیاست}
+\label{cmp:sec:ch3-policy-geometry}
+
+در این بخش، به جای سنجش کیفیت یک آرایش مشخص از بازنمایی‌ها و مراکز، خود مجموعهٔ آرایش‌هایی را بررسی می‌کنیم که سیاست انتخاب ویژگی می‌تواند ایجاد کند. دادهٔ مرجع شامل $n$ نمونهٔ آموزشی و $K$ طبقهٔ ناتهی است. $D_c$ مجموعهٔ نمونه‌های طبقهٔ $c$ مطابق رابطه~\eqref{cmp:eq:ch3-class-center} است و $\Delta_j$ سیمپلکس احتمال معرفی‌شده در رابطهٔ~\eqref{cmp:eq:ch3-probability-simplex} است؛ $\mathbf1_j$ بردار ستونی همه‌یک است. در نتیجه، فضای محیط بازنمایی‌ها $(\Delta_K)^n$ و فضای محیط مراکز $(\Delta_K)^K$ است.
+
+در سراسر این بخش، داده، گراف، هسته‌های انتقال عمودی و پارامترهای گشت $H,\beta,\lambda$ ثابت‌اند. ابتدا سیاست میانی را متغیر می‌گیریم و سپس اثر تثبیت آن و تغییر سیاست آغاز را جداگانه بررسی می‌کنیم. خانوادهٔ سیاست و امکان اشتراک احتمال‌ها میان نمونه‌ها نیز در هر تحلیل تصریح می‌شود. هدف آن است که بدانیم کدام آرایش‌ها دست‌یافتنی‌اند، در یک آرایش ثابت مراکز چگونه می‌توان بازنمایی‌ها را تغییر داد و چه تعداد جهت مستقل برای این تغییر وجود دارد. این پرسش‌ها مستقل از انتخاب معیارهای ارزیابی تراکم و جدایی هستند.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.68\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (E1) at (0,4.8);
+\coordinate (E2) at (-3.0,0);
+\coordinate (E3) at (3.0,0);
+\fill[black!3] (E1)--(E2)--(E3)--cycle;
+\draw[black!75,line width=0.85pt] (E1)--(E2)--(E3)--cycle;
+\filldraw[fill=blue!12,draw=blue!65!black,line width=0.85pt]
+ (-1.55,0.80) .. controls (-1.75,1.25) and (-1.0,2.35) ..
+ (-0.45,2.35) .. controls (0.02,2.35) and (-0.05,1.35) ..
+ (0.55,1.40) .. controls (1.02,1.45) and (1.42,1.25) ..
+ (1.58,0.82) .. controls (1.78,0.34) and (0.78,0.43) ..
+ (0.25,0.67) .. controls (-0.55,0.90) and (-1.2,0.40) ..
+ (-1.55,0.80)--cycle;
+\node[font=\small,text=blue!65!black] at (0.02,1.08)
+ {\rl{مجموعهٔ دست‌یافتنی}};
+\fill[blue!70!black] (-0.62,1.70) circle (2.2pt);
+\fill[red!75!black] (0.35,3.50) circle (2.2pt);
+\node[anchor=west,font=\small,text=red!75!black] at (0.47,3.50)
+ {\rl{هدف خارج از مجموعه}};
+\node[above] at (E1) {$e_1$};
+\node[below left] at (E2) {$e_2$};
+\node[below right] at (E3) {$e_3$};
+\node[below,font=\small] at (0,-0.55) {$\Delta_3$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک مجموعهٔ بازنمایی‌های دست‌یافتنی
+یک نمونه در سیمپلکس سه‌طبقه‌ای. ناحیهٔ رنگی صرفاً
+نمونه‌ای مفهومی از تصویر فضای سیاست‌هاست؛ شکل،
+بعد، بسته‌بودن و محدب‌بودن مجموعهٔ واقعی در این
+شکل فرض نشده‌اند.}
+\label{cmp:fig:ch3-attainable-representation-schematic}
+\end{figure}
+
+برای شناخت منشأ این محدودیت، مسیر تشکیل
+بازنمایی‌ها و مراکز را می‌توان به چند نگاشت
+متوالی تفکیک کرد. نخست، پارامترهای سیاست،
+احتمال‌های انتخاب ویژگی را تعیین می‌کنند.
+سپس سیاست مؤثر، از طریق امید دقیق گشت
+معرفی‌شده در
+بخش~\ref{cmp:sec:ch3-exact-walk-calculation}،
+بازنمایی‌های نمونه‌ها را ایجاد می‌کند.
+سرانجام، مطابق
+رابطه~\eqref{cmp:eq:ch3-class-centers-matrix}،
+مراکز از میانگین‌گیری بازنمایی‌ها در هر طبقه
+به دست می‌آیند.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[
+ x=1cm,y=1cm,
+ stage/.style={draw=black!65,rounded corners=2pt,
+ minimum width=2.8cm,minimum height=1.25cm,
+ align=center,inner sep=4pt,font=\small},
+ link/.style={draw=black!75,line width=0.9pt,-stealth}]
+\node[stage,fill=black!5] (parameters) at (0,0)
+ {\rl{فضای پارامترها}\\[2pt] $\theta$};
+\node[stage,fill=orange!10] (policy) at (4.0,0)
+ {\rl{فضای سیاست‌های مجاز}};
+\node[stage,fill=blue!10] (representations) at (8.0,0)
+ {\rl{بازنمایی‌ها}\\[2pt] $\mathscr Y\in(\Delta_K)^n$};
+\node[stage,fill=green!12] (centers) at (12.0,0)
+ {\rl{مراکز}\\[2pt] $\mathcal V\in(\Delta_K)^K$};
+\draw[link] (parameters.east)--(policy.west);
+\draw[link] (policy.east)--(representations.west);
+\draw[link] (representations.east)--(centers.west);
+\node[font=\small,align=center] at (2.0,1.0)
+ {\rl{ساخت سیاست}};
+\node[font=\small,align=center] at (6.0,1.0)
+ {\rl{امید گشت}};
+\node[font=\small,align=center] at (10.0,1.0)
+ {\rl{میانگین‌گیری}};
+\node[font=\small,text=black!70] at (6.0,-1.0)
+ {\rl{نگاشت عموماً غیرخطی}};
+\node[font=\small,text=black!70] at (10.0,-1.0)
+ {\rl{نگاشت خطی}};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{مسیر پیشرو از پارامترهای سیاست تا
+بازنمایی‌ها و مراکز طبقه‌ها در یک گراف مرجع
+ثابت. هر مرحله می‌تواند اطلاعات مربوط به
+ورودی خود را از دست بدهد و منشأ چندگانگی
+پاسخ مسئلهٔ معکوس باشد.}
+\label{cmp:fig:ch3-policy-forward-chain}
+\end{figure}
+
+تمایز میان این مراحل از آن جهت اهمیت دارد
+که یکسان‌بودن سیاست‌ها با یکسان‌بودن
+پارامترهای آن‌ها مترادف نیست. علاوه بر این،
+ممکن است سیاست‌های مؤثر متفاوت بازنمایی‌های
+یکسانی ایجاد کنند یا بازنمایی‌های متفاوت در
+نتیجهٔ میانگین‌گیری به مراکز یکسان برسند.
+به‌ویژه، نگاشت بازنمایی‌ها به مراکز خطی است،
+درحالی‌که نگاشت سیاست به بازنمایی‌ها در حالت
+کلی چنین خاصیتی ندارد.
+
+در ادامه، ابتدا مجموعهٔ دست‌یافتنی را از ساختار گشت استخراج می‌کنیم. سپس با تثبیت مراکز و سیاست میانی، ظرفیت حاشیهٔ تصمیم را تعریف می‌کنیم. در پایان، درجات آزادی سیاست آغاز و رابطهٔ آن با شمار ویژگی‌ها را به دست می‌آوریم. در هر سه زیربخش، تعریف‌ها و فرض‌های مورد نیاز در همین متن آمده‌اند؛ اثبات‌های تفصیلی در پیوست مستقل هندسهٔ سیاست قرار دارند.
+
