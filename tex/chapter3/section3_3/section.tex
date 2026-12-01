@@ -559,9 +559,8 @@ B_s^{(H)}&=G_{s,1},\qquad
 
 برای نمونه‌های جدید، پیش‌محاسبهٔ
 $B^{(c,H)}$ را می‌توان با همین
-روش پس‌رونده انجام داد؛ کافی است
-$G_{H+1}^{(c)}=0_{m\times K}$
-قرار دهیم و بنویسیم:
+روش پس‌رونده انجام داد. با شرط پایانی
+$G_{H+1}^{(c)}=0_{m\times K}$، داریم:
 \begin{equation}\label{cmp:eq:ch3-new-sample-backward}
 \boxed{
 \begin{aligned}
@@ -623,13 +622,13 @@ $\lambda$ وزن نسبی مشاهده‌ها در گام‌های
 عمق مؤثر بازنمایی را مشخص نمی‌کند.
 دو شاخص مناسب عبارت‌اند از:
 \begin{equation}\label{cmp:eq:ch3-effective-depth}
-\boxed{
-H_{\mathrm{eff}}=\sum_{t=1}^{H}t\,\alpha_t^{(H)},
-\qquad
-r_\varepsilon=\min\left\{r\in\{1,\ldots,H\}:
+\boxed{\begin{aligned}
+H_{\mathrm{eff}}&=\sum_{t=1}^{H}t\,\alpha_t^{(H)},\\
+r_\varepsilon&=\min\left\{r\in\{1,\ldots,H\}:
 \sum_{t=1}^{r}\alpha_t^{(H)}
-\ge1-\varepsilon\right\},\qquad 0\le\varepsilon<1.
-}
+\ge1-\varepsilon\right\},\\
+&\hspace{1em}0\le\varepsilon<1.
+\end{aligned}}
 \end{equation}
 شاخص نخست، میانگین وزن‌دار عمق مشاهده
 و شاخص دوم، کمترین عمق لازم برای پوشش
@@ -1217,11 +1216,11 @@ $\operatorname{QueryVertical}$ با همان سقف $\Delta$،
 $\operatorname{FirstState}$ و
 $\operatorname{Advance}$ به‌ترتیب
 وزن گام‌ها، توزیع آغاز و انتشار یک گام
-را فراهم می‌کنند. روندهای
-$\operatorname{ExactWalkExpectation}$،
-$\operatorname{PrecomputeLabels}$ و
-$\operatorname{QueryExactWalkExpectation}$ این اجزا
-را برای آموزش و استنتاج ترکیب می‌کنند.
+را فراهم می‌کنند. در آموزش، روند
+$\operatorname{ExactWalkExpectation}$ و در استنتاج،
+روندهای $\operatorname{PrecomputeLabels}$ و
+$\operatorname{QueryExactWalkExpectation}$
+این اجزا را ترکیب می‌کنند.
 شکل عملیاتی این تقسیم‌بندی با
 روابط~\eqref{cmp:eq:ch3-sparse-vertical-transition}،
 \eqref{cmp:eq:ch3-matrix-forward-recursion}
@@ -1229,7 +1228,11 @@ $\operatorname{QueryExactWalkExpectation}$ این اجزا
 سازگار است؛ هیچ ماتریس انتقال
 متراکمی در زیرروال‌ها ساخته نمی‌شود.
 در فراخوانی‌ها، $N$ و $\widetilde q$ به‌ترتیب
-مجموعهٔ فهرست‌های همسایگی و احتمال‌های عمودی پایه‌اند؛ به‌طور مشخص $N=\{N_b^{(\Delta)}(i)\}_{b\in A_D,\,X_i\in D_b}$ و $\widetilde q$ مجموعهٔ سطرهای احتمال متناظر است. در تمام روندها، $H$ از طول بردار ضرایب آماده تعیین می‌شود. ضرایب نامنفی با مجموع واحد و ترتیب حالت‌ها در همهٔ ورودی‌ها سازگارند. نگاشت‌های تنک فقط درایه‌های ناصفر را نگه می‌دارند و دسترسی به کلید ناموجود مقدار صفر می‌دهد.
+مجموعهٔ فهرست‌های همسایگی و احتمال‌های عمودی پایه‌اند. به‌طور مشخص،
+\[
+N=\{N_b^{(\Delta)}(i)\}_{b\in A_D,\,X_i\in D_b}
+\]
+و $\widetilde q$ مجموعهٔ سطرهای احتمال متناظر است. در تمام روندها، $H$ از طول بردار ضرایب آماده تعیین می‌شود. ضرایب نامنفی با مجموع واحد و ترتیب حالت‌ها در همهٔ ورودی‌ها سازگارند. نگاشت‌های تنک فقط درایه‌های ناصفر را نگه می‌دارند و دسترسی به کلید ناموجود مقدار صفر می‌دهد.
 بردار $\boldsymbol\alpha^{(H)}$ معرفی‌شده پس از رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha}
 برای هر انتخاب ثابت $H,\beta,\lambda$ تنها یک‌بار
 با زیرروال $\operatorname{CappedWeights}$ ساخته
@@ -1494,11 +1497,10 @@ $\mathcal Q_\star\gets\varnothing$
 رابطه~\eqref{cmp:eq:ch3-block-first-step}
 از سطر $\bot$ سیاست و احتمال
 عمودی پایه ساخته می‌شود. برای
-نمونهٔ جدید، فهرست‌ها و احتمال‌های عمودی
-از زیرروال $\operatorname{QueryVertical}$
-دریافت و مطابق
+نمونهٔ جدید، زیرروال $\operatorname{QueryVertical}$
+فهرست‌ها و احتمال‌های عمودی را فراهم می‌کند تا مطابق
 رابطه~\eqref{cmp:eq:ch3-query-first-state}
-با سیاست آغاز ترکیب می‌شوند؛ در نسخهٔ تنک
+با سیاست آغاز ترکیب شوند؛ در نسخهٔ تنک
 از احتمال‌های رابطه~\eqref{cmp:eq:ch3-query-sparse-vertical}
 استفاده می‌شود. الگوریتم
 \ref{cmp:alg:ch3-first-state}
