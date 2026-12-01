@@ -1405,10 +1405,20 @@ m_{c,r}^{(\mathrm{JS})}(P)
 اما در تصویر واقعی سیمپلکس حتی هیچ نقطهٔ داخلی
 این کمان میان تصاویر دو توزیع متمایز قرار ندارد.
 در نتیجه، تحدب ژئودزیکی نسبت به سطح کرهٔ محیط
-به تصویر سیمپلکس منتقل نمی‌شود. این حکم دربارهٔ
-ژئودزیک‌های کروی است، نه مسیرهای ذاتی تصویر
-سیمپلکس (بخش~\ref{app:geometry-js-spherical-decision}
-از پیوست). شکل~\ref{cmp:fig:ch3-js-geodesic-simplex}
+به تصویر سیمپلکس منتقل نمی‌شود (بخش~
+\ref{app:geometry-js-spherical-decision} از پیوست).
+بااین‌حال، از محدب بودن سیمپلکس و پیوستگی نگاشت
+$\Phi$ نتیجه می‌شود که برای هر دو توزیع $P,Q$،
+مسیر
+\[
+\Phi((1-\lambda)P+\lambda Q),
+\qquad 0\leq\lambda\leq1,
+\]
+پیوسته است و به‌طور کامل در تصویر سیمپلکس روی سطح
+کره قرار دارد. البته تعلق تمام نقاط این مسیر به
+ناحیهٔ تصمیم یک طبقه، حتی اگر دو نقطهٔ انتهایی
+متعلق به آن ناحیه باشند، از این استدلال نتیجه
+نمی‌شود. شکل~\ref{cmp:fig:ch3-js-geodesic-simplex}
 این تمایز را به‌صورت شماتیک نشان می‌دهد.
 
 \begin{figure}[!htbp]
@@ -1419,7 +1429,7 @@ m_{c,r}^{(\mathrm{JS})}(P)
 \begin{tikzpicture}[x=1cm,y=1cm]
 % Orthographic projection along (1,1,1)/sqrt(3).
 % Both solid paths consist of projected unit-sphere points.
-% The orange path illustrates a possible surface path, not an actual Phi image.
+% The orange path schematically illustrates the continuous image of a simplex segment.
 \draw[black!45,line width=0.65pt] (0,0) circle (3.25);
 \draw[black!20,densely dashed] (0,0) ellipse [x radius=3.25,y radius=0.95];
 \draw[black!16,rotate=28] (0,0) ellipse [x radius=0.95,y radius=3.25];
@@ -1451,11 +1461,14 @@ m_{c,r}^{(\mathrm{JS})}(P)
 \end{LTR}
 \caption{نمای سه‌بعدی شماتیک از تمایز فضای محیط،
 بخش نامنفی سطح کره و تصویر سیمپلکس.
-پاره‌خط خط‌چین درون حجم کره و هر دو مسیر پیوسته
-روی سطح کره قرار دارند. مسیر نارنجی فقط نمایشی
-شماتیک از یک مسیر در تصویر سیمپلکس است، نه تصویر
-دقیق نگاشت. هیچ نقطهٔ داخلی ژئودزیک کروی میان
-تصاویر دو توزیع متمایز در تصویر سیمپلکس قرار ندارد.}
+پاره‌خط خط‌چین، به‌جز دو نقطهٔ انتهایی، درون حجم
+کره و هر دو مسیر پیوسته روی سطح کره قرار دارند.
+مسیر نارنجی نمایش شماتیک مسیر پیوستهٔ
+$\Phi((1-\lambda)P+\lambda Q)$ برای
+$0\leq\lambda\leq1$ است؛ وجود این مسیر تضمین‌شده
+است، اما شکل ترسیم‌شده هندسهٔ دقیق آن را نشان نمی‌دهد.
+هیچ نقطهٔ داخلی ژئودزیک کروی میان تصاویر دو توزیع
+متمایز در تصویر سیمپلکس قرار ندارد.}
 \label{cmp:fig:ch3-js-geodesic-simplex}
 \end{figure}
 
