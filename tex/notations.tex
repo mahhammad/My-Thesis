@@ -20,7 +20,7 @@
 \newcommand{\notationrowsec}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\elseبخش~\ref{#3}\fi\\ \hline}
 \newcommand{\notationrowpage}[3]{\(\displaystyle #1\) & #2 & \if\relax\detokenize{#3}\relax\elseص.~\pageref{#3}\fi\\ \hline}
 \newcommand{\notationgroup}[1]{\multicolumn{3}{|r|}{\textbf{#1}}\\ \hline}
-\begin{longtable}{|>{\centering\arraybackslash}p{.21\linewidth}|p{.52\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
+\begin{longtable}{|>{\centering\arraybackslash}p{.21\linewidth}|>{\raggedleft\arraybackslash}p{.52\linewidth}|>{\centering\arraybackslash}p{.16\linewidth}|}
 \hline
 \textbf{نماد} & \textbf{توضیح} & \textbf{مرجع معرفی}\\ \hline
 \endfirsthead
@@ -72,7 +72,7 @@
 \notationrowpage{\Theta}{پارامترهای قابل‌آموزش توابع تولید امتیاز}{cmp:par:ch3-parametric-families}
 \notationrow{F_{c,a,b},\ F_{c,b}}{توابع امتیاز میانی و آغاز در عضو طبقهٔ $c$؛ در خانوادهٔ مشترک بدون اندیس $c$}{cmp:eq:ch3-parametric-score-matrix}
 \notationrow{z_{c,a,b}(X_i;\Theta)}{امتیاز خام انتخاب ویژگی $b$ پس از $a$ در عضو طبقهٔ $c$؛ $a=\bot$ برای آغاز و $i=\star$ برای نمونهٔ جدید}{cmp:eq:ch3-parametric-feature-score}
-\notationrowpage{Z(X_i;\Theta),\ Z^{(c)}(X_i;\Theta)}{ماتریس‌های موضعی امتیازهای عددی نمونهٔ جاری در خانوادهٔ مشترک و تحت عضو طبقهٔ $c$}{cmp:eq:ch3-parametric-start-score}
+\notationrowpage{\begin{gathered}Z(X_i;\Theta),\\ Z^{(c)}(X_i;\Theta)\end{gathered}}{ماتریس‌های موضعی امتیازهای عددی نمونهٔ جاری در خانوادهٔ مشترک و تحت عضو طبقهٔ $c$}{cmp:eq:ch3-parametric-start-score}
 \notationrow{\pi,\ \pi^{(c)}}{سیاست مشترک و عضو طبقهٔ $c$ از خانوادهٔ طبقه‌محور}{cmp:eq:ch3-fixed-policy-softmax}
 \notationrowpage{\widetilde\Pi_i^{(s)}}{ماتریس احتمال انتخاب ویژگی نمونهٔ جاری تحت سیاست برگزیدهٔ مبدأ؛ شامل سطر آغاز و سطرهای صفر ناموجود}{cmp:par:ch3-policy-probability-matrix}
 % Reviewed: Sections 3.2.2 and 3.2.3.
@@ -191,7 +191,7 @@
 % Reviewed: Section 3.4.5 (N20/N21/A59).
 \notationgroup{بردار احتمال تخمینی و مقیاس حاشیه‌ها}
 \notationrow{\boldsymbol\gamma^{(\psi)}(P)}{بردار حاشیه‌های تعلق بازنمایی ثابت به تمام طبقه‌ها}{cmp:eq:ch3-fixed-margin-vector}
-\notationrow{\widehat p_c^{(\psi,\tau_\psi)}(P),\ \widehat{\boldsymbol p}^{(\psi,\tau_\psi)}(P)}{احتمال و بردار احتمال تخمینی بازنمایی ثابت با دمای مثبت سنجه}{cmp:eq:ch3-fixed-margin-softmax}
+\notationrow{\begin{gathered}\widehat p_c^{(\psi,\tau_\psi)}(P),\\ \widehat{\boldsymbol p}^{(\psi,\tau_\psi)}(P)\end{gathered}}{احتمال و بردار احتمال تخمینی بازنمایی ثابت با دمای مثبت سنجه}{cmp:eq:ch3-fixed-margin-softmax}
 \notationrow{\gamma_{i,c}^{(\psi)},\ \boldsymbol\gamma_i^{(\psi)}}{حاشیهٔ تعلق نمونه به طبقهٔ $c$ و بردار همهٔ حاشیه‌ها؛ برای نمونهٔ جدید $i=\star$، حاشیه مطابق خانوادهٔ سیاست محاسبه می‌شود}{cmp:eq:ch3-all-class-margin-vector}
 \notationrow{\widehat p_{i,c}^{(\psi)},\ \widehat{\boldsymbol p}_i^{(\psi)}}{احتمال و بردار احتمال تخمینی نمونه با دمای یک}{cmp:eq:ch3-margin-softmax-unit}
 \notationrow{\widehat p_{i,c}^{(\psi,\tau_\psi)},\ \widehat{\boldsymbol p}_i^{(\psi,\tau_\psi)}}{احتمال تخمینی طبقه و بردار احتمال تخمینی مبتنی بر حاشیه برای نمونهٔ آموزشی یا جدید؛ در حالت دوم $i=\star$}{cmp:eq:ch3-margin-softmax}
@@ -255,7 +255,7 @@
 \notationrow{w_i,\ \widetilde{\mathcal V}_c(w)}{وزن سهم نمونهٔ $X_i$ در تشکیل مرکز طبقه و مرکز وزن‌دار حاصل از بردار وزن‌های $w$}{cmp:eq:ch3-outlier-weighted-center}
 \notationrow{D_{c,\sigma}^{[:r]}}{مجموعهٔ نخستین $r$ نمونهٔ طبقهٔ $c$ در ترتیب شناسه‌ها با نگاشت $\sigma$؛ وابستگی ترتیب به سنجه و قرارداد رتبه‌بندی ضمنی است}{cmp:eq:ch3-quantile-order}
 \notationrow{n_{c,\alpha},\ \widehat F_{c,\psi}(R_{\mathrm{cut}})}{شمار اعضای متناظر با سطح پوشش و تابع پوشش تجربی حول مرکز ثابت در آستانهٔ ناهمانندی $R_{\mathrm{cut}}$؛ شکل بدون شناسهٔ سنجه برای KL}{cmp:eq:ch3-outlier-quantile-coverage}
-\notationrow{\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{model})},\ R_{c,\alpha}^{(\psi,\mathrm{model})}}{الگوی کلی مرکز و شعاع پوشش چندکی با سنجهٔ $\psi$؛ مدل محاسبه در متن از میان $\mathrm{model}\in\{\mathrm{fix},\mathrm{rec},\mathrm{free}\}$ انتخاب می‌شود: مرکز ثابت، بازبرآوردشده یا آزاد}{cmp:eq:ch3-recursive-quantile-coverage}
+\notationrow{\begin{gathered}\mathcal V_{c,n_{c,\alpha}}^{(\psi,\mathrm{model})},\\ R_{c,\alpha}^{(\psi,\mathrm{model})}\end{gathered}}{الگوی کلی مرکز و شعاع پوشش چندکی با سنجهٔ $\psi$؛ مدل محاسبه در متن از میان $\mathrm{model}\in\{\mathrm{fix},\mathrm{rec},\mathrm{free}\}$ انتخاب می‌شود: مرکز ثابت، بازبرآوردشده یا آزاد}{cmp:eq:ch3-recursive-quantile-coverage}
 \notationrow{S(z,r),\ \mathbb B(z,r)}{کره و توپ بستهٔ هیلبرتی با مرکز $z$ و شعاع $r$}{cmp:eq:ch3-hilbert-sphere-ball}
 \notationrow{D_{S(z,r)},\ D_{\mathbb B(z,r)}}{نمونه‌های دارای تصویر بازنمایی روی کره یا در توپ؛ زیرنویس اضافی $c$ محدودیت به طبقهٔ $c$ را نشان می‌دهد}{cmp:eq:ch3-geometry-sample-subsets}
 \notationrow{\mathcal B_{c,\alpha}^{(\mathrm{KL})}}{ناحیهٔ کمینهٔ پوشانندهٔ KL در سیمپلکس با سطح پوشش $\alpha$}{cmp:eq:ch3-kl-enclosing-set}
