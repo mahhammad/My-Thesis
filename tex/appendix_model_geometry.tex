@@ -1819,31 +1819,38 @@ $x$ در یکی از مؤلفه‌های متفاوت روی مجموعه‌ای
 \label{app:ch3-js-error-proof}
 خواص متریک جذر جنسن--شنون و نمایش هیلبرتی آن در پیوست~\ref{app:probability-dissimilarity} اثبات شده‌اند. در این بخش از خاصیت متریک‌بودن برای اثبات کران خطای قاعدهٔ نزدیک‌ترین مرکز استفاده می‌کنیم.
 
-یک طبقه واقعی $c$ با $\delta_c>0$ در رابطه~\eqref{cmp:eq:ch3-js-center-separation} را در نظر می‌گیریم. طبق نامساوی مثلثی، برای هر رقیب $r\ne c$:
+در این استدلال، بازنمایی هر نمونه در مقایسه با تمام مراکز ثابت است. یک طبقهٔ واقعی $c$ با جدایی مثبت $\delta_{c,\sqrt{\mathrm{JS}}}>0$ مطابق رابطه~\eqref{cmp:eq:ch3-nearest-center-separation} را در نظر می‌گیریم. طبق نامساوی مثلثی، برای هر رقیب $r\ne c$:
 \[
 \begin{aligned}
 d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_r)
 &\ge d_{\sqrt{\mathrm{JS}}}(\mathcal V_c,\mathcal V_r)
 -d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\\
-&\ge\delta_c-d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c).
+&\ge\delta_{c,\sqrt{\mathrm{JS}}}-d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c).
 \end{aligned}
 \]
-پس اگر $d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)<\delta_c/2$ باشد، فاصله نمونه از مرکز واقعی از فاصله تمام مراکز رقیب کمتر است و طبقه‌بندی درست خواهد بود. بنابراین برای شاخص خطا می‌توان نوشت:
+پس اگر $d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)<\delta_{c,\sqrt{\mathrm{JS}}}/2$ باشد، فاصله نمونه از مرکز واقعی از فاصله تمام مراکز رقیب کمتر است و طبقه‌بندی درست خواهد بود. بنابراین برای شاخص خطا می‌توان نوشت:
 \begin{equation}\label{eq:app-ch3-js-error-indicator}
 \mathbf1_{\{\widehat y_i\ne c\}}
-\le\mathbf1_{\{d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\ge\delta_c/2\}}
+\le\mathbf1_{\{d_{\sqrt{\mathrm{JS}}}(\mathscr Y_i,\mathcal V_c)\ge\delta_{c,\sqrt{\mathrm{JS}}}/2\}}
 \le\frac{4\,d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)}
-{\delta_c^2}.
+{\delta_{c,\sqrt{\mathrm{JS}}}^2}.
 \end{equation}
-میانگین‌گیری روی نمونه‌های طبقه $c$ و استفاده از کران بدیهی یک، نامساوی اول رابطه~\eqref{cmp:eq:ch3-js-class-error-bound} را نتیجه می‌دهد. همچنین از تعریف شباهت:
+میانگین‌گیری روی نمونه‌های طبقهٔ $c$ و استفاده از کران بدیهی یک، کران زیر را برای سهم خطا در آن طبقه نتیجه می‌دهد:
+\[
+\frac{1}{|\mathcal C_c|}
+\sum_{i\in\mathcal C_c}\mathbf1_{\{\widehat y_i\ne c\}}
+\leq\min\left\{1,
+\frac{4R_{c,\mathrm{JS}}}{\delta_{c,\sqrt{\mathrm{JS}}}^{\,2}}\right\}.
+\]
+همچنین از تعریف شباهت:
 \[
 d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
 =\log2\,[1-s(\mathscr Y_i,\mathcal V_c)]
 \]
 و
 \[
-\delta_c^2
+\delta_{c,\sqrt{\mathrm{JS}}}^2
 =\min_{r\ne c}d_{\mathrm{JS}}(\mathcal V_c,\mathcal V_r)
 =\log2\,[1-\max_{r\ne c}s(\mathcal V_c,\mathcal V_r)].
 \]
-با ساده‌سازی عامل $\log2$، صورت دوم همان کران حاصل می‌شود. این استدلال کاملاً به قاعده نزدیک‌ترین مرکز و متریک‌بودن جذر JSD مربوط است؛ هیچ استفاده‌ای از NLL یا نرمال‌سازی با بیشینهٔ هموار ندارد. این کران برای توزیع تجربی نمونه‌های طبقه معتبر است و تضمین تعمیم‌پذیری روی نمونه‌های جدید نیست.
+با جایگذاری این دو رابطه، عامل $\log2$ در صورت و مخرج کران ساده می‌شود. این استدلال کاملاً به قاعده نزدیک‌ترین مرکز و متریک‌بودن جذر JSD مربوط است؛ هیچ استفاده‌ای از NLL یا نرمال‌سازی با بیشینهٔ هموار ندارد. این کران برای توزیع تجربی نمونه‌های طبقه معتبر است و تضمین تعمیم‌پذیری روی نمونه‌های جدید نیست.
