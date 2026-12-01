@@ -1141,11 +1141,11 @@ h_{c,r}^{(\mathrm{KL})}(\mathcal V_c)=
 استفاده می‌کنیم و سه مجموعهٔ زیر را در نظر می‌گیریم:
 \[
 \begin{aligned}
-S_0&=\operatorname{supp}(\mathcal V_c)
+\mathcal U_0&=\operatorname{supp}(\mathcal V_c)
 \cap\operatorname{supp}(\mathcal V_r),\\
-S_+&=\operatorname{supp}(\mathcal V_c)
+\mathcal U_+&=\operatorname{supp}(\mathcal V_c)
 \setminus\operatorname{supp}(\mathcal V_r),\\
-S_-&=\operatorname{supp}(\mathcal V_r)
+\mathcal U_-&=\operatorname{supp}(\mathcal V_r)
 \setminus\operatorname{supp}(\mathcal V_c).
 \end{aligned}
 \]
@@ -1160,15 +1160,15 @@ h_{c,r}^{(\mathrm{KL})}(P)
 =\lim_{\eta\to0^+}h_{c,r}^{(\mathrm{KL},\eta)}(P)
 =\begin{cases}
 \displaystyle
-\frac{\sum_{u\in S_0}P(u)
+\frac{\sum_{u\in \mathcal U_0}P(u)
 \log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}}
-{\sqrt{\sum_{u\in S_0}
+{\sqrt{\sum_{u\in \mathcal U_0}
 \left(\log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}\right)^2}},
-& S_+=S_-=\varnothing,\\[12pt]
+& \mathcal U_+=\mathcal U_-=\varnothing,\\[12pt]
 \displaystyle
-\frac{\sum_{u\in S_+}P(u)-\sum_{u\in S_-}P(u)}
-{\sqrt{|S_+|+|S_-|}},
-& S_+\cup S_-\ne\varnothing.
+\frac{\sum_{u\in \mathcal U_+}P(u)-\sum_{u\in \mathcal U_-}P(u)}
+{\sqrt{|\mathcal U_+|+|\mathcal U_-|}},
+& \mathcal U_+\cup \mathcal U_-\ne\varnothing.
 \end{cases}
 \end{equation}
 اثبات رابطه در بخش~\ref{app:geometry-kl-smoothed-distance}
