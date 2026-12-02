@@ -59,6 +59,85 @@
 \end{equation}
 این پوش محدب فضای دقیق دست‌یافتنی نمونه در قرارداد بسته است که در آن احتمال صفر نیز مجاز است. در قرارداد اصلی، با امتیازهای متناهی و احتمال‌های اکیداً مثبت، تنها درون نسبی آن دست‌یافتنی است. بنابراین سیاست میانی مجموعهٔ نقاط قابل انتخاب را شکل می‌دهد و سیاست آغاز یک نقطه از آن مجموعه را برمی‌گزیند.
 
+برای تصریح وابستگی این چندوجهی به سیاست میانی، در شکل~\ref{cmp:fig:ch3-geometry-sample-union} آن را با $\mathcal P_s(\pi_{\mathrm{mid}})$ نشان می‌دهیم. با تغییر سیاست میانی، فضای کلی بازنمایی‌های دست‌یافتنی در قرارداد بسته از اجتماع این چندوجهی‌ها حاصل می‌شود و لزوماً محدب نیست. در قرارداد اصلی، به‌جای هر چندوجهی، درون نسبی آن در اجتماع منظور می‌شود.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\tikzset{
+  initial/.style={draw=teal!80!black,fill=teal!18,line width=.9pt},
+  intermediate/.style={draw=teal!75!black,densely dashed,line width=.45pt},
+  attainable/.style={draw=teal!80!black,fill=teal!8,line width=.8pt},
+  simplex/.style={draw=black!65,line width=.7pt}
+}
+\def\imcsimplex{(0,0)--(8,0)--(4,7)--cycle}
+\def\imcpoly{(1.75,1.55)--(2.65,2.5)--(3.7,1.35)--(2.4,.75)--cycle}
+
+% Left: nonconvex union (ج).
+\begin{scope}
+  \draw[simplex] \imcsimplex;
+  \draw[attainable]
+    (1.75,1.55)--(2.65,2.5)--(3.6041667,2.5)--
+    (3,3.95)--(3.9,4.9)--(4.95,3.75)--
+    (5.95,1.35)--(4.65,.75)--(2.4,.75)--cycle;
+  \foreach \u in {.56,1.125,1.6875,2.25}{
+    \begin{scope}[shift={(\u,0)}]
+      \draw[intermediate] \imcpoly;
+    \end{scope}
+  }
+  \foreach \u/\v in {2/.6,1.75/1.2,1.5/1.8,1.25/2.4}{
+    \begin{scope}[shift={(\u,\v)}]
+      \draw[intermediate] \imcpoly;
+    \end{scope}
+  }
+  \draw[initial] \imcpoly;
+  \foreach \u/\v in {1.75/1.55,2.65/2.5,3.7/1.35,2.4/.75}
+    \fill[teal!80!black] (\u,\v) circle (1.4pt);
+  \node[above] at (4,7) {$\Delta_3$};
+  \node[below] at (4,-.08) {\rl{(ج) اجتماع نامحدب}};
+  \node[below] at (4,-.85) {$\bigcup_{\pi_{\mathrm{mid}}}\mathcal P_s(\pi_{\mathrm{mid}})$};
+\end{scope}
+
+% Middle: convex union (ب).
+\begin{scope}[xshift=4.4cm]
+  \draw[simplex] \imcsimplex;
+  \draw[attainable]
+    (1.75,1.55)--(2.65,2.5)--(4.9,2.5)--
+    (5.95,1.35)--(4.65,.75)--(2.4,.75)--cycle;
+  \foreach \u in {.45,.9,1.35,1.8,2.25}{
+    \begin{scope}[shift={(\u,0)}]
+      \draw[intermediate] \imcpoly;
+    \end{scope}
+  }
+  \draw[initial] \imcpoly;
+  \foreach \u/\v in {1.75/1.55,2.65/2.5,3.7/1.35,2.4/.75}
+    \fill[teal!80!black] (\u,\v) circle (1.4pt);
+  \node[above] at (4,7) {$\Delta_3$};
+  \node[below] at (4,-.08) {\rl{(ب) اجتماع محدب}};
+  \node[below] at (4,-.85) {$\bigcup_{\pi_{\mathrm{mid}}}\mathcal P_s(\pi_{\mathrm{mid}})$};
+\end{scope}
+
+% Right: fixed intermediate policy (الف).
+\begin{scope}[xshift=8.8cm]
+  \draw[simplex] \imcsimplex;
+  \draw[initial] \imcpoly;
+  \foreach \u/\v in {1.75/1.55,2.65/2.5,3.7/1.35,2.4/.75}
+    \fill[teal!80!black] (\u,\v) circle (1.4pt);
+  \fill[orange!80!black] (2.6,1.5) circle (1.7pt);
+  \node[anchor=west,font=\small] at (2.77,1.5) {$\mathscr Y_s$};
+  \node[above] at (4,7) {$\Delta_3$};
+  \node[below] at (4,-.08) {\rl{(الف) سیاست میانی ثابت}};
+  \node[below] at (4,-.85) {$\mathcal P_s(\pi_{\mathrm{mid}})$};
+\end{scope}
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک فضای بازنمایی‌های دست‌یافتنی نمونه در قرارداد بسته: (الف) با سیاست میانی ثابت؛ (ب) اجتماع محدب و (ج) اجتماع نامحدب چندوجهی‌های متناظر با سیاست‌های میانی متغیر. چهارضلعی پررنگ در هر سه پنل یکسان است و خط‌چین‌ها چندوجهی‌های متناظر با نمونه‌هایی از سیاست‌های میانی دیگر را نشان می‌دهند. پنل‌ها صرفاً نمایش مفهومی‌اند و از محاسبهٔ مدل به دست نیامده‌اند.}
+\label{cmp:fig:ch3-geometry-sample-union}
+\end{figure}
+
 از آنجا که مرکز هر طبقه $\mathcal V_c=|D_c|^{-1}\sum_{X_s\in D_c}\mathscr Y_s$ میانگین بازنمایی اعضای آن است و سیاست آغاز نمونه‌های مختلف در خانوادهٔ گره‌محور مستقل است، فضای مراکز دست‌یافتنی طبقهٔ $c$، با سیاست میانی ثابت، در قرارداد بسته برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-center-minkowski}
 \boxed{\mathcal P_c^{\mathrm{ctr}}=\frac{1}{|D_c|}\bigoplus_{X_s\in D_c}\mathcal P_s,}
