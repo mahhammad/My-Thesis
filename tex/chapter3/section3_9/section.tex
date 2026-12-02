@@ -139,11 +139,42 @@
 
 در افق عمومی متناهی $H$، نگاشت احتمال‌های مؤثر سیاست میانی به هندسهٔ پایه، چندجمله‌ای با درجهٔ حداکثر $H-1$ است. محدب‌بودن فضای دست‌یافتنی در افق دو لزوماً به افق‌های بزرگ‌تر تعمیم نمی‌یابد.
 
-در هر افق، سهم مشاهدهٔ نخست نیز محدودیتی مستقیم ایجاد می‌کند:
+در هر افق، سهم مشاهدهٔ نخست نیز محدودیتی مستقیم بر هندسهٔ پایه ایجاد می‌کند. با جدا کردن جملهٔ نخست از مجموع رابطهٔ~\eqref{cmp:eq:ch3-label-propagation-matrix}، داریم
+\begin{equation*}
+\begin{aligned}
+B^{(H)}
+&=\sum_{t=1}^{H}\alpha_t^{(H)}P_{\mathcal S}^{t-1}\mathsf M^{(Y)}\\
+&=\alpha_1^{(H)}\mathsf M^{(Y)}
++\sum_{t=2}^{H}\alpha_t^{(H)}P_{\mathcal S}^{t-1}\mathsf M^{(Y)}.
+\end{aligned}
+\end{equation*}
+از آنجا که $[\mathsf M^{(Y)}]_{(i,a),y_i}=1$ و تمام جمله‌های مجموع نامنفی‌اند، نتیجه می‌شود
+\begin{equation*}
+\begin{aligned}
+[B^{(H)}]_{(i,a),y_i}
+&=\alpha_1^{(H)}
++\sum_{t=2}^{H}\alpha_t^{(H)}
+[P_{\mathcal S}^{t-1}\mathsf M^{(Y)}]_{(i,a),y_i}\\
+&\ge\alpha_1^{(H)}.
+\end{aligned}
+\end{equation*}
+از سوی دیگر، طبق رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha} و با توجه به اینکه $\mathcal N_1(\lambda)=1$، داریم
+\begin{equation*}
+\begin{aligned}
+\alpha_1^{(H)}(\beta,\lambda)
+&=\sum_{\ell=1}^{H}
+\frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\\
+&=p_1^{(H)}+\sum_{\ell=2}^{H}
+\frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\\
+&\ge p_1^{(H)}\ge\beta.
+\end{aligned}
+\end{equation*}
+نامساوی آخر از رابطهٔ~\eqref{cmp:eq:ch3-capped-length} حاصل می‌شود: برای $H>1$، $p_1^{(H)}=\beta$ و برای $H=1$، $p_1^{(1)}=1$. همین استدلال برای $B_s^{(H)}$ نیز برقرار است. بنابراین
 \begin{equation}\label{cmp:eq:ch3-geometry-base-own-label-bound}
-[B^{(H)}]_{(i,a),y_i}\ge\alpha_1^{(H)}\ge\beta,
-\qquad
-[B_s^{(H)}]_{(i,a),y_i}\ge\alpha_1^{(H)}.
+\begin{aligned}
+[B^{(H)}]_{(i,a),y_i}&\ge\alpha_1^{(H)}\ge\beta,\\
+[B_s^{(H)}]_{(i,a),y_i}&\ge\alpha_1^{(H)}.
+\end{aligned}
 \end{equation}
-زیرا نخستین مشاهده همواره برچسب همان رأس را دارد، سهم سایر مشاهدات نامنفی است و وزن مشاهدهٔ نخست طبق رابطهٔ وزن‌دهی گشت دست‌کم $\beta$ است. بنابراین حتی با آزادی کامل در انتخاب احتمال‌های سیاست، هندسهٔ پایه محدود است. تحلیل دقیق افق‌های مختلف و شرایط یکتایی در بخش~\ref{app:geometry-policy-base} پیوست هندسه آمده است.
+در نتیجه، حتی با آزادی کامل در انتخاب احتمال‌های سیاست، هندسهٔ پایه محدود است. تحلیل دقیق افق‌های مختلف و شرایط یکتایی در بخش~\ref{app:geometry-policy-base} پیوست هندسه آمده است.
 
