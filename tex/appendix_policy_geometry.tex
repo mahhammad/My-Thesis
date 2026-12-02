@@ -447,9 +447,9 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 \begin{align*}
 &\alpha\left(1-\sum_s\sum_{r\ne y_s}w_{s,r}\right)
 +\sum_c |D_c|\mathcal V_c^{\mathrm{ref}}{\mu_c^{\mathrm{ctr}}}^\top\\
-&\qquad+\sum_s \boldsymbol\pi_{s,\bot}(Q_sw_s^\top-\mathsf U_s{\mu_{y_s}^{\mathrm{ctr}}}^\top).
+&\qquad+\sum_s \boldsymbol\pi_{s,\bot}(Q_sw_s^\top-\mathscr Y_{s\mid\bot}{\mu_{y_s}^{\mathrm{ctr}}}^\top).
 \end{align*}
-چون $\alpha$ آزاد است، متناهی بودن سوپریمم مستلزم مجموع واحد وزن‌های حاشیه است. بیشینهٔ جملهٔ مربوط به هر $\boldsymbol\pi_{s,\bot}$ روی سیمپلکس آن در یک رأس حاصل می‌شود. با دوگانگی قوی و وجود جواب مجاز اولیه با بهینهٔ متناهی، کمینهٔ عبارت دوگان برابر بهینهٔ اولیه است. بردارهای $\mu_c^{\mathrm{ctr}}$ الزاماً یکتا نیستند: افزودن یک مضرب از بردار همه‌یک به هر $\mu_c^{\mathrm{ctr}}$، مقدار هدف دوگان را تغییر نمی‌دهد، زیرا سطرهای $\mathsf U_s$ و مراکز نرمال‌اند. می‌توان در پیاده‌سازی یکی از مؤلفه‌های قید مرکز هر طبقه را حذف کرد و ضریب متناظر را صفر گرفت.
+چون $\alpha$ آزاد است، متناهی بودن سوپریمم مستلزم مجموع واحد وزن‌های حاشیه است. بیشینهٔ جملهٔ مربوط به هر $\boldsymbol\pi_{s,\bot}$ روی سیمپلکس آن در یک رأس حاصل می‌شود. با دوگانگی قوی و وجود جواب مجاز اولیه با بهینهٔ متناهی، کمینهٔ عبارت دوگان برابر بهینهٔ اولیه است. بردارهای $\mu_c^{\mathrm{ctr}}$ الزاماً یکتا نیستند: افزودن یک مضرب از بردار همه‌یک به هر $\mu_c^{\mathrm{ctr}}$، مقدار هدف دوگان را تغییر نمی‌دهد، زیرا سطرهای $\mathscr Y_{s\mid\bot}$ و مراکز نرمال‌اند. می‌توان در پیاده‌سازی یکی از مؤلفه‌های قید مرکز هر طبقه را حذف کرد و ضریب متناظر را صفر گرفت.
 
 در خانوادهٔ ثابت، بردار $\boldsymbol\pi_{s,\bot}$ در هر گروه $G\in\mathcal G$ مشترک است. بنابراین ابتدا عبارت‌های خطی در این بردار را برای تمام نمونه‌های گروه جمع می‌کنیم و سپس روی سیمپلکس مشترک بیشینه می‌گیریم. این کار دقیقاً جملهٔ جایگزین رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term} را می‌دهد. بقیهٔ دوگان بدون تغییر باقی می‌ماند.
 
@@ -480,11 +480,11 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 \end{equation}
 برای خانوادهٔ طبقه‌محور، در گشت آموزشی از عضو متناظر با طبقهٔ واقعی مبدأ استفاده می‌شود؛ در صورت استقلال بلوک‌های پارامترهای طبقه‌ها، تحلیل به هر بلوک نیز اعمال می‌شود. در صورت اشتراک پارامتر میان طبقه‌ها، همهٔ بلوک‌های بازنمایی و مراکز باید هم‌زمان بررسی شوند.
 
-با ثابت بودن سیاست میانی، نقاط $u_{s,b}^{(H)}$ در رابطه~\eqref{cmp:eq:ch3-geometry-initial-feature-points} ثابت‌اند. اگر سطرهای ماتریس $\mathsf U_s\in\mathbb R^{d_s\times K}$ را به‌ترتیب ویژگی‌های موجود، همین نقاط قرار دهیم و $\boldsymbol\pi_{s,\bot}$ را بردار سطری احتمال‌های آغاز بگیریم، مطابق رابطه~\eqref{cmp:eq:ch3-geometry-origin-representation} داریم:
+با ثابت بودن سیاست میانی، نقاط $\mathscr Y_{s\mid b}$ در رابطه~\eqref{cmp:eq:ch3-geometry-initial-feature-points} ثابت‌اند. اگر سطرهای ماتریس $\mathscr Y_{s\mid\bot}\in\mathbb R^{d_s\times K}$ را به‌ترتیب ویژگی‌های موجود، همین نقاط قرار دهیم و $\boldsymbol\pi_{s,\bot}$ را بردار سطری احتمال‌های آغاز بگیریم، مطابق رابطه~\eqref{cmp:eq:ch3-geometry-origin-representation} داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-representation}
-\mathscr Y_s(\theta_\bot)=\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathsf U_s,
+\mathscr Y_s(\theta_\bot)=\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathscr Y_{s\mid\bot},
 \qquad
-\mathcal V_c(\theta_\bot)=\frac{1}{|D_c|}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathsf U_s.
+\mathcal V_c(\theta_\bot)=\frac{1}{|D_c|}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathscr Y_{s\mid\bot}.
 \end{equation}
 هرچند بازنمایی نسبت به احتمال‌های آغاز خطی است، نگاشت پارامترها به احتمال‌ها عموماً غیرخطی است. به‌ویژه، اشتراک پارامترها و تفاوت مجموعه‌های $A_{X_s}$ مانع از آن می‌شوند که احتمال‌های آغاز نمونه‌ها را مستقل از یکدیگر تغییر دهیم. بنابراین جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، در حالت سیاست میانی ثابت، برای این خانوادهٔ مقید یک کران بیرونی است و لزوماً فضای دقیق مراکز دست‌یافتنی نیست. محدب بودن فضای جواب‌های خانوادهٔ گره‌محور آزاد نیز به خانوادهٔ پارامتری تعمیم داده نمی‌شود.
 
@@ -520,7 +520,7 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 با جایگذاری در مشتق رابطه~\eqref{cmp:eq:ch3-geometry-parametric-start-representation} به دست می‌آید:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-Jsample}
 \boxed{J_{\mathscr Y_s}=\sum_{b\in A_{X_s}}[\boldsymbol\pi_{s,\bot}]_b
-\bigl(u_{s,b}^{(H)}-\mathscr Y_s\bigr)^\top
+\bigl(\mathscr Y_{s\mid b}-\mathscr Y_s\bigr)^\top
 \bigl(\nabla_{\theta_\bot}z_{\bot,b}(X_s;\theta_\bot)\bigr)^\top.}
 \end{equation}
 این ماتریس $K\times|\theta_\bot|$ است. حساسیت بازنمایی به پارامترهای آغاز هم به تفاوت نقاط هندسی ویژگی‌های آغازین و هم به حساسیت توابع امتیاز وابسته است. وابستگی پارامترها میان نمونه‌ها با به‌کارگیری همان ستون‌های پارامتر در ژاکوبین تمام نمونه‌ها حفظ می‌شود.
@@ -648,40 +648,40 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 
 چون همهٔ نمونه‌ها مجموعهٔ یکسانی از ویژگی‌ها دارند، بردار احتمال آغاز $\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d)$ در تمام نمونه‌های طبقهٔ $c$ یکسان است. با ترتیب ثابت ویژگی‌ها، تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-average-U}
-\overline{\mathsf U}_c:=\frac{1}{|D_c|}\sum_{X_s\in D_c}\mathsf U_s,\qquad
-\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c.
+\overline{\mathscr Y}_{c\mid\bot}:=\frac{1}{|D_c|}\sum_{X_s\in D_c}\mathscr Y_{s\mid\bot},\qquad
+\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}.
 \end{equation}
-در خانوادهٔ طبقه‌محور، $\mathsf U_s$ با استفاده از سیاست میانی همان طبقه ساخته می‌شود. برای یک مرکز دست‌یافتنی $\mathcal V_c^{\mathrm{ref}}$، مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ آن برابر است با
+در خانوادهٔ طبقه‌محور، $\mathscr Y_{s\mid\bot}$ با استفاده از سیاست میانی همان طبقه ساخته می‌شود. برای یک مرکز دست‌یافتنی $\mathcal V_c^{\mathrm{ref}}$، مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ آن برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-fiber}
-\{\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d):\boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c=\mathcal V_c^{\mathrm{ref}}\}.
+\{\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d):\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}=\mathcal V_c^{\mathrm{ref}}\}.
 \end{equation}
-این مجموعه محدب است. چون $\overline{\mathsf U}_c\mathbf1_K=\mathbf1_d$، شرط $\delta \boldsymbol\pi_\bot^{(c)}\overline{\mathsf U}_c=0$ نرمال ماندن احتمال‌ها را نیز نتیجه می‌دهد. برای شاهد اکیداً مثبت، حرکت‌های کافی کوچک در تمام جهت‌های پوچ ممکن‌اند؛ بنابراین بعد آفین مجموعهٔ جواب‌ها دقیقاً برابر است با
+این مجموعه محدب است. چون $\overline{\mathscr Y}_{c\mid\bot}\mathbf1_K=\mathbf1_d$، شرط $\delta \boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}=0$ نرمال ماندن احتمال‌ها را نیز نتیجه می‌دهد. برای شاهد اکیداً مثبت، حرکت‌های کافی کوچک در تمام جهت‌های پوچ ممکن‌اند؛ بنابراین بعد آفین مجموعهٔ جواب‌ها دقیقاً برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-dim}
-\boxed{d-\operatorname{rank}(\overline{\mathsf U}_c).}
+\boxed{d-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot}).}
 \end{equation}
-از این رابطه سه نتیجه حاصل می‌شود: اگر $d>K$ باشد، به دلیل $\operatorname{rank}(\overline{\mathsf U}_c)\le K$، چندگانگی احتمال‌های آغاز تضمین می‌شود؛ اگر $d\le K$ باشد، شرط لازم و کافی یکتایی برای هر شاهد اکیداً مثبت، رتبهٔ سطری کامل $\operatorname{rank}(\overline{\mathsf U}_c)=d$ است. در حالت خاص $d=K$ و رتبهٔ کامل، احتمال آغاز یکتا به شکل
+از این رابطه سه نتیجه حاصل می‌شود: اگر $d>K$ باشد، به دلیل $\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})\le K$، چندگانگی احتمال‌های آغاز تضمین می‌شود؛ اگر $d\le K$ باشد، شرط لازم و کافی یکتایی برای هر شاهد اکیداً مثبت، رتبهٔ سطری کامل $\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})=d$ است. در حالت خاص $d=K$ و رتبهٔ کامل، احتمال آغاز یکتا به شکل
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-inverse}
-\boldsymbol\pi_\bot^{(c)}=\mathcal V_c^{\mathrm{ref}}\overline{\mathsf U}_c^{-1}
+\boldsymbol\pi_\bot^{(c)}=\mathcal V_c^{\mathrm{ref}}\overline{\mathscr Y}_{c\mid\bot}^{-1}
 \end{equation}
 به دست می‌آید. این یکتایی سراسری و در فضای احتمال‌هاست، نه در فضای امتیازهای خام. برای هدفی که دست‌یافتنی بودن آن معلوم نیست، باید اعتبار بردار حاصل از وارون‌سازی نیز بررسی شود.
 
-برای حفظ تمام بازنمایی‌های طبقه، ماتریس‌ها را به‌صورت افقی کنار هم قرار می‌دهیم: $\mathsf U_c^{\mathrm{cat}}=[\mathsf U_s]_{X_s\in D_c}\in\mathbb R^{d\times (K|D_c|)}$. شرط حفظ تمام بازنمایی‌ها $\delta \boldsymbol\pi_\bot^{(c)}\mathsf U_c^{\mathrm{cat}}=0$ است و بعد مجموعهٔ احتمال‌های هم‌بازنمایی برابر $d-\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})$ خواهد بود. از آنجا که $\overline{\mathsf U}_c$ ترکیبی خطی از بلوک‌های $\mathsf U_c^{\mathrm{cat}}$ است، اختلاف $\operatorname{rank}(\mathsf U_c^{\mathrm{cat}})-\operatorname{rank}(\overline{\mathsf U}_c)$ دقیقاً بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در این حالت است. بنابراین حتی در صورت چندگانگی سیاست‌های هم‌مرکز، امکان تغییر هندسه به اختلاف این دو رتبه بستگی دارد.
+برای حفظ تمام بازنمایی‌های طبقه، ماتریس‌ها را به‌صورت افقی کنار هم قرار می‌دهیم: $\mathscr Y_{c\mid\bot}^{\mathrm{cat}}=[\mathscr Y_{s\mid\bot}]_{X_s\in D_c}\in\mathbb R^{d\times (K|D_c|)}$. شرط حفظ تمام بازنمایی‌ها $\delta \boldsymbol\pi_\bot^{(c)}\mathscr Y_{c\mid\bot}^{\mathrm{cat}}=0$ است و بعد مجموعهٔ احتمال‌های هم‌بازنمایی برابر $d-\operatorname{rank}(\mathscr Y_{c\mid\bot}^{\mathrm{cat}})$ خواهد بود. از آنجا که $\overline{\mathscr Y}_{c\mid\bot}$ ترکیبی خطی از بلوک‌های $\mathscr Y_{c\mid\bot}^{\mathrm{cat}}$ است، اختلاف $\operatorname{rank}(\mathscr Y_{c\mid\bot}^{\mathrm{cat}})-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})$ دقیقاً بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در این حالت است. بنابراین حتی در صورت چندگانگی سیاست‌های هم‌مرکز، امکان تغییر هندسه به اختلاف این دو رتبه بستگی دارد.
 
-اگر سیاست ثابت میان همهٔ طبقه‌ها مشترک باشد، یک بردار احتمال آغاز مشترک داریم؛ شرط حفظ همهٔ مراکز به‌صورت دستگاه خطی با ماتریس افقی $[\overline{\mathsf U}_1,\ldots,\overline{\mathsf U}_K]$ نوشته می‌شود. در این حالت نیز یکتایی معادل رتبهٔ سطری کامل این ماتریس (برای شاهد مثبت) است، اما شرط $d>K$ به‌تنهایی برای چندگانگی کافی نیست، زیرا قیدهای همهٔ مراکز بر همان بردار احتمال مشترک اعمال می‌شوند.
+اگر سیاست ثابت میان همهٔ طبقه‌ها مشترک باشد، یک بردار احتمال آغاز مشترک داریم؛ شرط حفظ همهٔ مراکز به‌صورت دستگاه خطی با ماتریس افقی $[\overline{\mathscr Y}_{1\mid\bot},\ldots,\overline{\mathscr Y}_{K\mid\bot}]$ نوشته می‌شود. در این حالت نیز یکتایی معادل رتبهٔ سطری کامل این ماتریس (برای شاهد مثبت) است، اما شرط $d>K$ به‌تنهایی برای چندگانگی کافی نیست، زیرا قیدهای همهٔ مراکز بر همان بردار احتمال مشترک اعمال می‌شوند.
 
 \paragraph{بعد مجموعهٔ هم‌بازنمایی یک نمونه و کران سیاست مشترک.}
-از $\mathsf U_s\mathbf1_K=\mathbf1_{d_s}$ نتیجه می‌شود که فضای پوچ چپ $\mathsf U_s$ در فضای جهت‌های سیمپلکس احتمال آغاز قرار دارد. با قضیهٔ رتبه و پوچی بعد آن $d_s-\operatorname{rank}(\mathsf U_s)$ است. چون شاهد اکیداً مثبت است، حرکت کافی کوچک در هر جهت این فضا در هر دو سو مجاز است؛ پس همین بعد، بعد آفین مجموعهٔ هم‌بازنمایی است. سطرهای $\mathsf U_s$ در ابرصفحهٔ مجموع واحد واقع‌اند، بنابراین بعد آفین پوش محدب آن‌ها یک واحد کمتر از رتبهٔ سطری است. این دو مشاهده رابطه~\eqref{cmp:eq:ch3-geometry-sample-start-null-dim} را نتیجه می‌دهند.
+از $\mathscr Y_{s\mid\bot}\mathbf1_K=\mathbf1_{d_s}$ نتیجه می‌شود که فضای پوچ چپ $\mathscr Y_{s\mid\bot}$ در فضای جهت‌های سیمپلکس احتمال آغاز قرار دارد. با قضیهٔ رتبه و پوچی بعد آن $d_s-\operatorname{rank}(\mathscr Y_{s\mid\bot})$ است. چون شاهد اکیداً مثبت است، حرکت کافی کوچک در هر جهت این فضا در هر دو سو مجاز است؛ پس همین بعد، بعد آفین مجموعهٔ هم‌بازنمایی است. سطرهای $\mathscr Y_{s\mid\bot}$ در ابرصفحهٔ مجموع واحد واقع‌اند، بنابراین بعد آفین پوش محدب آن‌ها یک واحد کمتر از رتبهٔ سطری است. این دو مشاهده رابطه~\eqref{cmp:eq:ch3-geometry-sample-start-null-dim} را نتیجه می‌دهند.
 
-در سیاست مشترک با ماسک یکسان، ماتریس $[\overline{\mathsf U}_1,\ldots,\overline{\mathsf U}_K]$ دارای $K^2$ ستون است. مجموع ستون‌های هر بلوک، بردار همه‌یک یکسان است؛ پس $K-1$ رابطهٔ خطی مستقل میان ستون‌ها برقرار است و رتبه حداکثر $K^2-K+1$ است. بعد مجموعهٔ هم‌مرکز با شاهد مثبت برابر شمار سطرها منهای رتبه است؛ بنابراین رابطه~\eqref{cmp:eq:ch3-geometry-fixed-shared-freedom-bound} به دست می‌آید. اگر ماسک یکسان ولی شامل ویژگی‌های ناموجود باشد، شمار سطرها همان شمار ویژگی‌های مشترک موجود است، نه شمار اسمی ستون‌ها.
+در سیاست مشترک با ماسک یکسان، ماتریس $[\overline{\mathscr Y}_{1\mid\bot},\ldots,\overline{\mathscr Y}_{K\mid\bot}]$ دارای $K^2$ ستون است. مجموع ستون‌های هر بلوک، بردار همه‌یک یکسان است؛ پس $K-1$ رابطهٔ خطی مستقل میان ستون‌ها برقرار است و رتبه حداکثر $K^2-K+1$ است. بعد مجموعهٔ هم‌مرکز با شاهد مثبت برابر شمار سطرها منهای رتبه است؛ بنابراین رابطه~\eqref{cmp:eq:ch3-geometry-fixed-shared-freedom-bound} به دست می‌آید. اگر ماسک یکسان ولی شامل ویژگی‌های ناموجود باشد، شمار سطرها همان شمار ویژگی‌های مشترک موجود است، نه شمار اسمی ستون‌ها.
 
 \paragraph{اثر ماسک در سیاست ثابت.}
 اگر نمونه‌ها مجموعه‌های متفاوتی از ویژگی‌ها داشته باشند، حتی با امتیازهای ثابت مشترک، احتمال‌های نرمال‌شدهٔ آغاز میان نمونه‌ها یکسان نیستند. برای یک عضو ثابت خانواده، $p$ را بردار احتمال‌های مثبت نرمال‌شده روی اجتماع ویژگی‌های مورد استفادهٔ آن عضو می‌گیریم؛ بُعد این بردار را در این بند با $d'$ نشان می‌دهیم. در سیاست طبقه‌محور می‌توان آن را فقط روی اجتماع ویژگی‌های اعضای همان طبقه تعریف کرد. در این صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-masked-start}
-\mathscr Y_s(p)=\frac{\sum_{b\in A_{X_s}}p_b u_{s,b}^{(H)}}{\sum_{b\in A_{X_s}}p_b}.
+\mathscr Y_s(p)=\frac{\sum_{b\in A_{X_s}}p_b \mathscr Y_{s\mid b}}{\sum_{b\in A_{X_s}}p_b}.
 \end{equation}
 برای حفظ بازنمایی معلوم $\mathscr Y_s^{\mathrm{ref}}$، با ضرب در مخرج مثبت، رابطهٔ خطی زیر حاصل می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-masked-representation-fiber}
-\sum_{b\in A_{X_s}}p_b\bigl(u_{s,b}^{(H)}-\mathscr Y_s^{\mathrm{ref}}\bigr)=0.
+\sum_{b\in A_{X_s}}p_b\bigl(\mathscr Y_{s\mid b}-\mathscr Y_s^{\mathrm{ref}}\bigr)=0.
 \end{equation}
 با کنار هم قرار دادن این قیود برای همهٔ نمونه‌های مربوط، دستگاه $Mp^\top=0$ به دست می‌آید. با توجه به وجود شاهد مثبت و قید $p\mathbf1_{d'}=1$، مجموعهٔ جواب‌ها در فضای $p$ محدب است و بعد آفین آن برابر $d'-1-\operatorname{rank}(M)$ است. قید نرمال بودن از سطرهای $M$ مستقل است، زیرا یک شاهد در فضای پوچ $M$ وجود دارد که مجموع مؤلفه‌های آن یک است. توجه شود که در حضور ماسک‌ها، تغییر $p$ لزوماً به تغییر سیاست مؤثر روی دادهٔ مرجع نمی‌انجامد (برای مثال اگر گروه‌هایی از ویژگی‌ها هرگز در یک نمونه با هم ظاهر نشوند، مقیاس نسبی آن گروه‌ها ممکن است قابل شناسایی نباشد). بنابراین این بعد را نباید بدون بررسی افزونگی، بعد فضای سیاست‌های مؤثر دانست.
 
@@ -704,7 +704,7 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 \paragraph{ظرفیت هندسهٔ پایه و محدودیت خانوادهٔ پارامتری.}
 از چندوجهی $\mathcal P_s$ در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، برای یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای خطی جهت‌های بالقوه را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-direction-space}
-E_s=\operatorname{span}\{u_{s,b}^{(H)}-u_{s,b_0}^{(H)}:b\in A_{X_s}\},
+E_s=\operatorname{span}\{\mathscr Y_{s\mid b}-\mathscr Y_{s\mid b_0}:b\in A_{X_s}\},
 \quad r_s^{\mathrm{rep}}=\dim E_s=\dim\operatorname{aff}(\mathcal P_s).
 \end{equation}
 انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_s^{\mathrm{rep}}\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
