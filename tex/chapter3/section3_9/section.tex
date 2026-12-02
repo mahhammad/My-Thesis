@@ -158,23 +158,29 @@ B^{(H)}
 &\ge\alpha_1^{(H)}.
 \end{aligned}
 \end{equation*}
-از سوی دیگر، طبق رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha} و با توجه به اینکه $\mathcal N_1(\lambda)=1$، داریم
+از سوی دیگر، چون $(1-\lambda)\mathcal N_\ell(\lambda)=1-\lambda^\ell\le 1$ و $\mathcal N_\ell(\lambda)>0$، داریم $1/\mathcal N_\ell(\lambda)\ge 1-\lambda$. طبق رابطهٔ~\eqref{cmp:eq:ch3-capped-length} نیز $p_1^{(H)}=\beta$ برای $H>1$ و $p_1^{(1)}=1$؛ پس $p_1^{(H)}\ge\beta$. اکنون با استفاده از رابطهٔ~\eqref{cmp:eq:ch3-capped-alpha} و $\mathcal N_1(\lambda)=1$، نتیجه می‌شود
 \begin{equation*}
 \begin{aligned}
 \alpha_1^{(H)}(\beta,\lambda)
-&=\sum_{\ell=1}^{H}
-\frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\\
+&=\sum_{\ell=1}^{H}\frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\\
 &=p_1^{(H)}+\sum_{\ell=2}^{H}
 \frac{p_\ell^{(H)}}{\mathcal N_\ell(\lambda)}\\
-&\ge p_1^{(H)}\ge\beta.
+&\ge p_1^{(H)}+(1-\lambda)(1-p_1^{(H)})\\
+&=1-\lambda(1-p_1^{(H)})\\
+&\ge 1-\lambda(1-\beta).
 \end{aligned}
 \end{equation*}
-نامساوی آخر از رابطهٔ~\eqref{cmp:eq:ch3-capped-length} حاصل می‌شود: برای $H>1$، $p_1^{(H)}=\beta$ و برای $H=1$، $p_1^{(1)}=1$. همین استدلال برای $B_s^{(H)}$ نیز برقرار است. بنابراین
+همین استدلال برای $B_s^{(H)}$ نیز برقرار است. بنابراین
 \begin{equation}\label{cmp:eq:ch3-geometry-base-own-label-bound}
+\boxed{
 \begin{aligned}
-[B^{(H)}]_{(i,a),y_i}&\ge\alpha_1^{(H)}\ge\beta,\\
-[B_s^{(H)}]_{(i,a),y_i}&\ge\alpha_1^{(H)}.
+[B^{(H)}]_{(i,a),y_i}
+&\ge\alpha_1^{(H)}\ge 1-\lambda(1-\beta),\\
+[B_s^{(H)}]_{(i,a),y_i}
+&\ge\alpha_1^{(H)}\ge 1-\lambda(1-\beta).
 \end{aligned}
+}
 \end{equation}
+این کران مستقل از افق گشت است و اثر هم‌زمان دو پارامتر $\beta$ و $\lambda$ را بر سهم برچسب نخستین مشاهده نشان می‌دهد.
 در نتیجه، حتی با آزادی کامل در انتخاب احتمال‌های سیاست، هندسهٔ پایه محدود است. تحلیل دقیق افق‌های مختلف و شرایط یکتایی در بخش~\ref{app:geometry-policy-base} پیوست هندسه آمده است.
 
