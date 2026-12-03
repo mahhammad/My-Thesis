@@ -124,12 +124,54 @@
 \label{cmp:subsubsec:ch3-base-geometry}
 با استفاده از فضای حالت و ماتریس‌های انتقال معرفی‌شده در زیربخش~\ref{cmp:subsec:ch3-block-matrix-transition} و ماتریس‌های تجمیع و وزن‌های سقف‌دار زیربخش~\ref{cmp:subsec:ch3-exact-matrix-walk}، همان ماتریس بازنمایی گام آغاز در رابطهٔ~\eqref{cmp:eq:ch3-label-propagation-matrix} را از دید هندسی بررسی می‌کنیم. در خانوادهٔ مشترک، $B^{(H)}$ و $B_s^{(H)}$ به‌ترتیب در روابط~\eqref{cmp:eq:ch3-geometry-base-B} و~\eqref{cmp:eq:ch3-geometry-origin-B} تعریف شده‌اند. هر سطر آن‌ها نقطه‌ای در سیمپلکس $\Delta_K$ است که از نخستین مشاهده در رأس متناظر و ادامهٔ گشت تحت سیاست میانی حاصل می‌شود. آرایش این نقاط را هندسهٔ پایه می‌نامیم. همان‌گونه که در توضیح رابطهٔ~\eqref{cmp:eq:ch3-geometry-origin-B} بیان شد، $B_s^{(H)}$ عموماً با حذف سطرهای مبدأ از $B^{(H)}$ به دست نمی‌آید. سیاست میانی، با تعیین احتمال‌های انتقال، موقعیت این نقاط را در سیمپلکس مشخص می‌کند؛ اما نمی‌تواند آن‌ها را به‌دلخواه در تمام سیمپلکس قرار دهد. 
 
-در افق $H=1$، هندسهٔ پایه همان آرایش یک‌داغ و مستقل از سیاست میانی است؛ هرچند بازنمایی نهایی نمونه همچنان به سیاست آغاز وابسته است. برای تحلیل افق دوم، بازنمایی تک‌گامی نمونهٔ $X_i$ به شرط انتخاب قطعی ویژگی $b$ در آغاز را به‌صورت زیر می‌نویسیم:
+در افق $H=1$، هندسهٔ پایه همان آرایش یک‌داغ و مستقل از سیاست میانی است؛ یعنی $B^{(1)}=\mathsf M^{(Y)}$ و $B_s^{(1)}=\mathsf M_s^{(Y)}$. مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-origin-B}، بازنمایی تک‌گامی نمونهٔ مبدأ برابر است با
+\begin{equation}\label{cmp:eq:ch3-geometry-one-step-representation}
+\boxed{
+\mathscr Y_s^{(1)}
+=\rho_s B_s^{(1)}
+=\rho_s\mathsf M_s^{(Y)}.
+}
+\end{equation}
+بنابراین بازنمایی تک‌گامی مستقل از سیاست میانی است، اما همچنان به سیاست آغاز وابسته است. بازنمایی تک‌گامی نمونهٔ $X_i$ به شرط انتخاب قطعی ویژگی $b$ در آغاز را به‌صورت زیر می‌نویسیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-one-step-label}
 \mathscr Y_{i\mid b}^{(1)}
 =\sum_{X_j\in D_b\setminus\{X_i\}}q_b(j\mid i)e_{y_j}.
 \end{equation}
-این بردار مستقل از سیاست میانی است. با استفاده از روابط~\eqref{cmp:eq:ch3-base-valid-transition} و~\eqref{cmp:eq:ch3-geometry-base-B}، در افق $H=2$ داریم:
+این بردار مستقل از سیاست میانی است. با جایگذاری توزیع نخستین گام از رابطهٔ~\eqref{cmp:eq:ch3-block-first-step} در رابطهٔ~\eqref{cmp:eq:ch3-geometry-one-step-representation}، داریم
+\begin{equation}\label{cmp:eq:ch3-geometry-one-step-start-mixture}
+\mathscr Y_s^{(1)}
+=\sum_{b\in A_{X_s}}\pi(b\mid s,\bot)\mathscr Y_{s\mid b}^{(1)}.
+\end{equation}
+
+در افق $H=2$ نیز از رابطهٔ~\eqref{cmp:eq:ch3-label-propagation-matrix} نتیجه می‌شود
+\begin{equation*}
+B_s^{(2)}
+=\alpha_1^{(2)}\mathsf M_s^{(Y)}
++\alpha_2^{(2)}P_{\mathcal S_s}\mathsf M_s^{(Y)}.
+\end{equation*}
+پس بازنمایی دوگامی نمونهٔ مبدأ برابر است با
+\begin{equation}\label{cmp:eq:ch3-geometry-two-step-representation}
+\boxed{
+\begin{aligned}
+\mathscr Y_s^{(2)}
+&=\rho_s B_s^{(2)}\\
+&=\alpha_1^{(2)}\mathscr Y_s^{(1)}
++\alpha_2^{(2)}\rho_s P_{\mathcal S_s}\mathsf M_s^{(Y)}.
+\end{aligned}
+}
+\end{equation}
+در این رابطه، جملهٔ نخست تنها به سیاست آغاز وابسته است و جملهٔ دوم توزیع برچسب مشاهدهٔ دوم را با وزن متناظر آن وارد بازنمایی می‌کند. مانند افق یک، با تفکیک انتخاب‌های آغازین داریم
+\begin{equation*}
+\begin{aligned}
+\mathscr Y_s^{(2)}
+&=\sum_{b\in A_{X_s}}\pi(b\mid s,\bot)\mathscr Y_{s\mid b}^{(2)},\\
+\mathscr Y_{s\mid b}^{(2)}
+&=\sum_{X_j\in D_b\setminus\{X_s\}}
+q_b(j\mid s)[B_s^{(2)}]_{(j,b),:}.
+\end{aligned}
+\end{equation*}
+
+برای بررسی هندسهٔ پایه در افق دوم، با استفاده از روابط~\eqref{cmp:eq:ch3-base-valid-transition} و~\eqref{cmp:eq:ch3-geometry-base-B} و بازنمایی شرطی تک‌گامی رابطهٔ~\eqref{cmp:eq:ch3-geometry-one-step-label}، داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-B-H2}
 \boxed{
 \begin{aligned}
