@@ -264,25 +264,127 @@ w_{s,r}>0\quad\Longrightarrow\quad
 &\boldsymbol\pi_{s,\bot}\mathbf1_{d_s}=1,\qquad \boldsymbol\pi_{s,\bot}\ge0.
 \end{aligned}
 \end{equation}
-در این مسئلهٔ مستقل، مرکز مرجع فقط مرز تصمیم را تعیین می‌کند و قید میانگین‌گیری بازنمایی‌ها وجود ندارد. این دستگاه تنها $d_s+1$ متغیر، $K-1$ قید حاشیه و یک قید نرمال‌سازی دارد. همچنین از دوگان برنامهٔ خطی (یا قضیهٔ کمینه--بیشینه برای تابع دوخطی روی دو سیمپلکس فشرده) داریم
+در این مسئلهٔ مستقل، مرکز مرجع فقط مرز تصمیم را تعیین می‌کند و قید میانگین‌گیری بازنمایی‌ها وجود ندارد. این دستگاه تنها $d_s+1$ متغیر، $K-1$ قید حاشیه و یک قید نرمال‌سازی دارد. همچنین از دوگانگی قوی برنامه‌ریزی خطی داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-dual}
 \widetilde\gamma_s^{\mathrm{opt}}=\min_{\boldsymbol w_s\in\Delta_{K-1}}\max_{b\in A_{X_s}}[Q_s\boldsymbol w_s^\top]_b .
 \end{equation}
-هر احتمال آغاز مجاز یک کران پایین و هر بردار وزن رقیب مجاز یک کران بالا برای مقدار بهینه فراهم می‌کند. بنابراین برای تشخیص قطعی حاشیهٔ منفی در حساب دقیق، یافتن یک وزن رقیب با کران بالای منفی کافی است. در محاسبات عددی، اعتبار کران‌ها و عدم قطعیت علامت باید جداگانه بررسی شود.
+کمترین حاشیهٔ دوتایی حاصل از هر بردار احتمال آغاز مجاز، کران پایین و بیشینهٔ مؤلفه‌های $Q_s\boldsymbol w_s^\top$ برای هر بردار وزن رقیب مجاز، کران بالای مقدار بهینه را فراهم می‌کند. بنابراین برای تشخیص قطعی حاشیهٔ منفی در حساب دقیق، یافتن یک وزن رقیب با کران بالای منفی کافی است. در محاسبات عددی، اعتبار کران‌ها و عدم قطعیت علامت باید جداگانه بررسی شود.
 
+\paragraph{تفسیر در قالب بازی دونفرهٔ مجموع صفر.}
+صورت اولیه و دوگان مسئلهٔ حاشیهٔ دست‌یافتنی تک‌نمونه‌ای را می‌توان به صورت یک بازی دونفرهٔ مجموع صفر تفسیر کرد که در آن $Q_s$ ماتریس پرداخت است. بازیکن نخست با انتخاب توزیع احتمال آغاز، در پی بیشینه‌سازی حاشیهٔ نسبی نمونه و بازیکن دوم با انتخاب توزیع وزن رقبا، در پی کمینه‌سازی آن است. تابع پرداخت بازیکن نخست برابر $\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top$ و تابع پرداخت بازیکن دوم قرینهٔ آن است. با استفاده از قضیهٔ کمینه--بیشینهٔ فون نویمان برای بازی‌های دونفرهٔ مجموع صفر \cite[{\lr{Theorem 2.3.1, p. 37}}]{KarlinPeres2017GameTheory} داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-minimax-game}
+\begin{aligned}
+\widetilde\gamma_s^{\mathrm{opt}}
+&=\max_{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}}
+\min_{\boldsymbol w_s\in\Delta_{K-1}}
+\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top\\
+&=\min_{\boldsymbol w_s\in\Delta_{K-1}}
+\max_{\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}}
+\boldsymbol\pi_{s,\bot}Q_s\boldsymbol w_s^\top.
+\end{aligned}
+\end{equation}
+بنابراین بیشترین حاشیهٔ نسبی دست‌یافتنی نمونه همان ارزش بازی است. در این تفسیر، وزن‌های رقبا ابزار تحلیل مسئله‌اند و به سیاست گشت یا پارامترهای مدل افزوده نمی‌شوند.
+
+از آنجا که انتخاب قطعی هر ویژگی یا هر رقیب، حالت خاصی از انتخاب توزیع احتمال روی آن‌هاست، از صورت اولیه و دوگان به‌ترتیب کران‌های زیر به دست می‌آیند:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-pure-bounds}
+\begin{aligned}
+\max_{b\in A_{X_s}}\min_{r\ne c}[Q_s]_{b,r}
+&\le\widetilde\gamma_s^{\mathrm{opt}}\\
+&\le\min_{r\ne c}\max_{b\in A_{X_s}}[Q_s]_{b,r}.
+\end{aligned}
+\end{equation}
+کران پایین، بیشترین حاشیهٔ تعلق نسبی حاصل از انتخاب قطعی ویژگی آغاز را بیان می‌کند. کران بالا نیز کمترین مقدار از بیشترین حاشیه‌های دوتایی دست‌یافتنی در برابر هر یک از رقباست. اگر دو کران برابر باشند، مقدار بهینه مشخص است و انتخاب قطعی یک ویژگی آغاز برای دستیابی به آن کافی است.
+
+\paragraph{حالت دوطبقه‌ای و نقش انتخاب احتمالی.}
+در مسئلهٔ دوطبقه‌ای تنها یک رقیب $r\ne c$ برای هر نمونه وجود دارد. در نتیجه دو کران رابطهٔ~\eqref{cmp:eq:ch3-individual-margin-pure-bounds} همواره برابرند و داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-margin-binary}
+\widetilde\gamma_s^{\mathrm{opt}}=\max_{b\in A_{X_s}}[Q_s]_{b,r}.
+\end{equation}
+بنابراین در قرارداد بسته، برای مسئلهٔ تک‌نمونه‌ای دوطبقه‌ای همواره دست‌کم یک انتخاب قطعی ویژگی آغاز بهینه است و نیازی به حل برنامهٔ خطی نیست. در مسائل چندطبقه‌ای این ویژگی الزاماً برقرار نیست و ترکیب احتمالی ویژگی‌های آغاز می‌تواند حاشیهٔ تعلق نسبی بزرگ‌تری از تمام انتخاب‌های قطعی ایجاد کند.
+
+برای نمونه، در سیمپلکس سه‌طبقه‌ای، مراکز فرضی را به صورت
+\[
+\begin{aligned}
+\mathcal V_1&=(0.6,0.2,0.2),\\
+\mathcal V_2&=(0.2,0.6,0.2),\\
+\mathcal V_3&=(0.2,0.2,0.6)
+\end{aligned}
+\]
+در نظر می‌گیریم. فرض کنیم نمونه‌ای از طبقهٔ نخست دو ویژگی موجود با بازنمایی‌های شرطی آغاز زیر داشته باشد:
+\[
+\mathscr Y_{s\mid\bot}=
+\begin{pmatrix}
+0.4&0.5&0.1\\
+0.4&0.1&0.5
+\end{pmatrix}.
+\]
+با ترتیب ستون‌های رقیب $2$ و $3$، از رابطهٔ~\eqref{cmp:eq:ch3-geometry-relative-margin-Q} به دست می‌آید:
+\[
+Q_s=
+\begin{pmatrix}
+-1/4&3/4\\
+3/4&-1/4
+\end{pmatrix}.
+\]
+هر دو انتخاب قطعی آغاز، حاشیهٔ تعلق نسبی $-1/4$ دارند؛ اما برای $\boldsymbol\pi_{s,\bot}=(p,1-p)$ با $0\le p\le1$ داریم:
+\[
+\begin{aligned}
+\mathscr Y_s&=(0.4,0.1+0.4p,0.5-0.4p),\\
+\widetilde\gamma_s&=\min\{3/4-p,p-1/4\}.
+\end{aligned}
+\]
+بیشینهٔ این کمینه در $p=1/2$ حاصل می‌شود. در نتیجه سیاست آغاز $(1/2,1/2)$، بازنمایی $\mathscr Y_s=(0.4,0.3,0.3)$ و حاشیهٔ بهینه $\widetilde\gamma_s^{\mathrm{opt}}=1/4$ را ایجاد می‌کند. هر دو انتخاب قطعی به تصمیم نادرست می‌انجامند، در حالی که ترکیب مساوی آن‌ها، حاشیهٔ مثبت در برابر هر دو رقیب و تصمیم صحیح را به همراه دارد. شکل~\ref{cmp:fig:ch3-individual-margin-mixed-start} این وضعیت را نشان می‌دهد. این مثال بر اساس مراکز و بازنمایی‌های شرطی فرضی معتبر در سیمپلکس ساخته شده است و حاصل اجرای مدل روی یک گراف مشخص نیست.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.75\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Same barycentric coordinates as the nested regions figure.
+% e1=(0,5), e2=(-3,0), e3=(3,0).
+% Conditional representations=(-1.2,2),(1.2,2); midpoint=(0,2).
+\filldraw[fill=blue!9,draw=blue!60!black] (0,5)--(-1.5,2.5)--(0,1.6666667)--(1.5,2.5)--cycle;
+\draw[black!65] (0,5)--(-3,0)--(3,0)--cycle;
+\draw[orange!80!black,very thick] (-1.2,2)--(1.2,2);
+\fill[red!75!black] (-1.2,2) circle (2.2pt) (1.2,2) circle (2.2pt);
+\fill[teal!80!black] (0,2) circle (2.8pt);
+\draw[black,thick] (-.10,3)--(.10,3) (0,2.90)--(0,3.10);
+\fill[black!65] (-1.2,1) circle (1.5pt) (1.2,1) circle (1.5pt);
+\node[above] at (0,5) {$e_1$};
+\node[below left] at (-3,0) {$e_2$};
+\node[below right] at (3,0) {$e_3$};
+\node[anchor=west] at (.13,3) {$\mathcal V_1$};
+\node[below] at (-1.2,1) {$\mathcal V_2$};
+\node[below] at (1.2,1) {$\mathcal V_3$};
+\node[red!75!black,anchor=east] at (-1.3,2) {$\mathscr Y_{s\mid 1}$};
+\node[red!75!black,anchor=west] at (1.3,2) {$\mathscr Y_{s\mid 2}$};
+\node[teal!80!black,anchor=south] at (0,2.12) {$\mathscr Y_s$};
+\node[blue!70!black] at (0,3.8) {$\mathcal D_1(0)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمونهٔ فرضی نقش ترکیب احتمالی انتخاب‌های آغاز در مسئلهٔ سه‌طبقه‌ای. دو انتهای پاره‌خط بازنمایی‌های شرطی آغاز با حاشیهٔ تعلق نسبی منفی $-1/4$ هستند. نقطهٔ میانی با انتخاب مساوی دو ویژگی، درون ناحیهٔ تصمیم صحیح قرار می‌گیرد و حاشیهٔ تعلق نسبی $1/4$ دارد.}
+\label{cmp:fig:ch3-individual-margin-mixed-start}
+\end{figure}
+
+\paragraph{هندسهٔ نواحی حاشیهٔ امن.}
 برای بیان هندسی، ناحیهٔ دارای حاشیهٔ نسبی حداقل $\widetilde\gamma$ را در سیمپلکس به صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-safe-region}
 \mathcal D_c(\widetilde\gamma)=\left\{P\in\Delta_K:
 Pa_{c,r}^{\top}\ge \widetilde\gamma d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r),
 \ \forall r\ne c\right\}
 \end{equation}
-در نظر می‌گیریم. با استفاده از تعریف چندوجهی نمونه در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، داریم
+در نظر می‌گیریم. این ناحیه اشتراک سیمپلکس با نیم‌فضاهای بسته است و بنابراین چندوجهی محدب و فشرده‌ای است که ممکن است تهی باشد. از مثبت بودن واگرایی میان مراکز متمایز، برای $\widetilde\gamma_1\le\widetilde\gamma_2$ داریم:
+\begin{equation}\label{cmp:eq:ch3-individual-safe-region-nesting}
+\mathcal D_c(\widetilde\gamma_2)\subseteq\mathcal D_c(\widetilde\gamma_1).
+\end{equation}
+از آنجا که $\mathcal V_c\in\mathcal D_c(1)$، این ناحیه برای هر سطح هدف حداکثر یک ناتهی است. برای سطح‌های بزرگ‌تر از یک نیز ممکن است ناتهی باشد؛ زیرا برخلاف مسئلهٔ هم‌مرکز، کران بالای عمومی یک برای حاشیهٔ دست‌یافتنی تک‌نمونه‌ای از بقای میانگین حاشیه‌ها به دست نمی‌آید. با استفاده از تعریف چندوجهی نمونه در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-intersection}
 \widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma
 \quad\Longleftrightarrow\quad
 \mathcal P_s(\pi_{\mathrm{mid}})\cap\mathcal D_c(\widetilde\gamma)\ne\varnothing .
 \end{equation}
-شکل~\ref{cmp:fig:ch3-relative-margin-safe-regions} نشان می‌دهد که افزایش سطح هدف، ناحیهٔ امن را کوچک‌تر می‌کند و بیشترین حاشیهٔ دست‌یافتنی از آخرین سطح دارای اشتراک با چندوجهی نمونه به دست می‌آید.
+شکل~\ref{cmp:fig:ch3-relative-margin-safe-regions} نشان می‌دهد که افزایش سطح هدف، ناحیهٔ امن را بزرگ‌تر نمی‌کند و بیشترین حاشیهٔ دست‌یافتنی از آخرین سطح دارای اشتراک با چندوجهی نمونه به دست می‌آید.
 
 \begin{figure}[!htbp]
 \centering
@@ -327,7 +429,7 @@ Pa_{c,r}^{\top}\ge \widetilde\gamma d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r),
 \label{cmp:fig:ch3-relative-margin-safe-regions}
 \end{figure}
 
-ازاین‌رو، $\widetilde\gamma_s^{\mathrm{opt}}<0$ به معنی نبود اشتراک با ناحیهٔ تصمیم صحیح حتی در قرارداد بسته است؛ $\widetilde\gamma_s^{\mathrm{opt}}=0$ امکان رسیدن به مرز را بدون تضمین حذف تساوی نشان می‌دهد؛ و $\widetilde\gamma_s^{\mathrm{opt}}>0$ وجود بازنمایی با تصمیم صحیح و بدون تساوی را تضمین می‌کند. اگر احتمال‌های اکیداً مثبت شرط باشند، برای هر سطح اکیداً پایین‌تر از بهینه می‌توان با ترکیب احتمال بهینه و احتمال آغاز مرجع مثبت به آن سطح رسید. برابری دقیق با بهینه، به‌ویژه در مرز سیمپلکس احتمال‌ها، الزاماً دست‌یافتنی نیست.
+ازاین‌رو، $\widetilde\gamma_s^{\mathrm{opt}}<0$ به معنی نبود اشتراک با ناحیهٔ تصمیم صحیح حتی در قرارداد بسته است؛ $\widetilde\gamma_s^{\mathrm{opt}}=0$ امکان رسیدن به مرز را بدون تضمین حذف تساوی نشان می‌دهد؛ و $\widetilde\gamma_s^{\mathrm{opt}}>0$ وجود بازنمایی با تصمیم صحیح و بدون تساوی را تضمین می‌کند. اگر احتمال‌های اکیداً مثبت شرط باشند، برای هر سطح هدف اکیداً پایین‌تر از بهینه می‌توان با ترکیب محدب بردار احتمال بهینه و بردار احتمال آغاز اکیداً مثبت مرجع، به حاشیه‌ای دست‌کم برابر آن سطح رسید. برابری دقیق با بهینه، به‌ویژه در مرز سیمپلکس احتمال‌ها، الزاماً دست‌یافتنی نیست.
 
 \subsubsection{محدودیت‌های هندسی و ظرفیت اصلاح سیاست}
 \label{cmp:subsubsec:ch3-margin-capacity}
