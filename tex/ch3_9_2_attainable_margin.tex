@@ -4,7 +4,7 @@
 
 در زیربخش پیشین، برای یک سیاست میانی مشخص، مجموعهٔ بازنمایی‌های دست‌یافتنی هر نمونه بر حسب انتخاب ویژگی آغازین مشخص شد. اکنون می‌خواهیم بررسی کنیم که پس از تعیین مراکز طبقه‌ها، تا چه اندازه می‌توان بازنمایی‌ها را با اصلاح سیاست آغاز در سمت تعلق به طبقهٔ واقعی از ابرصفحه‌های جداکننده دور کرد، بی‌آنکه موقعیت این مراکز تغییر کند. هدف این تحلیل، سنجش ظرفیت هندسی مدل و تشخیص محدودیت‌های هندسهٔ پایه و سیاست آغاز است، نه تعریف تابع زیان تازه یا ارائهٔ روشی برای آموزش مجدد.
 
-در ادامه، تحلیل برای دادهٔ مرجع، گراف عمودی، پارامترهای گشت و سیاست میانی مشخص انجام می‌شود. در خانوادهٔ طبقه‌محور، مطابق قرارداد زیربخش پیشین، هندسهٔ پایهٔ هر مبدأ آموزشی با سیاست میانی طبقهٔ واقعی همان مبدأ محاسبه می‌شود. آرایش مراکز شاهد $\mathcal V^{\mathrm{ref}}=(\mathcal V_c^{\mathrm{ref}})_{c=1}^K$ از یک سیاست مجاز حاصل شده است. هر مرکز بردار سطری احتمال با مؤلفه‌های اکیداً مثبت است، مراکز دوبه‌دو متمایزند و $K\ge2$. احتمال‌های آغاز شاهد را $\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}$ می‌نامیم و داریم $\mathcal V_c^{\mathrm{ref}}=|D_c|^{-1}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}\mathscr Y_{s\mid\bot}$. در خانوادهٔ پارامتری، امکان تغییر مستقل بلوک پارامترهای آغاز بدون تغییر سیاست میانی فرض می‌شود.
+در ادامه، تحلیل برای دادهٔ مرجع، گراف عمودی، پارامترهای گشت و سیاست میانی مشخص انجام می‌شود. در خانوادهٔ طبقه‌محور، مطابق قرارداد زیربخش پیشین، هندسهٔ پایهٔ هر مبدأ آموزشی با سیاست میانی طبقهٔ واقعی همان مبدأ محاسبه می‌شود. آرایش مراکز $\mathcal V=(\mathcal V_c)_{c=1}^K$ از یک سیاست مجاز شاهد حاصل شده است. در سراسر این زیربخش، $\mathcal V$ به همین آرایش مشخص اشاره دارد، حتی هنگامی که قید حفظ مراکز از مسئله برداشته می‌شود. هر مرکز بردار سطری احتمال با مؤلفه‌های اکیداً مثبت است، مراکز دوبه‌دو متمایزند و $K\ge2$. احتمال‌های آغاز شاهد را $\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}$ می‌نامیم و داریم $\mathcal V_c=|D_c|^{-1}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}^{\mathrm{ref}}\mathscr Y_{s\mid\bot}$. در خانوادهٔ پارامتری، امکان تغییر مستقل بلوک پارامترهای آغاز بدون تغییر سیاست میانی فرض می‌شود.
 
 این تحلیل به هندسهٔ نزدیک‌ترین مرکز با واگرایی KL در جهت بازنمایی به مرکز محدود است. مطابق رابطهٔ~\eqref{cmp:eq:ch3-kl-linear-margin}، حاشیهٔ زوجی نسبت به مراکز مشخص، تابعی خطی از بازنمایی است. افزون بر این، حاشیهٔ مبتنی بر KL تفسیر اطلاعاتی مستقیمی به‌صورت امید لگاریتم نسبت احتمال‌های متناظر دو مرکز دارد: این امید اختلاف طول کد مورد انتظار برای بازنمایی تحت دو توزیع مرکز را بیان می‌کند، با واحد متناسب با پایهٔ لگاریتم. این دو ویژگی مبنای تحلیل هندسی و اطلاعاتی حاشیه‌های دست‌یافتنی در ادامه‌اند.
 
@@ -12,7 +12,7 @@
 \label{cmp:subsubsec:ch3-relative-margin-geometry}
 
 \paragraph{بقای میانگین حاشیه‌های زوجی.}
-برای $X_s\in D_c$ و طبقهٔ رقیب $r\ne c$، حاشیهٔ زوجی را اختلاف ناهمانندی KL بازنمایی از مرکز رقیب و مرکز واقعی می‌گیریم، یعنی $m_{s,r}=d_{\mathrm{KL}}(\mathscr Y_s,\mathcal V_r^{\mathrm{ref}})-d_{\mathrm{KL}}(\mathscr Y_s,\mathcal V_c^{\mathrm{ref}})$. با تعریف بردار سطری ثابت $a_{c,r}=\log(\mathcal V_c^{\mathrm{ref}}/\mathcal V_r^{\mathrm{ref}})$ که تقسیم و لگاریتم در آن مؤلفه‌به‌مؤلفه‌اند، جملهٔ آنتروپی بازنمایی حذف می‌شود و داریم
+برای $X_s\in D_c$ و طبقهٔ رقیب $r\ne c$، با توجه به اینکه سنجهٔ این زیربخش KL است، حاشیهٔ دوتایی معرفی‌شده در رابطهٔ~\eqref{cmp:eq:ch3-training-pairwise-margin} را به اختصار با $m_{s,r}$ نشان می‌دهیم. با استفاده از بردار ضرایب $a_{c,r}$ در رابطهٔ~\eqref{cmp:eq:ch3-kl-margin-coefficients}، خطی بودن حاشیه در رابطهٔ~\eqref{cmp:eq:ch3-kl-linear-margin} و بازنمایی برحسب احتمال‌های آغاز، داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-linear}
 m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 =\rho_s B_s^{(H)}a_{c,r}^{\top}
@@ -20,12 +20,12 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 \end{equation}
 بردار $\rho_s$، ماتریس $B_s^{(H)}$، احتمال‌های آغاز $\boldsymbol\pi_{s,\bot}$ و ماتریس نقاط آغاز $\mathscr Y_{s\mid\bot}$ در زیربخش پیشین تعریف شدند. برای سیاست میانی مورد بررسی، $B_s^{(H)}$ و $\mathscr Y_{s\mid\bot}$ مشخص‌اند؛ تنها $\boldsymbol\pi_{s,\bot}$ متغیر مسئله است.
 
-اگر احتمال‌های آغاز جدید همچنان شرط $\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c^{\mathrm{ref}}$ را ارضا کنند، از خطی بودن حاشیه نتیجه می‌شود:
+اگر احتمال‌های آغاز جدید همچنان شرط $\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c$ را ارضا کنند، از خطی بودن حاشیه نتیجه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-conservation}
 \boxed{
 \frac{1}{|D_c|}\sum_{X_s\in D_c}m_{s,r}
-=\mathcal V_c^{\mathrm{ref}} a_{c,r}^{\top}
-=d_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\mathrm{ref}}).
+=\mathcal V_c a_{c,r}^{\top}
+=d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r).
 }
 \end{equation}
 بنابراین با حفظ مراکز، میانگین حاشیه‌های زوجی نسبت به هر رقیب ثابت می‌ماند. افزایش حاشیهٔ یک عضو بدون کاهش حاشیهٔ دست‌کم یک عضو دیگر نسبت به همان رقیب ممکن نیست؛ اما بازتوزیع حاشیه‌ها برای اصلاح نمونه‌های دارای حاشیهٔ کوچک یا منفی می‌تواند ممکن باشد. این نتیجه دربارهٔ تمام آرایش‌های دقیقاً هم‌مرکز برقرار است و صرفاً یک رابطهٔ مرتبهٔ اول نیست.
@@ -34,7 +34,7 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 در پوش آفین سیمپلکس، بردار نرمال مؤثر ابرصفحهٔ جداکنندهٔ زوج $c,r$ برابر $\widetilde a_{c,r}=a_{c,r}-(a_{c,r}\mathbf1_K/K)\mathbf1_K^\top$ است. این بردار ناصفر است، زیرا ثابت بودن نسبت همهٔ مؤلفه‌های دو مرکز نرمال‌شده مستلزم برابری آن‌هاست. فاصلهٔ علامت‌دار بازنمایی از ابرصفحه در پوش آفین سیمپلکس برابر $m_{s,r}/\|\widetilde a_{c,r}\|_2$ است. با تقسیم این فاصله بر فاصلهٔ مرکز طبقهٔ خود تا همان ابرصفحه، حاشیهٔ نسبی زیر به دست می‌آید:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-normalized}
 \widetilde m_{s,r}
-=\frac{m_{s,r}}{d_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\mathrm{ref}})},
+=\frac{m_{s,r}}{d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)},
 \qquad
 \frac1{|D_c|}\sum_{X_s\in D_c}\widetilde m_{s,r}=1.
 \end{equation}
@@ -46,7 +46,7 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 برای هر نمونهٔ $X_s\in D_c$، ماتریس ثابت $Q_s\in\mathbb R^{d_s\times(K-1)}$ را با ستون‌های متناظر با رقبا تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-Q}
 [Q_s]_{b,r}
-=\frac{\mathscr Y_{s\mid b}a_{c,r}^{\top}}{d_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\mathrm{ref}})},
+=\frac{\mathscr Y_{s\mid b}a_{c,r}^{\top}}{d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)},
 \quad b\in A_{X_s},\quad r\ne c,
 \qquad
 \widetilde m_s=\boldsymbol\pi_{s,\bot} Q_s.
@@ -63,7 +63,7 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 \max_{\{\boldsymbol\pi_{s,\bot}\},\,\alpha\in\mathbb R}\quad &\alpha\\
 \text{با قیود}\quad&
 [\boldsymbol\pi_{s,\bot} Q_s]_r\ge\alpha,\quad X_s\in D_c,\ r\ne c,\\
-&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c^{\mathrm{ref}},\quad c=1,\ldots,K,\\
+&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c,\quad c=1,\ldots,K,\\
 &\boldsymbol\pi_{s,\bot}\in\Delta_{d_s},\quad s=1,\ldots,n.
 \end{aligned}}
 \end{equation}
@@ -76,7 +76,7 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-centered-dual}
 \begin{aligned}
 \alpha^{\mathrm{opt}}_{\mathrm{relaxed}}=\min_{w,\mu^{\mathrm{ctr}}}\quad&
-\sum_{c=1}^K |D_c|\mathcal V_c^{\mathrm{ref}}{\mu_c^{\mathrm{ctr}}}^\top\\
+\sum_{c=1}^K |D_c|\mathcal V_c{\mu_c^{\mathrm{ctr}}}^\top\\
 &+\sum_{s=1}^n\max_{b\in A_{X_s}}
 [Q_sw_s^\top-\mathscr Y_{s\mid\bot}{\mu_{y_s}^{\mathrm{ctr}}}^\top]_b\\
 \text{با قیود}\quad&
@@ -123,7 +123,7 @@ w_{s,r}\ge0,\qquad
 برای بیان هندسی، ناحیهٔ دارای حاشیهٔ نسبی حداقل $t$ را در سیمپلکس به صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-safe-region}
 \mathcal D_c(t)=\left\{x\in\Delta_K:
-xa_{c,r}^{\top}\ge td_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\mathrm{ref}}),
+xa_{c,r}^{\top}\ge td_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r),
 \ \forall r\ne c\right\}
 \end{equation}
 در نظر می‌گیریم. با استفاده از تعریف چندوجهی نمونه در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، داریم
@@ -156,10 +156,10 @@ xa_{c,r}^{\top}\ge td_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\m
  (-.15,2.75) circle (1.3pt) (.96,2.4) circle (1.3pt);
 \node[orange!85!black,anchor=west] at (.7,1.83) {$\mathcal P_s(\pi_{\mathrm{mid}})$};
 \fill[black] (0,3) circle (1.8pt);
-\node[anchor=west,fill=white,inner sep=1pt] at (.09,3.05) {$\mathcal V_1^{\mathrm{ref}}$};
+\node[anchor=west,fill=white,inner sep=1pt] at (.09,3.05) {$\mathcal V_1$};
 \fill[black!65] (-1.2,1) circle (1.4pt) (1.2,1) circle (1.4pt);
-\node[anchor=east] at (-1.28,1) {$\mathcal V_2^{\mathrm{ref}}$};
-\node[anchor=west] at (1.28,1) {$\mathcal V_3^{\mathrm{ref}}$};
+\node[anchor=east] at (-1.28,1) {$\mathcal V_2$};
+\node[anchor=west] at (1.28,1) {$\mathcal V_3$};
 \node[above] at (0,5) {$e_1$};
 \node[below left] at (-3,0) {$e_2$};
 \node[below right] at (3,0) {$e_3$};
