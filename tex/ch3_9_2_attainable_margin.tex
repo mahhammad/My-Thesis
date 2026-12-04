@@ -130,6 +130,51 @@ xa_{c,r}^{\top}\ge td_{\mathrm{KL}}(\mathcal V_c^{\mathrm{ref}},\mathcal V_r^{\m
 \quad\Longleftrightarrow\quad
 \mathcal P_s(\pi_{\mathrm{mid}})\cap\mathcal D_c(t)\ne\varnothing .
 \end{equation}
+شکل~\ref{cmp:fig:ch3-relative-margin-safe-regions} نشان می‌دهد که افزایش سطح هدف، ناحیهٔ امن را کوچک‌تر می‌کند و بیشترین حاشیهٔ دست‌یافتنی از آخرین سطح دارای اشتراک با چندوجهی نمونه به دست می‌آید.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.87\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% Barycentric coordinates: e1=(0,5), e2=(-3,0), e3=(3,0).
+% Centers: (0.6,0.2,0.2), (0.2,0.6,0.2), (0.2,0.2,0.6).
+% D_c(t): p1-p2 >= 0.4t and p1-p3 >= 0.4t.
+\draw[black!65] (0,5)--(-3,0)--(3,0)--cycle;
+\filldraw[fill=blue!7,draw=blue!55!black]
+ (0,5)--(-1.5,2.5)--(0,1.6666667)--(1.5,2.5)--cycle;
+\filldraw[fill=blue!17,draw=blue!65!black]
+ (0,5)--(-1.2,3)--(0,2.3333333)--(1.2,3)--cycle;
+\filldraw[fill=blue!32,draw=blue!80!black]
+ (0,5)--(-.9,3.5)--(0,3)--(.9,3.5)--cycle;
+% Example sample polytope: max first coordinate 0.55 < 0.6.
+\draw[orange!85!black,very thick,densely dashed]
+ (-.45,1.25)--(-.15,2.75)--(.96,2.4)--cycle;
+\fill[orange!85!black] (-.45,1.25) circle (1.3pt)
+ (-.15,2.75) circle (1.3pt) (.96,2.4) circle (1.3pt);
+\node[orange!85!black,anchor=west] at (.7,1.83) {$\mathcal P_s(\pi_{\mathrm{mid}})$};
+\fill[black] (0,3) circle (1.8pt);
+\node[anchor=west,fill=white,inner sep=1pt] at (.09,3.05) {$\mathcal V_1^{\mathrm{ref}}$};
+\fill[black!65] (-1.2,1) circle (1.4pt) (1.2,1) circle (1.4pt);
+\node[anchor=east] at (-1.28,1) {$\mathcal V_2^{\mathrm{ref}}$};
+\node[anchor=west] at (1.28,1) {$\mathcal V_3^{\mathrm{ref}}$};
+\node[above] at (0,5) {$e_1$};
+\node[below left] at (-3,0) {$e_2$};
+\node[below right] at (3,0) {$e_3$};
+% Separate legend.
+\filldraw[fill=blue!7,draw=blue!55!black] (3.4,4.0) rectangle (3.9,4.28);
+\node[anchor=west] at (4.0,4.14) {$\mathcal D_1(0)$};
+\filldraw[fill=blue!17,draw=blue!65!black] (3.4,3.42) rectangle (3.9,3.70);
+\node[anchor=west] at (4.0,3.56) {$\mathcal D_1(0.5)$};
+\filldraw[fill=blue!32,draw=blue!80!black] (3.4,2.84) rectangle (3.9,3.12);
+\node[anchor=west] at (4.0,2.98) {$\mathcal D_1(1)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک نواحی تودرتوی حاشیهٔ امن برای طبقهٔ نخست، با مراکز فرضی $(0.6,0.2,0.2)$، $(0.2,0.6,0.2)$ و $(0.2,0.2,0.6)$. مرزهای این نواحی مستقیماً از قیود حاشیهٔ نسبی به دست آمده‌اند. چندوجهی خط‌چین، یک فضای فرضی بازنمایی نمونه است که با ناحیهٔ سطح $0.5$ اشتراک دارد، اما با ناحیهٔ سطح $1$ اشتراک ندارد. این شکل حاصل اجرای مدل نیست.}
+\label{cmp:fig:ch3-relative-margin-safe-regions}
+\end{figure}
+
 ازاین‌رو، $\alpha_s^{\mathrm{opt}}<0$ به معنی نبود اشتراک با ناحیهٔ تصمیم صحیح حتی در قرارداد بسته است؛ $\alpha_s^{\mathrm{opt}}=0$ امکان رسیدن به مرز را بدون تضمین حذف تساوی نشان می‌دهد؛ و $\alpha_s^{\mathrm{opt}}>0$ وجود بازنمایی با تصمیم صحیح و بدون تساوی را تضمین می‌کند. اگر احتمال‌های اکیداً مثبت شرط باشند، برای هر سطح اکیداً پایین‌تر از بهینه می‌توان با ترکیب احتمال بهینه و احتمال شاهد مثبت به آن سطح رسید. برابری دقیق با بهینه، به‌ویژه در مرز سیمپلکس احتمال‌ها، الزاماً دست‌یافتنی نیست.
 
 \subsubsection{محدودیت‌های هندسی و ظرفیت اصلاح سیاست}
@@ -196,7 +241,48 @@ P(t)=\frac1n\sum_s\mathbf1\{\alpha_s\ge t\},
 \qquad
 P^{\mathrm{opt}}(t)=\frac1n\sum_s\mathbf1\{\alpha_s^{\mathrm{opt}}\ge t\}
 \end{equation}
-گزارش کرد. نسخهٔ متوازن طبقه‌ای نیز با جایگزینی میانگین کلی با میانگین میانگین‌های طبقه‌ای به دست می‌آید. هر دو تابع نامتزایدند و برای هر سطح $t$ داریم $P(t)\le P^{\mathrm{opt}}(t)$. پوشش مستقل، کران بالای پوشش هر سیاست آغاز در هندسهٔ ثابت است؛ در خانوادهٔ آزاد و قرارداد بسته، بدون قید هم‌مرکزی، انتخاب مستقل بهینه‌ها آن را برای همهٔ سطوح محقق می‌کند. در خانواده‌های دارای پارامتر مشترک یا قید هم‌مرکزی چنین تضمینی وجود ندارد.
+گزارش کرد. نسخهٔ متوازن طبقه‌ای نیز با جایگزینی میانگین کلی با میانگین میانگین‌های طبقه‌ای به دست می‌آید. هر دو تابع نامتزایدند و برای هر سطح $t$ داریم $P(t)\le P^{\mathrm{opt}}(t)$. پوشش مستقل، کران بالای پوشش هر سیاست آغاز در هندسهٔ ثابت است؛ در خانوادهٔ آزاد و قرارداد بسته، بدون قید هم‌مرکزی، انتخاب مستقل بهینه‌ها آن را برای همهٔ سطوح محقق می‌کند. در خانواده‌های دارای پارامتر مشترک یا قید هم‌مرکزی چنین تضمینی وجود ندارد. شکل~\ref{cmp:fig:ch3-relative-margin-coverage} تفاوت پوشش فعلی و پوشش دست‌یافتنی مستقل را در سطوح مختلف نشان می‌دهد.
+
+\begin{figure}[!htbp]
+\centering
+\begin{LTR}
+\resizebox{0.86\linewidth}{!}{%
+\begin{tikzpicture}[x=3.15cm,y=3.65cm,every node/.style={font=\small}]
+\foreach \p/\lab in {0/0,.25/0.25,.5/0.5,.75/0.75,1/1}{
+ \draw[black!12] (-.68,\p)--(1.48,\p);
+ \draw[black!60] (-.68,\p)--(-.71,\p);
+ \node[anchor=east] at (-.73,\p) {$\lab$};
+}
+\foreach \x in {-.5,0,.5,1,1.5}{
+ \draw[black!65] (\x,0)--(\x,-.025);
+ \node[below] at (\x,-.025) {$\x$};
+}
+\draw[black!70,densely dotted] (0,0)--(0,1);
+\draw[-stealth,black!75] (-.68,0)--(1.58,0);
+\draw[-stealth,black!75] (-.68,0)--(-.68,1.09);
+\node[above,align=center] at (-.68,1.09) {\rl{نسبت نمونه‌ها}};
+\node[below,align=center] at (.44,-.15) {\rl{سطح حاشیهٔ نسبی} $t$};
+% Exact empirical survival curves of eight hypothetical paired margins.
+\draw[black!65,thick,densely dashed]
+ (-.68,1)--(-.5,1)--(-.5,.875)--(-.25,.875)--(-.25,.75)
+ --(0,.75)--(0,.625)--(.2,.625)--(.2,.5)
+ --(.35,.5)--(.35,.375)--(.5,.375)--(.5,.25)
+ --(.75,.25)--(.75,.125)--(1,.125)--(1,0)--(1.48,0);
+\draw[teal!80!black,very thick]
+ (-.68,1)--(-.3,1)--(-.3,.875)--(0,.875)--(0,.75)
+ --(.2,.75)--(.2,.625)--(.4,.625)--(.4,.5)
+ --(.6,.5)--(.6,.375)--(.8,.375)--(.8,.25)
+ --(1,.25)--(1,.125)--(1.25,.125)--(1.25,0)--(1.48,0);
+\draw[black!65,thick,densely dashed] (.58,.94)--(.78,.94);
+\node[anchor=west] at (.81,.94) {$P(t)$};
+\draw[teal!80!black,very thick] (.58,.83)--(.78,.83);
+\node[anchor=west] at (.81,.83) {$P^{\mathrm{opt}}(t)$};
+\end{tikzpicture}%
+}
+\end{LTR}
+\caption{نمای شماتیک پوشش حاشیهٔ امن برای هشت نمونهٔ فرضی. خط‌چین پوشش فعلی و خط پیوسته پوشش دست‌یافتنی مستقل را نشان می‌دهد. هر دو منحنی از حاشیه‌های فرضی به صورت پله‌ای رسم شده‌اند؛ در آستانهٔ هر افت، مقدار بالاتر پله منظور است، زیرا تعریف پوشش شامل برابری نیز هست. این شکل نتیجهٔ تجربی مدل نیست.}
+\label{cmp:fig:ch3-relative-margin-coverage}
+\end{figure}
 
 \paragraph{حدود تفسیر و بازبینی داده.}
 اصلاح‌ناپذیری هندسی برای سیاست میانی و مرزهای تصمیم مشخص را نباید با اصلاح‌ناپذیری ذاتی نمونه در فضای داده یکی دانست. هم‌پوشانی توزیع‌های طبقه‌ها، ابهام برچسب، خطای اندازه‌گیری، ویژگی‌های ناکافی، محدودیت گراف و سیاست میانی و موقعیت مراکز همگی می‌توانند در مشاهدهٔ حاشیهٔ منفی نقش داشته باشند. حتی در داده‌ای با هم‌پوشانی واقعی، الزام به طبقه‌بندی صحیح همهٔ نمونه‌های آموزشی ممکن است به بیش‌برازش بینجامد. بنابراین مثبت شدن کمینهٔ حاشیه‌ها هدف الزامی یادگیری نیست.
