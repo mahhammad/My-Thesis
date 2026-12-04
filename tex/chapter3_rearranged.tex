@@ -289,7 +289,7 @@ f_{s,t}(i,a,b)=\nu_{s,t}(i,a)\pi_{s,t}(b\mid i,a),
  \node[draw=\col!70!black,fill=\col!8,circle,minimum size=.72cm] (b\i) at (3.0,\y) {$b_\i$};
  \draw[\col!70!black,-stealth,line width=1.2pt] (in)--node[above,sloped] {$\p\nu$} (b\i);
  \foreach \d/\lab in {.30/1,-.30/2}{
-  \node[draw=\col!65!black,circle,inner sep=2pt] (j\i\lab) at (5.8,{\y+\d}) {$(j_{\lab},b_\i)$};
+  \node[draw=\col!65!black,rounded corners=1pt,inner sep=2pt] (j\i\lab) at (5.8,{\y+\d}) {$(j_{\lab},b_\i)$};
   \draw[\col!60!black,-stealth] (b\i)--(j\i\lab);
  }}
 \node[above,align=center] at (0,2.0) {\rl{جرم حضور}};
