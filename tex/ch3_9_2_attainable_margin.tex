@@ -194,7 +194,7 @@ m_{s,r}=\mathscr Y_s a_{c,r}^{\top}
 \widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}=\min_{\boldsymbol w,\boldsymbol\mu}\quad&
 \sum_{c=1}^K |D_c|\mathcal V_c{\boldsymbol\mu_c}^\top\\
 &+\sum_{s=1}^n\max_{b\in A_{X_s}}
-[Q_sw_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top]_b\\
+[Q_s\boldsymbol w_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top]_b\\
 \text{با قیود}\quad&
 w_{s,r}\ge0,\qquad
 \sum_{s=1}^n\sum_{r\ne y_s}w_{s,r}=1,\\
@@ -220,7 +220,7 @@ w_{s,r}>0\quad\Longrightarrow\quad
 در خانوادهٔ ثابت ماتریسی با ماسک یکسان، $\mathcal G$ را افراز نمونه‌ها به گروه‌های دارای بردار آغاز مشترک می‌گیریم: یک گروه در سیاست مشترک و یک گروه برای هر طبقه در سیاست طبقه‌محور. در این صورت در عبارت هدف دوگان بالا، جملهٔ دوم با
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-fixed-dual-term}
 \sum_{G\in\mathcal G}\max_{b\in A_G}
-\left[\sum_{s\in G}(Q_sw_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top)\right]_b
+\left[\sum_{s\in G}(Q_s\boldsymbol w_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top)\right]_b
 \end{equation}
 جایگزین می‌شود؛ $A_G$ مجموعهٔ ویژگی‌های موجود مشترک اعضای $G$ است. استخراج هر دو صورت و حدود اعتبار گواه عددی در بخش~\ref{app:geometry-margin-dual} پیوست هندسهٔ سیاست آمده است.
 
@@ -246,7 +246,7 @@ w_{s,r}>0\quad\Longrightarrow\quad
 \end{equation}
 در این مسئلهٔ مستقل، مرکز مرجع فقط مرز تصمیم را تعیین می‌کند و قید میانگین‌گیری بازنمایی‌ها وجود ندارد. این دستگاه تنها $d_s+1$ متغیر، $K-1$ قید حاشیه و یک قید نرمال‌سازی دارد. همچنین از دوگان برنامهٔ خطی (یا قضیهٔ کمینه--بیشینه برای تابع دوخطی روی دو سیمپلکس فشرده) داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-dual}
-\widetilde\gamma_s^{\mathrm{opt}}=\min_{\boldsymbol w\in\Delta_{K-1}}\max_{b\in A_{X_s}}[Q_sw^\top]_b .
+\widetilde\gamma_s^{\mathrm{opt}}=\min_{\boldsymbol w_s\in\Delta_{K-1}}\max_{b\in A_{X_s}}[Q_s\boldsymbol w_s^\top]_b .
 \end{equation}
 هر احتمال آغاز مجاز یک کران پایین و هر بردار وزن رقیب مجاز یک کران بالا برای مقدار بهینه فراهم می‌کند. بنابراین برای تشخیص قطعی حاشیهٔ منفی در حساب دقیق، یافتن یک وزن رقیب با کران بالای منفی کافی است. در محاسبات عددی، اعتبار کران‌ها و عدم قطعیت علامت باید جداگانه بررسی شود.
 
