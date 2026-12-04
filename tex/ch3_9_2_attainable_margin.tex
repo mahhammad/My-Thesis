@@ -527,32 +527,43 @@ Pa_{c,r}^{\top}\ge \widetilde\gamma d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r),
 \subsubsection{پوشش حاشیهٔ امن}
 \label{cmp:subsubsec:ch3-margin-coverage}
 
-\paragraph{نسبت نمونه‌های اصلاح‌ناپذیر و کران دقت.}
-از آنجا که کمینهٔ سراسری به یک نمونهٔ دشوار حساس است، نسبت نمونه‌هایی را که به ناحیهٔ تصمیم صحیح دسترسی ندارند نیز گزارش می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-fraction}
-E_{\mathrm{unattainable}}
-=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\},
-\qquad
-E_{\mathrm{unattainable}}^{\mathrm{bal}}
-=\frac1K\sum_{c=1}^K\frac1{|D_c|}
-\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\}.
-\end{equation}
-برای هر سیاست آغاز مجاز برای سیاست میانی مورد بررسی و مرزهای تصمیم مرجع، دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز روی همین بازنمایی‌های مرجع از کران‌های
-\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-accuracy-bound}
-\mathrm{Acc}\le1-E_{\mathrm{unattainable}},
-\qquad
-\mathrm{BA}\le1-E_{\mathrm{unattainable}}^{\mathrm{bal}}
-\end{equation}
-تجاوز نمی‌کنند، زیرا نمونه‌های دارای بهینهٔ اکیداً منفی حتی در فضای آزاد قابل انتساب صحیح نیستند. نمونه‌های دارای بهینهٔ صفر در این کران به‌عنوان خطای قطعی شمرده نمی‌شوند. این کران به دادهٔ مرجع و هندسهٔ ثابت وابسته است و کران دقت بیزی، دقت تعمیم یا قاعدهٔ استنتاج با بازنمایی‌های متفاوت تحت فرضیه‌های طبقه‌ای نیست.
+در زیربخش‌های پیشین، کمترین حاشیهٔ نسبی نمونه‌ها مبنای مقایسهٔ سیاست‌ها و بررسی ظرفیت اصلاح آن‌ها قرار گرفت. بااین‌حال، این مقدار تنها وضعیت دشوارترین نمونه‌ها را منعکس می‌کند و اطلاعاتی دربارهٔ توزیع حاشیه‌ها در میان سایر نمونه‌ها فراهم نمی‌کند. برای مثال، ممکن است در دو سیاست با کمترین حاشیهٔ یکسان، نسبت نمونه‌هایی که دارای حاشیهٔ مثبت‌اند یا به سطح مشخصی از حاشیهٔ نسبی رسیده‌اند، به‌طور قابل توجهی متفاوت باشد.
 
-\paragraph{پوشش حاشیهٔ امن.}
-برای سطح دلخواه $\widetilde\gamma$، می‌توان نسبت نمونه‌های واجد حاشیهٔ امن را در وضعیت فعلی و در قرارداد دست‌یابی مستقل به صورت
+از سوی دیگر، منفی بودن بیشترین حاشیهٔ امن سراسری تنها نشان می‌دهد که حذف هم‌زمان تمام حاشیه‌های منفی تحت قیود مسئله ممکن نیست، اما مشخص نمی‌کند چه نسبتی از نمونه‌ها حتی با انتخاب مستقل سیاست آغاز به ناحیهٔ تصمیم صحیح دسترسی ندارند.
+
+ازاین‌رو، در این زیربخش به جای تمرکز صرف بر کمترین حاشیه، توزیع حاشیه‌های فعلی و بیشترین حاشیه‌های دست‌یافتنی تک‌نمونه‌ای را بررسی می‌کنیم. این تحلیل امکان تعیین نسبت نمونه‌های واجد سطح مشخصی از حاشیه، برآورد ظرفیت اصلاح بازنمایی‌ها و استخراج کران‌هایی برای دقت طبقه‌بندی را فراهم می‌کند.
+
+\paragraph{تعریف و خواص پوشش حاشیهٔ امن.}
+برای سطح دلخواه $\widetilde\gamma\in\mathbb R$، نسبت نمونه‌هایی را که حاشیهٔ تعلق نسبی آن‌ها در سیاست مرجع به این سطح می‌رسد و نسبت نمونه‌هایی را که در خانوادهٔ آزاد سیاست آغاز، بدون قید حفظ مراکز و در قرارداد بسته، می‌توانند به این سطح برسند، به‌ترتیب به صورت زیر تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-margin-coverage}
-\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)=\frac1n\sum_s\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}\ge \widetilde\gamma\},
-\qquad
-\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)=\frac1n\sum_s\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma\}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}\ge \widetilde\gamma\},\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma\}.
+\end{aligned}
 \end{equation}
-گزارش کرد. نسخهٔ متوازن طبقه‌ای نیز با جایگزینی میانگین کلی با میانگین میانگین‌های طبقه‌ای به دست می‌آید. هر دو تابع نامتزایدند و برای هر سطح $\widetilde\gamma$ داریم $\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)\le \mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma)$. پوشش مستقل، کران بالای پوشش هر سیاست آغاز در هندسهٔ ثابت است؛ در خانوادهٔ آزاد و قرارداد بسته، بدون قید هم‌مرکزی، انتخاب مستقل بهینه‌ها آن را برای همهٔ سطوح محقق می‌کند. در خانواده‌های دارای پارامتر مشترک یا قید هم‌مرکزی چنین تضمینی وجود ندارد. شکل~\ref{cmp:fig:ch3-relative-margin-coverage} تفاوت پوشش فعلی و پوشش دست‌یافتنی مستقل را در سطوح مختلف نشان می‌دهد.
+در این روابط، حاشیه‌های تک‌نمونه‌ای مطابق بخش~\ref{cmp:subsec:ch3-geometry-individual-margin} محاسبه می‌شوند. نسخه‌های متوازن طبقه‌ای این دو تابع نیز با اختصاص وزن یکسان به هر طبقه به دست می‌آیند:
+\begin{equation}\label{cmp:eq:ch3-geometry-balanced-margin-coverage}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma)
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{ref}}\ge \widetilde\gamma\},\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma)
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}\ge \widetilde\gamma\}.
+\end{aligned}
+\end{equation}
+این توابع نامتزایدند و مقادیری در بازهٔ $[0,1]$ دارند. از آنجا که $\widetilde\gamma_s^{\mathrm{ref}}\le\widetilde\gamma_s^{\mathrm{opt}}$ برای هر نمونه برقرار است، برای هر سطح هدف داریم:
+\begin{equation}\label{cmp:eq:ch3-geometry-margin-coverage-order}
+\begin{aligned}
+\mathrm{Cov}_{\mathrm{mar}}(\widetilde\gamma)
+&\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(\widetilde\gamma),\\
+\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{bal}}(\widetilde\gamma)
+&\le\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(\widetilde\gamma).
+\end{aligned}
+\end{equation}
+پوشش دست‌یافتنی مستقل، کران بالای پوشش هر سیاست آغاز در همان هندسه و نسبت به همان مرزهای تصمیم است. در خانوادهٔ آزاد و قرارداد بسته، بدون قید حفظ مراکز، انتخاب هم‌زمان جواب بهینهٔ تک‌نمونه‌ای برای هر نمونه، این کران را برای تمام سطوح هدف، هم در پوشش معمول و هم در پوشش متوازن، محقق می‌کند. در خانواده‌های دارای پارامتر مشترک یا تحت قید حفظ مراکز چنین تضمینی وجود ندارد. شکل~\ref{cmp:fig:ch3-relative-margin-coverage} تفاوت پوشش فعلی و پوشش دست‌یافتنی مستقل را در سطوح مختلف نشان می‌دهد.
 
 \begin{figure}[!htbp]
 \centering
@@ -594,6 +605,31 @@ E_{\mathrm{unattainable}}^{\mathrm{bal}}
 \caption{نمای شماتیک پوشش حاشیهٔ امن برای هشت نمونهٔ فرضی. خط‌چین پوشش فعلی و خط پیوسته پوشش دست‌یافتنی مستقل را نشان می‌دهد. هر دو منحنی از حاشیه‌های فرضی به صورت پله‌ای رسم شده‌اند؛ در آستانهٔ هر افت، مقدار بالاتر پله منظور است، زیرا تعریف پوشش شامل برابری نیز هست. این شکل نتیجهٔ تجربی مدل نیست.}
 \label{cmp:fig:ch3-relative-margin-coverage}
 \end{figure}
+
+\paragraph{نسبت نمونه‌های اصلاح‌ناپذیر و کران دقت.}
+سطح صفر پوشش حاشیهٔ امن اهمیت ویژه‌ای دارد؛ زیرا نامنفی بودن حاشیهٔ تعلق نسبی معادل آن است که مرکز طبقهٔ واقعی نمونه از هیچ‌یک از مراکز رقیب دورتر نباشد. در نتیجه، با توجه به تعریف پوشش دست‌یافتنی مستقل، نسبت نمونه‌هایی را که حتی در قرارداد بسته و بدون قید حفظ مراکز نمی‌توانند به حاشیهٔ نامنفی برسند، می‌توان به صورت مکمل پوشش مستقل در سطح صفر بیان کرد:
+\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-fraction}
+\begin{aligned}
+E_{\mathrm{unattainable}}
+&=\frac1n\sum_{s=1}^n\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\}\\
+&=1-\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+E_{\mathrm{unattainable}}^{\mathrm{bal}}
+&=\frac1K\sum_{c=1}^K\frac1{|D_c|}
+\sum_{X_s\in D_c}\mathbf1\{\widetilde\gamma_s^{\mathrm{opt}}<0\}\\
+&=1-\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}
+\end{equation}
+برای هر سیاست آغاز مجاز، با همان سیاست میانی و مراکز مرجع تعیین‌کنندهٔ مرزهای تصمیم، دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز بر روی بازنمایی‌های حاصل از آن سیاست در دادهٔ مرجع از کران‌های زیر تجاوز نمی‌کنند:
+\begin{equation}\label{cmp:eq:ch3-geometry-unattainable-accuracy-bound}
+\boxed{
+\begin{aligned}
+\mathrm{Acc}&\le1-E_{\mathrm{unattainable}}
+=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt}}(0),\\
+\mathrm{BA}&\le1-E_{\mathrm{unattainable}}^{\mathrm{bal}}
+=\mathrm{Cov}_{\mathrm{mar}}^{\mathrm{opt,bal}}(0).
+\end{aligned}}
+\end{equation}
+زیرا نمونه‌های دارای بهینهٔ اکیداً منفی حتی در خانوادهٔ آزاد و بدون قید حفظ مراکز قابل انتساب صحیح نیستند. نمونه‌های دارای بهینهٔ صفر در این کران به‌عنوان خطای قطعی شمرده نمی‌شوند، زیرا نتیجهٔ انتساب آن‌ها در حالت تساوی به قاعدهٔ رفع تساوی وابسته است. بنابراین پوشش مستقل در سطح صفر کران بالای دقت را فراهم می‌کند، نه لزوماً دقتی که تحت قیود خانوادهٔ سیاست مورد بررسی قابل تحقق باشد. این کران به دادهٔ مرجع، سیاست میانی و مرزهای تصمیم مشخص وابسته است و کران دقت بیزی، دقت تعمیم یا قاعدهٔ استنتاج با بازنمایی‌های متفاوت تحت فرضیه‌های طبقه‌ای نیست.
 
 \paragraph{حدود تفسیر و بازبینی داده.}
 اصلاح‌ناپذیری هندسی برای سیاست میانی و مرزهای تصمیم مشخص را نباید با اصلاح‌ناپذیری ذاتی نمونه در فضای داده یکی دانست. هم‌پوشانی توزیع‌های طبقه‌ها، ابهام برچسب، خطای اندازه‌گیری، ویژگی‌های ناکافی، محدودیت گراف و سیاست میانی و موقعیت مراکز همگی می‌توانند در مشاهدهٔ حاشیهٔ منفی نقش داشته باشند. حتی در داده‌ای با هم‌پوشانی واقعی، الزام به طبقه‌بندی صحیح همهٔ نمونه‌های آموزشی ممکن است به بیش‌برازش بینجامد. بنابراین مثبت شدن کمینهٔ حاشیه‌ها هدف الزامی یادگیری نیست.
