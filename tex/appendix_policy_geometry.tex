@@ -54,11 +54,7 @@
 \nu_{s,1}(j,b)&=[\boldsymbol\pi_{s,\bot}]_bq_b(j\mid s).
 \end{aligned}
 \end{equation}
-با استفاده از توزیع حالت $\nu_{s,t}$، جریان انتخاب ویژگی برای حرکت بعد از گام $t$ را چنین تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-flow-definition}
-f_{s,t}(i,a,b)=\nu_{s,t}(i,a)\pi_{s,t}(b\mid i,a),\qquad 1\le t<H.
-\end{equation}
-این متغیر سهم جرم احتمال حضور در رأس $(i,a)$ است که ویژگی $b$ را برای حرکت بعدی انتخاب می‌کند. در نتیجه دستگاه پیشروی گشت را می‌توان به‌صورت خطی نوشت:
+با استفاده از تعریف جریان در رابطهٔ~\eqref{cmp:eq:ch3-geometry-flow-definition} و شکل~\ref{cmp:fig:ch3-geometry-probability-flow}، دستگاه پیشروی گشت را می‌توان به‌صورت خطی نوشت:
 \begin{equation}\label{cmp:eq:ch3-geometry-flow-constraints}
 \boxed{\begin{aligned}
 f_{s,t}(i,a,b)&\ge0,\\
@@ -67,29 +63,6 @@ f_{s,t}(i,a,b)&\ge0,\\
 \end{aligned}}
 \end{equation}
 در این رابطه جریان مربوط به ویژگی ناموجود و انتقال به مقصد غیرمجاز صفر است. همهٔ هسته‌های انتقال ثابت‌اند، پس حاصل‌ضرب جریان و هسته یک عبارت خطی است.
-
-\begin{figure}[!htbp]
-\centering
-\begin{LTR}
-\resizebox{0.77\linewidth}{!}{%
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
-\node[draw,circle,minimum size=1.1cm] (in) at (0,0) {$\nu$};
-\foreach \y/\p/\col/\i in {1.25/0.5/blue/1,0/0.3/teal/2,-1.25/0.2/orange/3}{
- \node[draw=\col!70!black,fill=\col!8,circle,minimum size=.65cm] (b\i) at (2.6,\y) {$b_\i$};
- \draw[\col!70!black,-stealth,line width=1.5pt] (in)--node[above,sloped] {$\p$} (b\i);
- \foreach \d/\lab in {.28/1,-.28/2}{
-  \node[draw=\col!65!black,circle,inner sep=2pt] (j\i\lab) at (5.25,{\y+\d}) {$j_\lab$};
-  \draw[\col!60!black,-stealth] (b\i)--(j\i\lab);
- }}
-\node[below,align=center] at (0,-1.85) {\rl{جرم ورودی}};
-\node[below,align=center] at (2.6,-1.85) {\rl{جریان انتخاب ویژگی}};
-\node[below,align=center] at (5.25,-1.85) {\rl{انتقال عمودی}};
-\end{tikzpicture}%
-}
-\end{LTR}
-\caption{نمای شماتیک تقسیم یک واحد جرم احتمال میان ویژگی‌های موجود و سپس انتقال آن با هستهٔ عمودی ثابت.}
-\label{cmp:fig:ch3-geometry-probability-flow}
-\end{figure}
 
 \begin{proposition}\label{cmp:prop:ch3-geometry-flow-equivalence}
 دستگاه روابط~\eqref{cmp:eq:ch3-geometry-flow-initial} و~\eqref{cmp:eq:ch3-geometry-flow-constraints} دقیقاً مجموعهٔ توزیع‌های حالت قابل ایجاد با سیاست‌های رهاسازی‌شده را توصیف می‌کند.
@@ -268,31 +241,7 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 \end{equation}
 اگر هدف به یکی از مجموعه‌های محدب سطری تعلق نداشته باشد، قضیهٔ جداسازی وجود جهتی را تضمین می‌کند که نامساوی فوق را نقض می‌کند. در جهت دیگر، هر عضو مجموعه مطابق تعریف تابع تکیه‌گاه تمام نامساوی‌ها را رعایت می‌کند. کران‌های قبلی بلمن با محدود کردن $w$ به جهت‌های $\pm e_u$ حاصل می‌شوند. افزودن جهت‌های بیشتر، مجموعهٔ بیرونی را تنگ‌تر می‌کند و بررسی تمام جهت‌ها دقیقاً همان فضای جریان را توصیف می‌کند. بدین ترتیب برنامه‌ریزی خطی جریان و بلمن در جهت‌های عمومی دو نمایش مکمل از یک هندسهٔ محدب‌اند: اولی برای بررسی هم‌زمان یک هدف و استخراج سیاست رهاسازی‌شده مناسب است و دومی برای محاسبهٔ مرز در جهت‌های مشخص.
 
-\begin{figure}[!htbp]
-\centering
-\begin{LTR}
-\resizebox{0.67\linewidth}{!}{%
-\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[black!65] (0,5)--(-2.9,0)--(2.9,0)--cycle;
-% A schematic flow polytope and its coordinate box intersected with the simplex.
-\filldraw[fill=black!5,draw=black!55,dashed] (-1.9,.55)--(-1.9,1.05)--(-.65,3.2)--(.45,3.2)--(1.75,.95)--(1.75,.55)--cycle;
-\filldraw[fill=blue!14,draw=blue!70!black,thick] (-1.9,.55)--(-.65,3.2)--(.45,2.45)--(1.75,.95)--(.55,.55)--cycle;
-\filldraw[fill=green!25,draw=green!50!black] (-.65,1.2)--(-.45,1.85)--(.1,1.35)--cycle;
-\filldraw[fill=green!25,draw=green!50!black] (.42,1.0)--(.75,1.35)--(1.02,1.02)--cycle;
-\fill[red!75!black] (1.4,.61) circle (2.5pt);
-\node[font=\small,anchor=west,text=red!75!black] at (1.52,.45) {\rl{هدف ردشده با جریان}};
-\node[font=\small,text=blue!70!black] at (-.6,2.35) {\rl{فضای جریان}};
-\node[font=\small] at (.1,3.43) {\rl{کران بلمن}};
-\node[font=\small,anchor=east,text=green!50!black] at (-.80,1.38) {\rl{کران داخلی}};
-\node[above] at (0,5) {$e_1$};
-\node[below left] at (-2.9,0) {$e_2$};
-\node[below right] at (2.9,0) {$e_3$};
-\end{tikzpicture}%
-}
-\end{LTR}
-\caption{نمای شماتیک کران‌های داخلی و بیرونی. چندوجهی جریان فضای دقیق خانوادهٔ رهاسازی‌شده است و کران‌های مؤلفه‌ای بلمن ممکن است بزرگ‌تر باشند. شکل فضای واقعی سیاست در این نمودار تعیین نشده است.}
-\label{cmp:fig:ch3-geometry-flow-bellman-bounds}
-\end{figure}
+شکل~\ref{cmp:fig:ch3-geometry-flow-bellman-bounds} در متن اصلی تفاوت فضای جریان و کران مختصه‌ای بلمن را نشان می‌دهد.
 
 \paragraph{جمع‌بندی کران‌های دست‌یابی.}
 برای ساخت یک کران داخلی، یک یا چند سیاست میانی مجاز را انتخاب می‌کنیم و برای هر یک از آن‌ها فضای دست‌یافتنی از طریق تغییر سیاست آغاز را طبق رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski} تعیین می‌کنیم. اجتماع این فضاها (با درون نسبی آن‌ها در قرارداد اصلی) را با $\mathfrak C_{\mathrm{in}}$ نشان می‌دهیم. برخلاف هر چندوجهی متناظر با یک سیاست میانی مشخص، این اجتماع الزاماً محدب نیست و گرفتن پوش محدب آن بدون اثبات اضافی مجاز نیست؛ زیرا میانگین مراکز دو سیاست متفاوت ممکن است تحت یک سیاست مستقل از شمارهٔ گام دست‌یافتنی نباشد.
