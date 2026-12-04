@@ -357,11 +357,11 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 \label{app:geometry-margin-dual}
 
 \paragraph{مسئلهٔ مستقل.}
-برای هر $\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}$، کمینهٔ مؤلفه‌های $\boldsymbol\pi_{s,\bot} Q_s$ با کمینهٔ $\boldsymbol\pi_{s,\bot} Q_sw_s^\top$ روی $\boldsymbol w_s\in\Delta_{K-1}$ برابر است؛ زیرا کمینهٔ تابع خطی روی سیمپلکس در یکی از رأس‌ها حاصل می‌شود. دو مجموعهٔ احتمال فشرده و محدب و عبارت حاصل دوخطی است. با دوگانگی قوی برنامه‌ریزی خطی، ترتیب بیشینه و کمینه قابل جابه‌جایی است؛ بیشینه‌گیری روی سیمپلکس آغاز نیز به بیشینه‌گیری روی ویژگی‌های موجود تقلیل می‌یابد. بدین‌ترتیب رابطه~\eqref{cmp:eq:ch3-geometry-individual-margin-dual} به دست می‌آید. برای هر یک جواب مجاز اولیه و یک گواه دوگان،
+برای هر $\boldsymbol\pi_{s,\bot}\in\Delta_{d_s}$، کمینهٔ مؤلفه‌های $\boldsymbol\pi_{s,\bot} Q_s$ با کمینهٔ $\boldsymbol\pi_{s,\bot} Q_s\boldsymbol w_s^\top$ روی $\boldsymbol w_s\in\Delta_{K-1}$ برابر است؛ زیرا کمینهٔ تابع خطی روی سیمپلکس در یکی از رأس‌ها حاصل می‌شود. دو مجموعهٔ احتمال فشرده و محدب و عبارت حاصل دوخطی است. با دوگانگی قوی برنامه‌ریزی خطی، ترتیب بیشینه و کمینه قابل جابه‌جایی است؛ بیشینه‌گیری روی سیمپلکس آغاز نیز به بیشینه‌گیری روی ویژگی‌های موجود تقلیل می‌یابد. بدین‌ترتیب رابطه~\eqref{cmp:eq:ch3-geometry-individual-margin-dual} به دست می‌آید. برای هر جفت جواب مجاز اولیه و گواه دوگان،
 \begin{equation}\label{app:eq:geometry-margin-independent-certificate}
 \min_{r\ne y_s}[\boldsymbol\pi_{s,\bot} Q_s]_r
 \le\widetilde\gamma_s^{\mathrm{opt}}\le
-\max_{b\in A_{X_s}}[Q_sw_s^\top]_b.
+\max_{b\in A_{X_s}}[Q_s\boldsymbol w_s^\top]_b.
 \end{equation}
 در حساب دقیق، منفی بودن کران بالا برای تشخیص اصلاح‌ناپذیری و مثبت بودن کران پایین برای تشخیص امکان تصمیم صحیح اکید کافی است. قرار گرفتن صفر در بازهٔ کران‌ها لزوماً به معنی صفر بودن بهینه نیست.
 
@@ -370,7 +370,7 @@ h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s
 \begin{align*}
 &\widetilde\gamma\left(1-\sum_s\sum_{r\ne y_s}w_{s,r}\right)
 +\sum_c |D_c|\mathcal V_c{\boldsymbol\mu_c}^\top\\
-&\qquad+\sum_s \boldsymbol\pi_{s,\bot}(Q_sw_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top).
+&\qquad+\sum_s \boldsymbol\pi_{s,\bot}(Q_s\boldsymbol w_s^\top-\mathscr Y_{s\mid\bot}{\boldsymbol\mu_{y_s}}^\top).
 \end{align*}
 چون $\widetilde\gamma$ آزاد است، متناهی بودن سوپریمم مستلزم مجموع واحد وزن‌های حاشیه است. بیشینهٔ جملهٔ مربوط به هر $\boldsymbol\pi_{s,\bot}$ روی سیمپلکس آن در یک رأس حاصل می‌شود. با دوگانگی قوی و وجود جواب مجاز اولیه با بهینهٔ متناهی، کمینهٔ عبارت دوگان برابر بهینهٔ اولیه است. بردارهای $\boldsymbol\mu_c$ الزاماً یکتا نیستند: افزودن یک مضرب از بردار همه‌یک به هر $\boldsymbol\mu_c$، مقدار هدف دوگان را تغییر نمی‌دهد، زیرا سطرهای $\mathscr Y_{s\mid\bot}$ و مراکز نرمال‌اند. می‌توان در پیاده‌سازی یکی از مؤلفه‌های قید مرکز هر طبقه را حذف کرد و ضریب متناظر را صفر گرفت.
 
