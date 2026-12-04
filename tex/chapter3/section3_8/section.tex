@@ -1040,12 +1040,18 @@ m_{c,r}^{(\mathrm{KL})}(P)
 &=\sum_{u=1}^{K}P(u)\log\frac{P(u)}{\mathcal V_r(u)}
 -\sum_{u=1}^{K}P(u)\log\frac{P(u)}{\mathcal V_c(u)}.
 \end{align*}
+بردار سطری ضرایب حاشیهٔ دوتایی KL را به‌صورت
+\begin{equation}\label{cmp:eq:ch3-kl-margin-coefficients}
+a_{c,r}:=\log\mathcal V_c-\log\mathcal V_r
+\end{equation}
+تعریف می‌کنیم که لگاریتم در آن به‌صورت مؤلفه‌ای اعمال می‌شود.
 با حذف جمله‌های مشترک نتیجه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-kl-linear-margin}
 \boxed{
 m_{c,r}^{(\mathrm{KL})}(P)
 =\sum_{u=1}^{K}P(u)
-\log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}.
+\log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}
+=Pa_{c,r}^{\top}.
 }
 \end{equation}
 جمله‌های مربوط به $P(u)=0$ با قرارداد حدی
@@ -1058,8 +1064,7 @@ m_{c,r}^{(\mathrm{KL})}(P)
 رابطه~\eqref{cmp:eq:ch3-pairwise-decision-equality}
 در این حالت از رابطهٔ
 \begin{equation}\label{cmp:eq:ch3-kl-decision-hyperplane}
-\sum_{u=1}^{K}P(u)
-\log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}=0
+Pa_{c,r}^{\top}=0
 \end{equation}
 به دست می‌آید. این رابطه ابرصفحه‌ای گذرنده از مبدأ
 در فضای محیط $\mathbb R^K$ مشخص می‌کند که برش آن
@@ -1074,13 +1079,11 @@ $\mathsf H_{c,r}^{(\mathrm{KL})}$، داریم:
 &\quad=
 \left(
 \operatorname{span}
-\{\log\mathcal V_c-\log\mathcal V_1\}_{c=2}^{K}
+\{a_{c,1}\}_{c=2}^{K}
 \right)^\perp.
 \end{aligned}
 \end{equation}
-در این رابطه لگاریتم به‌صورت مؤلفه‌ای اعمال می‌شود.
-زیرا هر اختلاف لگاریتم دو مرکز، تفاضل دو اختلاف
-نسبت به مرکز نخست است. بعد این زیرفضا دست‌کم یک
+زیرا $a_{c,r}=a_{c,1}-a_{r,1}$، با قرارداد $a_{1,1}=0$. بعد این زیرفضا دست‌کم یک
 است؛ بااین‌حال، اشتراک آن با سیمپلکس الزاماً ناتهی نیست.
 در صورت انطباق دو مرکز، مجموعهٔ تساوی متناظر
 تمام فضای محیط است، نه یک ابرصفحهٔ غیرمنحط.
@@ -1089,8 +1092,7 @@ $\mathsf H_{c,r}^{(\mathrm{KL})}$، داریم:
 رابطه~\eqref{cmp:eq:ch3-strict-decision-region}
 از اشتراک سیمپلکس با نیم‌فضاهای
 \[
-\sum_{u=1}^{K}P(u)
-\log\frac{\mathcal V_c(u)}{\mathcal V_r(u)}>0,
+Pa_{c,r}^{\top}>0,
 \qquad r\ne c
 \]
 تشکیل می‌شود و در نتیجه محدب است.
@@ -1162,7 +1164,7 @@ $d_c^{(\mathrm{KL})}(P)$ و $d_r^{(\mathrm{KL})}(P)$ هستند.
 \boxed{
 h_{c,r}^{(\mathrm{KL})}(P)=
 \frac{m_{c,r}^{(\mathrm{KL})}(P)}
-{\|\log\mathcal V_c-\log\mathcal V_r\|_2}.
+{\|a_{c,r}\|_2}.
 }
 \end{equation}
 در نتیجه، حاشیهٔ دوتایی را می‌توان به‌صورت
@@ -1171,7 +1173,7 @@ h_{c,r}^{(\mathrm{KL})}(P)=
 \[
 \begin{aligned}
 m_{c,r}^{(\mathrm{KL})}(P)
-={}&\|\log\mathcal V_c-\log\mathcal V_r\|_2\\
+={}&\|a_{c,r}\|_2\\
 &{}\times h_{c,r}^{(\mathrm{KL})}(P).
 \end{aligned}
 \]
@@ -1179,7 +1181,7 @@ m_{c,r}^{(\mathrm{KL})}(P)
 \[
 h_{c,r}^{(\mathrm{KL})}(\mathcal V_c)=
 \frac{d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)}
-{\|\log\mathcal V_c-\log\mathcal V_r\|_2}.
+{\|a_{c,r}\|_2}.
 \]
 بنابراین نزدیک‌ترین مرکز رقیب برحسب KL لزوماً
 تعیین‌کنندهٔ نزدیک‌ترین ابرصفحه به مرکز مورد
