@@ -756,14 +756,14 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 از چندوجهی $\mathcal P_s(\pi_{\mathrm{mid}})$ در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، برای یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای خطی جهت‌های بالقوه را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-direction-space}
 E_s=\operatorname{span}\{\mathscr Y_{s\mid b}-\mathscr Y_{s\mid b_0}:b\in A_{X_s}\},
-\quad r_s^{\mathrm{rep}}=\dim E_s=\dim\operatorname{aff}(\mathcal P_s(\pi_{\mathrm{mid}})).
+\quad r_{\mathscr Y_s}=\dim E_s=\dim\operatorname{aff}(\mathcal P_s(\pi_{\mathrm{mid}})).
 \end{equation}
-انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_s^{\mathrm{rep}}\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
+انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_{\mathscr Y_s}\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-rank-bound}
 \operatorname{Im}J_{\mathscr Y}\subseteq\prod_{s=1}^n E_s,\qquad
-r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s^{\mathrm{rep}}\}.
+r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_{\mathscr Y_s}\}.
 \end{equation}
-با استفاده از جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، بعد آفین فضای مراکز هر طبقه در خانوادهٔ گره‌محور آزاد برابر است با $r_c^{\mathrm{ctr}}:=\dim(\sum_{X_s\in D_c}E_s)$. چون عملگر میانگین‌گیری در هر طبقه تصویر $\prod_{X_s\in D_c}E_s$ را روی همین مجموع خطی می‌فرستد، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_c^{\mathrm{ctr}}\}$.
+با استفاده از جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، بعد آفین فضای مراکز هر طبقه در خانوادهٔ گره‌محور آزاد برابر است با $r_{\mathcal V_c}:=\dim(\sum_{X_s\in D_c}E_s)$. چون عملگر میانگین‌گیری در هر طبقه تصویر $\prod_{X_s\in D_c}E_s$ را روی همین مجموع خطی می‌فرستد، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_{\mathcal V_c}\}$.
 
 فضای بالقوهٔ جهت‌های حافظ مراکز را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
@@ -775,19 +775,19 @@ r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s^{\mathrm{rep}}\}.
 \end{equation}
 بر اساس قضیهٔ رتبه و پوچی برای محدودسازی نگاشت تشکیل مراکز به حاصل‌ضرب فضاها، و با توجه به اینکه تغییرات بازنمایی تحت $J_{\mathscr Y}$ در همین حاصل‌ضرب قرار دارند،
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-dim}
-\dim\mathcal E=\sum_{s=1}^n r_s^{\mathrm{rep}}-\sum_{c=1}^K r_c^{\mathrm{ctr}},\qquad
+\dim\mathcal E=\sum_{s=1}^n r_{\mathscr Y_s}-\sum_{c=1}^K r_{\mathcal V_c},\qquad
 \mathcal T_{\mathscr Y}\subseteq\mathcal E.
 \end{equation}
 ازاین‌رو اختلاف ابعاد
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-gap}
 \dim\mathcal E-\dim\mathcal T_{\mathscr Y}
-=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}}-r_{\mathscr Y}+r_{\mathcal V}\ge0
+=\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}-r_{\mathscr Y}+r_{\mathcal V}\ge0
 \end{equation}
 شمار جهت‌های بالقوهٔ حافظ مراکز را که به‌صورت مستقل در مرتبهٔ اول توسط خانوادهٔ پارامتری قابل ایجاد نیستند، مشخص می‌کند. این مقدار یک اختلاف بعد است، نه فاصلهٔ متریکی یا کران خطای تراکم. تمامی رتبه‌ها و فضاهای بالا به داده و سیاست میانی مورد بررسی وابسته‌اند.
 
 اگر شرط
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-saturation}
-r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}}
+r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}
 \end{equation}
 برقرار باشد، به دلیل شمول و برابری ابعاد، $\mathcal T_{\mathscr Y}=\mathcal E$. این شرط را در این تحلیل اشباع ظرفیت هندسی حافظ مراکز می‌نامیم. اشباع فقط به فضای جهت‌های حافظ مراکز مربوط است و لزوماً مستلزم بیشینه بودن رتبهٔ ژاکوبین بازنمایی در همهٔ جهت‌ها نیست. شرط فوق قابل آزمون است؛ تحقق آن برای خانواده‌های پارامتری دلخواه یا نقاط حاصل از آموزش تضمین نشده است.
 
@@ -798,7 +798,7 @@ r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}
 \le r_\pi-r_{\mathcal V}
 \le|\theta_\bot|-r_{\mathcal V}.
 \end{equation}
-به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_s^{\mathrm{rep}}=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_c^{\mathrm{ctr}}=K-1$ خواهد بود. در نتیجه
+به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_{\mathscr Y_s}=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_{\mathcal V_c}=K-1$ خواهد بود. در نتیجه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-base-dimension}
 \dim\mathcal E=(n-K)(K-1).
 \end{equation}
