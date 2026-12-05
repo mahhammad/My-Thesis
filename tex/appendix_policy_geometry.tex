@@ -832,7 +832,35 @@ J_{\mathscr Y\mid\mathcal V}=J_{\mathscr Y}\operatorname{Proj}_{\ker J_{\mathcal
 \end{equation}
 نمایش داد. تصویر این ماتریس همان $\mathcal T_{\mathscr Y}$ است؛ بنابراین رتبهٔ آن برابر $r_{\mathscr Y}-r_{\mathcal V}$ و شرط اشباع معادل $\operatorname{rank}J_{\mathscr Y\mid\mathcal V}=\dim\mathcal E$ است. بااین‌حال، رتبه اندازهٔ مقادیر تکین ناصفر را مشخص نمی‌کند.
 
-برای هر جهت هندسی $h\in\mathcal T_{\mathscr Y}$، جواب کمترین نرم برای ایجاد آن در مرتبهٔ اول برابر $v=J_{\mathscr Y\mid\mathcal V}^{+}h$ است. این بردار در $\ker J_{\mathcal V}$ قرار دارد، زیرا فضای سطری $J_{\mathscr Y\mid\mathcal V}$ زیرمجموعهٔ $\ker J_{\mathcal V}$ است؛ ازاین‌رو $J_{\mathscr Y}v=h$. اگر رتبهٔ ماتریس مثبت و $\sigma_{\min}^{+}(J_{\mathscr Y\mid\mathcal V})$ کوچک‌ترین مقدار تکین ناصفر آن باشد،
+برای هر جهت هندسی $h\in\mathcal T_{\mathscr Y}$، جواب کمترین نرم اقلیدسی معادلهٔ $J_{\mathscr Y\mid\mathcal V}v=h$ برابر $v=J_{\mathscr Y\mid\mathcal V}^{+}h$ است \cite{BenIsraelGreville2003GeneralizedInverses}. این بردار در $\ker J_{\mathcal V}$ قرار دارد، زیرا فضای سطری $J_{\mathscr Y\mid\mathcal V}$ زیرمجموعهٔ $\ker J_{\mathcal V}$ است؛ ازاین‌رو $J_{\mathscr Y}v=h$. از طرفی، هر جواب معادلهٔ $J_{\mathscr Y}v=h$ که در $\ker J_{\mathcal V}$ قرار داشته باشد، جواب معادلهٔ نخست نیز هست. بنابراین جواب حاصل از شبه‌معکوس، کمترین نرم تغییر پارامتری لازم را تحت قید حفظ مراکز در مرتبهٔ اول دارد.
+
+برای بیان این نرم برحسب مقادیر تکین، فرض کنیم $r=r_{\mathscr Y}-r_{\mathcal V}>0$ و تجزیهٔ فشردهٔ مقادیر تکین ژاکوبین مؤثر به صورت
+\[
+J_{\mathscr Y\mid\mathcal V}
+=\sum_{i=1}^{r}\sigma_i u_i v_i^\top
+\]
+باشد که در آن $\sigma_i>0$ و مجموعه‌های بردارهای تکین چپ $u_i$ و راست $v_i$ هر یک متعامد و یکه‌اند. با توجه به تجزیهٔ متناظر شبه‌معکوس \cite{BenIsraelGreville2003GeneralizedInverses}، داریم
+\[
+J_{\mathscr Y\mid\mathcal V}^{+}
+=\sum_{i=1}^{r}\frac{1}{\sigma_i}v_i u_i^\top,
+\qquad
+J_{\mathscr Y\mid\mathcal V}^{+}u_i
+=\frac{1}{\sigma_i}v_i.
+\]
+بنابراین کمترین نرم تغییر پارامتری لازم برای ایجاد تغییر هندسی واحد در جهت $u_i$ برابر است با
+\[
+\|J_{\mathscr Y\mid\mathcal V}^{+}u_i\|_2
+=\left|\frac{1}{\sigma_i}\right|\|v_i\|_2
+=\frac{1}{\sigma_i}.
+\]
+از آنجا که بردارهای $u_i$ پایه‌ای متعامد و یکه برای $\mathcal T_{\mathscr Y}$ تشکیل می‌دهند، هر $h\in\mathcal T_{\mathscr Y}$ را می‌توان به صورت $h=\sum_{i=1}^{r}a_i u_i$ نوشت. در نتیجه،
+\[
+\|J_{\mathscr Y\mid\mathcal V}^{+}h\|_2^2
+=\sum_{i=1}^{r}\frac{a_i^2}{\sigma_i^2}
+\le
+\frac{\|h\|_2^2}{[\sigma_{\min}^{+}(J_{\mathscr Y\mid\mathcal V})]^2},
+\]
+که در آن $\sigma_{\min}^{+}(J_{\mathscr Y\mid\mathcal V})$ کوچک‌ترین مقدار تکین ناصفر ژاکوبین مؤثر است. برابری برای بردار تکین چپ متناظر با این مقدار تکین برقرار است؛ بنابراین
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-feasible-Jacobian-inverse-norm}
 \sup_{\substack{h\in\mathcal T_{\mathscr Y}\\\|h\|_2=1}}
 \|J_{\mathscr Y\mid\mathcal V}^{+}h\|_2
