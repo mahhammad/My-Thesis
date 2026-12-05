@@ -823,9 +823,9 @@ r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_s^{\mathrm{rep}}-\sum_c r_c^{\mathrm{ctr}
 از دید یادگیری، وابستگی سیاست نمونه‌ها به پارامترهای مشترک می‌تواند نوعی محدودیت ساختاری ایجاد کند که امکان سازگاری مستقل با تک‌تک نمونه‌ها را کاهش دهد. بنابراین محدودیتی که از دید بهینه‌سازی هندسی مانع دست‌یابی به بعضی جهت‌هاست، ممکن است به تعمیم کمک کند. این تعبیر یک فرضیهٔ قابل آزمون است: زیاد بودن شمار پارامترها یا حتی اشباع ظرفیت هندسی، به تنهایی بیش‌برازش را نتیجه نمی‌دهد، همان‌طور که کم بودن شمار پارامترها به تنهایی تعمیم مناسب را تضمین نمی‌کند. باید اثر انتخاب توابع امتیاز، منظم‌سازی، ساختار داده و روند آموزش را با ارزیابی برون‌نمونه‌ای بررسی کرد.
 
 \paragraph{تمایز رتبه و کیفیت شرطی نگاشت.}
-با قرارداد رابطهٔ~\eqref{cmp:eq:ch3-geometry-effective-representation-Jacobian}، $\Pi_{\mathcal V}$ فرافکن متعامد روی $\ker J_{\mathcal V}$ است. نگاشت خطی‌شدهٔ تغییرات پارامتری مجاز به تغییرات بازنمایی‌ها را می‌توان با ماتریس
+مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-center-null-projector}، $\operatorname{Proj}_{\ker J_{\mathcal V}}$ فرافکن متعامد روی $\ker J_{\mathcal V}$ است. از خواص شبه‌معکوس مور--پنروز، $J_{\mathcal V}^{\dagger}J_{\mathcal V}$ فرافکن متعامد روی فضای سطری $J_{\mathcal V}$ است؛ تفاضل آن از ماتریس همانی، فرافکن روی فضای پوچ را به دست می‌دهد. نگاشت خطی‌شدهٔ تغییرات پارامتری مجاز به تغییرات بازنمایی‌ها را می‌توان با ماتریس
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-feasible-Jacobian}
-J_{\mathscr Y\mid\mathcal V}=J_{\mathscr Y}\Pi_{\mathcal V}
+J_{\mathscr Y\mid\mathcal V}=J_{\mathscr Y}\operatorname{Proj}_{\ker J_{\mathcal V}}
 \end{equation}
 نمایش داد. تصویر این ماتریس همان $\mathcal T_{\mathscr Y}$ است؛ بنابراین رتبهٔ آن برابر $r_{\mathscr Y}-r_{\mathcal V}$ و شرط اشباع معادل $\operatorname{rank}J_{\mathscr Y\mid\mathcal V}=\dim\mathcal E$ است. بااین‌حال، رتبه اندازهٔ مقادیر تکین ناصفر را مشخص نمی‌کند.
 
