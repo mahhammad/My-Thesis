@@ -499,11 +499,15 @@ J_{\mathscr Y}&=\frac{\partial\operatorname{vec}(\mathscr Y)}{\partial\theta_\bo
 J_{\mathcal V}=\frac{\partial\operatorname{vec}(\mathcal V)}{\partial\theta_\bot}
 \end{aligned}
 \]
-تعریف می‌کنیم. رتبهٔ این ماتریس‌ها را به‌ترتیب با $r_\pi$، $r_{\mathscr Y}$ و $r_{\mathcal V}$ و شمار پارامترهای آغاز را با $|\theta_\bot|$ نشان می‌دهیم. هستهٔ نگاشت خطی $L:U\to W$ را با $\ker L$ نشان می‌دهیم:
+تعریف می‌کنیم. رتبهٔ این ماتریس‌ها را به‌ترتیب با $r_\pi$، $r_{\mathscr Y}$ و $r_{\mathcal V}$ و شمار پارامترهای آغاز را با $|\theta_\bot|$ نشان می‌دهیم. \phantomsection\label{cmp:ch3-linear-map-kernel-image}
+هسته و تصویر نگاشت خطی $L:U\to W$ را به‌ترتیب با $\ker L$ و $\operatorname{Im}(L)$ نشان می‌دهیم:
 \[
-\ker L:=\{u\in U\mid L(u)=0\}.
+\begin{aligned}
+\ker L&:=\{u\in U\mid L(u)=0\},\\
+\operatorname{Im}(L)&:=\{L(u)\mid u\in U\}.
+\end{aligned}
 \]
-هستهٔ نگاشت خطی زیرفضایی از دامنهٔ آن است. از قاعدهٔ زنجیره‌ای نتیجه می‌شود
+هسته و تصویر نگاشت خطی به‌ترتیب زیرفضاهایی از دامنهٔ $U$ و فضای مقصد $W$ هستند. از قاعدهٔ زنجیره‌ای نتیجه می‌شود
 \[
 \ker J_\pi\subseteq\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V},
 \qquad
@@ -667,6 +671,14 @@ r_\pi\le K(d-1)=3(10-1)=27.
 اگر افزون بر فرض‌های فوق، ژاکوبین مراکز بیشینهٔ رتبهٔ ممکن، یعنی $r_{\mathcal V}=K(K-1)=6$، را داشته باشد، این کران به $21$ کاهش می‌یابد. بنابراین حتی بدون فرض رتبهٔ بیشینهٔ ژاکوبین مراکز، اشباع ظرفیت آزاد در این مثال ناممکن است؛ بااین‌حال، این محدودیت به معنی ناممکن بودن دستیابی به یک آرایش مطلوب یا طبقه‌بندی مناسب نیست.
 
 علاوه بر پوشش جهت‌های هندسی، اندازهٔ تغییرات بازنمایی‌ها در این جهت‌ها نیز اهمیت دارد. برای بررسی این موضوع، یک جهت دلخواه تغییر پارامترهای آغاز $\delta\theta_\bot$ را در نظر می‌گیریم. تغییر مراکز در مرتبهٔ اول برابر $J_{\mathcal V}\delta\theta_\bot$ است؛ بنابراین برای حفظ مراکز در این مرتبه، باید مؤلفهٔ واقع در هستهٔ $J_{\mathcal V}$ را از جهت تغییر پارامترها استخراج کنیم. این مؤلفه از تصویر متعامد جهت مذکور روی هسته به دست می‌آید.
+
+\phantomsection\label{cmp:ch3-orthogonal-projector-definition}
+در یک فضای ضرب داخلی متناهی‌بعد $U$، فرافکن متعامد روی زیرفضای $M\subseteq U$ را با $\operatorname{Proj}_M$ نشان می‌دهیم. برای هر $u\in U$، بردار $\operatorname{Proj}_M(u)$ عضو یکتای $M$ است که اختلاف آن با $u$ بر $M$ عمود باشد؛ به عبارت دیگر،
+\[
+\operatorname{Proj}_M(u)\in M,\qquad
+u-\operatorname{Proj}_M(u)\in M^\perp.
+\]
+این بردار نزدیک‌ترین عضو $M$ به $u$ در نرم القاشده از ضرب داخلی است. در این تحلیل، فضای پارامترها را با ضرب داخلی اقلیدسی در نظر می‌گیریم.
 
 از خواص شبه‌معکوس مور--پنروز، $J_{\mathcal V}^{+}J_{\mathcal V}$ فرافکن متعامد روی فضای سطری ژاکوبین مراکز، یعنی مکمل متعامد هستهٔ آن، است \cite{BenIsraelGreville2003GeneralizedInverses}. با کم کردن این فرافکن از ماتریس همانی، فرافکن متعامد روی هستهٔ ژاکوبین مراکز به دست می‌آید (شکل~\ref{cmp:fig:ch3-geometry-center-null-projection} را ببینید):
 \begin{equation}\label{cmp:eq:ch3-geometry-center-null-projector}
