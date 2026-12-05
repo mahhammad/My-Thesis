@@ -743,15 +743,14 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 \label{app:geometry-capacity}
 
 \paragraph{فضای جهت‌های حافظ مراکز.}
-عملگر خطی میانگین‌گیری طبقه‌ای را در قرارداد برداری‌سازی سازگار با ژاکوبین‌ها با $\mathsf A$ نشان می‌دهیم؛ بنابراین $J_{\mathcal V}=\mathsf A J_{\mathscr Y}$. فضای تغییرات هندسی دست‌یافتنی مرتبهٔ اول با حفظ مراکز برابر است با
+با توجه به خطی بودن نگاشت تشکیل مراکز در رابطهٔ~\eqref{cmp:eq:ch3-class-centers-matrix}، فضای تغییرات هندسی دست‌یافتنی مرتبهٔ اول با حفظ مراکز برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-geometric-tangent}
 \mathcal T_{\mathscr Y}
-=J_{\mathscr Y}(\ker J_{\mathcal V})
-=\operatorname{Im}J_{\mathscr Y}\cap\ker\mathsf A,
+=J_{\mathscr Y}(\ker J_{\mathcal V}),
 \qquad
 \dim\mathcal T_{\mathscr Y}=r_{\mathscr Y}-r_{\mathcal V}.
 \end{equation}
-برابری دو توصیف از $J_{\mathcal V}=\mathsf A J_{\mathscr Y}$ و بعد از محدودسازی ژاکوبین و قضیهٔ رتبه و پوچی حاصل می‌شود.
+به دلیل خطی بودن نگاشت تشکیل مراکز، $\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V}$ است. بنابراین هستهٔ محدودسازی $J_{\mathscr Y}$ به $\ker J_{\mathcal V}$ دقیقاً $\ker J_{\mathscr Y}$ است و بعد تصویر از قضیهٔ رتبه و پوچی به دست می‌آید.
 
 \paragraph{ظرفیت هندسهٔ پایه و محدودیت خانوادهٔ پارامتری.}
 از چندوجهی $\mathcal P_s(\pi_{\mathrm{mid}})$ در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، برای یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای خطی جهت‌های بالقوه را تعریف می‌کنیم:
@@ -768,9 +767,13 @@ r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_s^{\mathrm{rep}}\}.
 
 فضای بالقوهٔ جهت‌های حافظ مراکز را تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
-\mathcal E=\left(\prod_{s=1}^nE_s\right)\cap\ker\mathsf A.
+\mathcal E=
+\left\{(\delta\mathscr Y_s)_{s=1}^n\in\prod_{s=1}^n E_s
+\;\middle|\;
+\sum_{X_s\in D_c}\delta\mathscr Y_s=0,\ \forall c
+\right\}.
 \end{equation}
-بر اساس قضیهٔ رتبه و پوچی برای محدودسازی $\mathsf A$ به حاصل‌ضرب فضاها،
+بر اساس قضیهٔ رتبه و پوچی برای محدودسازی نگاشت تشکیل مراکز به حاصل‌ضرب فضاها، و با توجه به اینکه تغییرات بازنمایی تحت $J_{\mathscr Y}$ در همین حاصل‌ضرب قرار دارند،
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-dim}
 \dim\mathcal E=\sum_{s=1}^n r_s^{\mathrm{rep}}-\sum_{c=1}^K r_c^{\mathrm{ctr}},\qquad
 \mathcal T_{\mathscr Y}\subseteq\mathcal E.
