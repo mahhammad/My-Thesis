@@ -668,12 +668,38 @@ r_\pi\le K(d-1)=3(10-1)=27.
 
 علاوه بر پوشش جهت‌های هندسی، اندازهٔ تغییرات بازنمایی‌ها در این جهت‌ها نیز اهمیت دارد. برای بررسی این موضوع، یک جهت دلخواه تغییر پارامترهای آغاز $\delta\theta_\bot$ را در نظر می‌گیریم. تغییر مراکز در مرتبهٔ اول برابر $J_{\mathcal V}\delta\theta_\bot$ است؛ بنابراین برای حفظ مراکز در این مرتبه، باید مؤلفهٔ واقع در هستهٔ $J_{\mathcal V}$ را از جهت تغییر پارامترها استخراج کنیم. این مؤلفه از تصویر متعامد جهت مذکور روی هسته به دست می‌آید.
 
-از خواص شبه‌معکوس مور--پنروز، $J_{\mathcal V}^{+}J_{\mathcal V}$ فرافکن متعامد روی فضای سطری ژاکوبین مراکز، یعنی مکمل متعامد هستهٔ آن، است \cite{BenIsraelGreville2003GeneralizedInverses}. با کم کردن این فرافکن از ماتریس همانی، فرافکن متعامد روی هستهٔ ژاکوبین مراکز به دست می‌آید:
+از خواص شبه‌معکوس مور--پنروز، $J_{\mathcal V}^{+}J_{\mathcal V}$ فرافکن متعامد روی فضای سطری ژاکوبین مراکز، یعنی مکمل متعامد هستهٔ آن، است \cite{BenIsraelGreville2003GeneralizedInverses}. با کم کردن این فرافکن از ماتریس همانی، فرافکن متعامد روی هستهٔ ژاکوبین مراکز به دست می‌آید (شکل~\ref{cmp:fig:ch3-geometry-center-null-projection} را ببینید):
 \begin{equation}\label{cmp:eq:ch3-geometry-center-null-projector}
 \operatorname{Proj}_{\ker J_{\mathcal V}}
 =I_{|\theta_\bot|}-J_{\mathcal V}^{+}J_{\mathcal V}
 \end{equation}
-که در آن $I_{|\theta_\bot|}$ ماتریس همانی در فضای پارامترهای آغاز و $J_{\mathcal V}^{+}$ شبه‌معکوس مور--پنروز ژاکوبین مراکز است. با اعمال این فرافکن به جهت دلخواه تغییر پارامترها، تغییری در هستهٔ $J_{\mathcal V}$ به دست می‌آید. اثر این تغییر بر برداری‌سازی بازنمایی‌ها در مرتبهٔ اول برابر است با
+که در آن $I_{|\theta_\bot|}$ ماتریس همانی در فضای پارامترهای آغاز و $J_{\mathcal V}^{+}$ شبه‌معکوس مور--پنروز ژاکوبین مراکز است.
+
+\begin{figure}[htbp]
+\centering
+\begin{LTR}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[teal!75!black,thin] (-.65,0) -- (5.8,0);
+  \draw[orange!85!black,thin] (0,-.55) -- (0,3.55);
+  \node[anchor=west,teal!75!black] at (5.8,0) {$\ker J_{\mathcal V}$};
+  \node[anchor=south,orange!85!black] at (0,3.55) {$(\ker J_{\mathcal V})^\perp$};
+  \draw[gray,dashed] (0,2.65) -- (4.6,2.65) -- (4.6,0);
+  \draw[black!65,thin] (0,.18) -- (.18,.18) -- (.18,0);
+  \draw[->,very thick,orange!85!black] (0,0) -- (0,2.65)
+    node[midway,left=4pt] {$J_{\mathcal V}^{+}J_{\mathcal V}\delta\theta_\bot$};
+  \draw[->,very thick,teal!75!black] (0,0) -- (4.6,0)
+    node[midway,below=5pt] {$(I-J_{\mathcal V}^{+}J_{\mathcal V})\delta\theta_\bot$};
+  \draw[->,very thick,blue!75!black] (0,0) -- (4.6,2.65)
+    node[pos=.59,above left=2pt] {$\delta\theta_\bot$};
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{LTR}
+\caption[تجزیهٔ متعامد جهت تغییر پارامترهای آغاز]{تجزیهٔ متعامد جهت تغییر پارامترهای آغاز به مؤلفه‌های حافظ (سبز) و تغییردهندهٔ (نارنجی) مراکز در مرتبهٔ اول. در واقع شکل، تجزیهٔ متعامد زیر را نشان می‌دهد:
+\(\delta\theta_\bot=J_{\mathcal V}^{+}J_{\mathcal V}\delta\theta_\bot+(I-J_{\mathcal V}^{+}J_{\mathcal V})\delta\theta_\bot\).}
+\label{cmp:fig:ch3-geometry-center-null-projection}
+\end{figure}
+
+با اعمال این فرافکن به جهت دلخواه تغییر پارامترها، تغییری در هستهٔ $J_{\mathcal V}$ به دست می‌آید. اثر این تغییر بر برداری‌سازی بازنمایی‌ها در مرتبهٔ اول برابر است با
 \[
 J_{\mathscr Y}\operatorname{Proj}_{\ker J_{\mathcal V}}\delta\theta_\bot.
 \]
