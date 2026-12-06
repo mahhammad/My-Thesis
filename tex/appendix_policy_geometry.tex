@@ -32,7 +32,7 @@
 
 مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-joint-fixed-mid}، برای یک سیاست میانی مشخص، فضای هم‌زمان تمام مراکز در قرارداد بسته حاصل‌ضرب $\prod_{c=1}^K\mathcal P_c^{\mathrm{ctr}}(\pi_{\mathrm{mid}})$ و در قرارداد اصلی درون نسبی این حاصل‌ضرب است. برای اثبات این نتایج کافی است توجه کنیم که انتخاب مستقل یک عضو از هر $\mathcal P_s(\pi_{\mathrm{mid}})$ معادل انتخاب مستقل ضرایب ترکیب محدب برای نمونهٔ متناظر است. میانگین همهٔ چنین انتخاب‌هایی دقیقاً تعریف جمع مینکوفسکی مقیاس‌یافته است. همچنین تصویر خطی درون نسبی یک چندوجهی ناتهی، درون نسبی تصویر آن است؛ ازاین‌رو محدود کردن احتمال‌ها به مقادیر اکیداً مثبت نیز نتیجهٔ بیان‌شده را به دست می‌دهد. به‌طور خاص، بعد آفین فضای مراکز یک طبقه ممکن است از بعد آفین فضای بازنمایی هر یک از اعضای آن بیشتر باشد، زیرا جهت‌های قابل تغییر در نمونه‌های مختلف الزاماً یکسان نیستند.
 
-در فضای محیط بازنمایی‌ها، مستقل از قیود سیاست، نگاشت $\mathscr Y\mapsto\mathcal V$ خطی است و هر آرایش دلخواه مراکز در $(\Delta_K)^K$ را می‌توان با قرار دادن تمام اعضای هر طبقه روی مرکز همان طبقه ایجاد کرد. تغییرات سطری $\delta_s$ که مجموع مؤلفه‌های هر یک صفر است، مراکز را حفظ می‌کنند اگر و تنها اگر $\sum_{X_s\in D_c}\delta_s=0$ برای تمام $c$ برقرار باشد. بعد فضای خطی چنین تغییراتی برابر است با $(n-K)(K-1)$: در هر طبقه $|D_c|(K-1)$ درجهٔ آزادی سطری داریم و قید میانگین $K-1$ درجهٔ مستقل را حذف می‌کند. این عدد بعد فضای تغییرات در محیط آفین است، نه تعداد درجات آزادی واقعاً قابل ایجاد با سیاست؛ قیود سیمپلکس و نگاشت سیاست ممکن است آن را کاهش دهند.
+در فضای محیط بازنمایی‌ها، مستقل از قیود سیاست، هر آرایش دلخواه مراکز در $(\Delta_K)^K$ را می‌توان با قرار دادن تمام اعضای هر طبقه روی مرکز همان طبقه ایجاد کرد. بعد فضای تغییرات حافظ مراکز در محیط آفین، مطابق حالت بعد کامل رابطهٔ~\eqref{cmp:eq:ch3-geometry-parametric-full-base-dimension}، برابر $(n-K)(K-1)$ است؛ قیود سیاست ممکن است ظرفیت واقعی را کاهش دهند.
 
 
 \section{کران‌های دست‌یابی به هندسهٔ هدف}
@@ -516,12 +516,8 @@ $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}\gets\min_s\widetilde\gam
 \subsection{نگاشت پارامتری و درجات آزادی مرتبهٔ اول}
 \label{app:geometry-parametric-rank}
 
-\paragraph{خانوادهٔ پارامتری برای یک سیاست میانی مشخص.}
-برخلاف تحلیل خانوادهٔ ناپارامتری گره‌محور آزاد در زیربخش~\ref{cmp:subsec:ch3-policy-geometry-map}، در اینجا خانوادهٔ پارامتری معرفی‌شده در رابطه~\eqref{cmp:eq:ch3-parametric-score-matrix} را در نظر می‌گیریم. در این خانواده، امتیازهای آغاز نمونه‌های مختلف می‌توانند متفاوت باشند، اما از توابعی با پارامترهای مشترک حاصل می‌شوند. فرض می‌کنیم پارامترهای آغاز از پارامترهای میانی جدا باشند:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-split}
-\theta=(\theta_{\bot},\theta_{\mathrm{mid}}).
-\end{equation}
-این جداسازی به معنی استقلال سیاست آغاز نمونه‌ها از یکدیگر نیست؛ بلکه تنها امکان تغییر پارامترهای آغاز بدون تغییر سیاست میانی را فراهم می‌کند. در ادامه، داده، گراف عمودی، پارامترهای گشت و $\theta_{\mathrm{mid}}$ ثابت‌اند. دامنهٔ پارامترهای آغاز را در تحلیل موضعی، مجموعه‌ای باز در فضای اقلیدسی فرض می‌کنیم و توابع امتیاز را در همسایگی نقطهٔ مورد بررسی به‌طور پیوسته مشتق‌پذیر می‌گیریم. تمام امتیازها در این دامنه متناهی‌اند.
+\paragraph{مشتق احتمال‌های آغاز و بازنمایی‌ها.}
+با فرض‌های تحلیل پارامتری در زیربخش~\ref{cmp:subsubsec:ch3-parametric-policy-freedom} و تفکیک پارامترها در رابطهٔ~\eqref{cmp:eq:ch3-geometry-parametric-start-split}، جداسازی پارامترهای آغاز و میانی به معنی استقلال احتمال‌های آغاز نمونه‌ها نیست. 
 
 برای سیاست مشترک، احتمال‌های آغاز از رابطه~\eqref{cmp:eq:ch3-fixed-policy-softmax} با محدودسازی به ویژگی‌های موجود نمونه حاصل می‌شوند:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-probs}
@@ -532,22 +528,14 @@ $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}\gets\min_s\widetilde\gam
 \end{equation}
 برای خانوادهٔ طبقه‌محور، در گشت آموزشی از عضو متناظر با طبقهٔ واقعی مبدأ استفاده می‌شود؛ در صورت استقلال بلوک‌های پارامترهای طبقه‌ها، تحلیل به هر بلوک نیز اعمال می‌شود. در صورت اشتراک پارامتر میان طبقه‌ها، همهٔ بلوک‌های بازنمایی و مراکز باید هم‌زمان بررسی شوند.
 
-برای سیاست میانی مورد بررسی، نقاط $\mathscr Y_{s\mid b}$ در رابطه~\eqref{cmp:eq:ch3-geometry-initial-feature-points} مشخص‌اند. اگر سطرهای ماتریس $\mathscr Y_{s\mid\bot}\in\mathbb R^{d_s\times K}$ را به‌ترتیب ویژگی‌های موجود، همین نقاط قرار دهیم و $\boldsymbol\pi_{s,\bot}$ را بردار سطری احتمال‌های آغاز بگیریم، مطابق رابطه~\eqref{cmp:eq:ch3-geometry-origin-representation} داریم:
+با تثبیت سیاست میانی، صورت پارامتری رابطهٔ~\eqref{cmp:eq:ch3-geometry-origin-representation} و رابطهٔ تشکیل مراکز برای مشتق‌گیری به شکل زیر است:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-representation}
 \mathscr Y_s(\theta_\bot)=\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathscr Y_{s\mid\bot},
 \qquad
 \mathcal V_c(\theta_\bot)=\frac{1}{|D_c|}\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}(\theta_\bot)\mathscr Y_{s\mid\bot}.
 \end{equation}
-هرچند بازنمایی نسبت به احتمال‌های آغاز خطی است، نگاشت پارامترها به احتمال‌ها عموماً غیرخطی است. به‌ویژه، اشتراک پارامترها و تفاوت مجموعه‌های $A_{X_s}$ مانع از آن می‌شوند که احتمال‌های آغاز نمونه‌ها را مستقل از یکدیگر تغییر دهیم. بنابراین جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، برای یک سیاست میانی مشخص، برای این خانوادهٔ مقید یک کران بیرونی است و لزوماً فضای دقیق مراکز دست‌یافتنی نیست. محدب بودن فضای جواب‌های خانوادهٔ گره‌محور آزاد نیز به خانوادهٔ پارامتری تعمیم داده نمی‌شود.
-
-\paragraph{نگاشت‌ها و مجموعه‌های هم‌ارزش.}
-بردار حاصل از کنار هم قرار دادن احتمال‌های مجاز آغاز تمام نمونه‌های مرجع را با $\boldsymbol\pi_\bot(\theta_\bot)$ نشان می‌دهیم؛ مؤلفه‌های ناموجود در آن وارد نمی‌شوند. منظور از سیاست مؤثر در این تحلیل، مقادیر این احتمال‌ها روی دادهٔ مرجع است، نه برابری تابع سیاست روی تمام نمونه‌های ممکن خارج از مرجع. برای سیاست میانی مورد بررسی، زنجیرهٔ نگاشت‌ها به شکل زیر است:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-chain}
-\theta_\bot\longmapsto\boldsymbol\pi_\bot(\theta_\bot)
-\longmapsto\mathscr Y(\theta_\bot)
-\longmapsto\mathcal V(\theta_\bot).
-\end{equation}
-دو نگاشت آخر خطی‌اند؛ نگاشت مراکز از بازنمایی‌ها همان رابطه~\eqref{cmp:eq:ch3-class-centers-matrix} است.
+\paragraph{مجموعه‌های هم‌ارزش.}
+زنجیرهٔ نگاشت رابطهٔ~\eqref{cmp:eq:ch3-geometry-parametric-start-chain} مبنای تعریف مجموعه‌های زیر است. اشتراک پارامترها و ماسک‌ها می‌توانند استقلال انتخاب‌های آغاز را از بین ببرند؛ بنابراین جمع مینکوفسکی رابطهٔ~\eqref{cmp:eq:ch3-geometry-center-minkowski} در این خانوادهٔ مقید صرفاً یک کران بیرونی است.
 
 فرض کنیم $\theta_\bot^{\mathrm{ref}}$ پارامتر مرجع و $\mathscr Y^{\mathrm{ref}},\mathcal V^{\mathrm{ref}},\boldsymbol\pi_\bot^{\mathrm{ref}}$ خروجی‌های متناظر با آن باشند. مجموعه‌های پارامترهای هم‌سیاست، هم‌بازنمایی و هم‌مرکز را به‌ترتیب تعریف می‌کنیم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-fiber-sets}
@@ -577,29 +565,10 @@ $\widetilde\gamma^{\mathrm{opt}}_{\mathrm{independent}}\gets\min_s\widetilde\gam
 \end{equation}
 این ماتریس $K\times|\theta_\bot|$ است. حساسیت بازنمایی به پارامترهای آغاز هم به تفاوت نقاط هندسی ویژگی‌های آغازین و هم به حساسیت توابع امتیاز وابسته است. وابستگی پارامترها میان نمونه‌ها با به‌کارگیری همان ستون‌های پارامتر در ژاکوبین تمام نمونه‌ها حفظ می‌شود.
 
-ژاکوبین‌های سه نگاشت خروجی نسبت به پارامترهای آغاز را با
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-jacobians}
-J_\pi=\frac{\partial\boldsymbol\pi_\bot}{\partial\theta_\bot},\qquad
-J_{\mathscr Y}=\frac{\partial\operatorname{vec}(\mathscr Y)}{\partial\theta_\bot},\qquad
-J_{\mathcal V}=\frac{\partial\operatorname{vec}(\mathcal V)}{\partial\theta_\bot}
-\end{equation}
-نشان می‌دهیم. درایه‌های $\boldsymbol\pi_\bot$ در این رابطه به شکل یک بردار ستونی مرتب شده‌اند. در هر قرارداد سازگار برداری‌سازی، نگاشت خطی از احتمال‌ها به بازنمایی‌ها و سپس به مراکز را می‌توان با ماتریس‌هایی نمایش داد؛ بنابراین طبق قاعدهٔ زنجیره‌ای، $J_{\mathscr Y}$ حاصل ضرب یک ماتریس ثابت در $J_\pi$ و $J_{\mathcal V}$ حاصل ضرب یک ماتریس ثابت در $J_{\mathscr Y}$ است. در نتیجه:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-kernel-inclusion}
-\boxed{\ker J_\pi\subseteq\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V}.}
-\end{equation}
-با تعریف رتبه‌ها به‌صورت
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-ranks}
-r_\pi:=\operatorname{rank}J_\pi,\qquad
-r_{\mathscr Y}:=\operatorname{rank}J_{\mathscr Y},\qquad
-r_{\mathcal V}:=\operatorname{rank}J_{\mathcal V},
-\end{equation}
-از رابطهٔ شمول نتیجه می‌شود که
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-rank-inclusion}
-0\le r_{\mathcal V}\le r_{\mathscr Y}\le r_\pi\le|\theta_\bot|.
-\end{equation}
+ژاکوبین‌های کلی در رابطهٔ~\eqref{cmp:eq:ch3-geometry-parametric-start-jacobians} معرفی شده‌اند. از خطی بودن دو نگاشت آخر، ژاکوبین بازنمایی‌ها حاصل ضرب یک ماتریس ثابت در ژاکوبین سیاست و ژاکوبین مراکز حاصل ضرب یک ماتریس ثابت در ژاکوبین بازنمایی‌هاست؛ این همان استدلال روابط~\eqref{cmp:eq:ch3-geometry-parametric-kernel-inclusion} و~\eqref{cmp:eq:ch3-geometry-parametric-rank-inclusion} است.
 
 \paragraph{تفکیک درجات آزادی مرتبهٔ اول.}
-فضاهای پوچ فوق، جهت‌های تغییر پارامتر را مشخص می‌کنند که به‌ترتیب سیاست مؤثر، بازنمایی‌ها و مراکز را در مرتبهٔ اول ثابت نگه می‌دارند. برای تمایز افزونگی پارامترسازی از چندگانگی واقعی سیاست و هندسه، باید فضای پوچ کوچک‌تر را از فضای پوچ بزرگ‌تر خارج‌قسمت بگیریم. به‌طور مشخص، از قضیهٔ رتبه و پوچی داریم:
+برای توجیه تفکیک رابطهٔ~\eqref{cmp:eq:ch3-geometry-freedom-summary} به‌صورت ابعاد فضاهای خارج‌قسمت، از قضیهٔ رتبه و پوچی داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-freedom-decomposition}
 \boxed{\begin{aligned}
 \dim\ker J_\pi&=|\theta_\bot|-r_\pi,\\
@@ -607,8 +576,6 @@ r_{\mathcal V}:=\operatorname{rank}J_{\mathcal V},
 \dim\bigl(\ker J_{\mathcal V}/\ker J_{\mathscr Y}\bigr)&=r_{\mathscr Y}-r_{\mathcal V}.
 \end{aligned}}
 \end{equation}
-سطر نخست آزادی تغییر پارامتر بدون تغییر مرتبهٔ اول سیاست، سطر دوم آزادی مؤثر تغییر سیاست با حفظ بازنمایی‌ها، و سطر سوم آزادی تغییر بازنمایی‌ها با حفظ مراکز را بیان می‌کند. بعد فضای تغییرات مرتبهٔ اول مراکز نیز $r_{\mathcal V}$ است. مجموع این چهار مقدار برابر $|\theta_\bot|$ خواهد بود.
-
 برای اثبات تعبیر سطر دوم، نگاشت $J_\pi$ را به $\ker J_{\mathscr Y}$ محدود می‌کنیم. هستهٔ این محدودسازی دقیقاً $\ker J_\pi$ است؛ بنابراین بعد تصویر برابر $\dim\ker J_{\mathscr Y}-\dim\ker J_\pi=r_\pi-r_{\mathscr Y}$ است. به همین ترتیب، محدودسازی $J_{\mathscr Y}$ به $\ker J_{\mathcal V}$ دارای هستهٔ $\ker J_{\mathscr Y}$ است و بعد تصویر آن برابر $r_{\mathscr Y}-r_{\mathcal V}$ خواهد بود. این استدلال در هر نقطهٔ مشتق‌پذیری برقرار است و به فرض رتبهٔ ثابت نیاز ندارد؛ اما در این مرحله صرفاً دربارهٔ تغییرات مرتبهٔ اول صحبت می‌کنیم.
 
 \paragraph{کران‌های رتبه و وابستگی به داده.}
@@ -695,36 +662,18 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 \subsection{سیاست ثابت ماتریسی، شمار ویژگی‌ها و ماسک}
 \label{app:geometry-fixed-freedoms}
 
-\paragraph{حالت خاص سیاست ثابت ماتریسی: یکتایی و چندگانگی سراسری.}
-برای شناخت دقیق‌تر شرایط یکتایی، خانوادهٔ ثابت ماتریسی رابطه~\eqref{cmp:eq:ch3-fixed-policy-matrix} را برای یک سیاست میانی مشخص بررسی می‌کنیم. ابتدا حالت طبقه‌محور با سطر آغاز مستقل برای هر طبقه و بدون ویژگی ناموجود را در نظر می‌گیریم. تعداد امتیازهای آغاز هر طبقه $d$ است و به دلیل ناوردایی نرمال‌سازی با بیشینهٔ هموار نسبت به جمع یک ثابت، تعداد درجات آزادی مؤثر آن $d-1$ است. تعداد طبقه‌ها $K$ لزوماً برابر $d$ نیست.
-
-چون همهٔ نمونه‌ها مجموعهٔ یکسانی از ویژگی‌ها دارند، بردار احتمال آغاز $\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d)$ در تمام نمونه‌های طبقهٔ $c$ یکسان است. با ترتیب ثابت ویژگی‌ها، تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-average-U}
-\overline{\mathscr Y}_{c\mid\bot}:=\frac{1}{|D_c|}\sum_{X_s\in D_c}\mathscr Y_{s\mid\bot},\qquad
-\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}.
-\end{equation}
-در خانوادهٔ طبقه‌محور، $\mathscr Y_{s\mid\bot}$ با استفاده از سیاست میانی همان طبقه ساخته می‌شود. برای یک مرکز دست‌یافتنی $\mathcal V_c^{\mathrm{ref}}$، مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ آن برابر است با
+\paragraph{صورت دقیق مجموعهٔ هم‌مرکز و بازیابی احتمال‌های آغاز.}
+با فرض مجموعهٔ ویژگی‌های موجود یکسان و بردار احتمال مرجع اکیداً مثبت، مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-fixed-start-average-U} مجموعهٔ احتمال‌های آغاز بازتولیدکنندهٔ مرکز طبقهٔ $c$ برابر است با
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-fiber}
 \{\boldsymbol\pi_\bot^{(c)}\in\operatorname{relint}(\Delta_d):\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}=\mathcal V_c^{\mathrm{ref}}\}.
 \end{equation}
-این مجموعه محدب است. چون $\overline{\mathscr Y}_{c\mid\bot}\mathbf1_K=\mathbf1_d$، شرط $\delta \boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}=0$ نرمال ماندن احتمال‌ها را نیز نتیجه می‌دهد. برای بردار احتمال آغاز مرجعِ اکیداً مثبت، حرکت‌های کافی کوچک در تمام جهت‌های پوچ ممکن‌اند؛ بنابراین بعد آفین مجموعهٔ جواب‌ها دقیقاً برابر است با
-\begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-dim}
-\boxed{d-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot}).}
-\end{equation}
-از این رابطه سه نتیجه حاصل می‌شود: اگر $d>K$ باشد، به دلیل $\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})\le K$، چندگانگی احتمال‌های آغاز تضمین می‌شود؛ اگر $d\le K$ باشد، شرط لازم و کافی یکتایی برای هر بردار احتمال آغاز مرجعِ اکیداً مثبت، رتبهٔ سطری کامل $\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})=d$ است. در حالت خاص $d=K$ و رتبهٔ کامل، احتمال آغاز یکتا به شکل
+این مجموعه محدب است و بعد آن در رابطهٔ~\eqref{cmp:eq:ch3-geometry-fixed-start-center-dim} بیان شد. در حالت خاص $d=K$ و رتبهٔ سطری کامل، احتمال آغاز یکتا به‌صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-inverse}
 \boldsymbol\pi_\bot^{(c)}=\mathcal V_c^{\mathrm{ref}}\overline{\mathscr Y}_{c\mid\bot}^{-1}
 \end{equation}
 به دست می‌آید. این یکتایی سراسری و در فضای احتمال‌هاست، نه در فضای امتیازهای خام. برای هدفی که دست‌یافتنی بودن آن معلوم نیست، باید اعتبار بردار حاصل از وارون‌سازی نیز بررسی شود.
 
-برای حفظ تمام بازنمایی‌های طبقه، ماتریس‌ها را به‌صورت افقی کنار هم قرار می‌دهیم: $[\mathscr Y_{s\mid\bot}]_{X_s\in D_c}\in\mathbb R^{d\times (K|D_c|)}$. شرط حفظ تمام بازنمایی‌ها $\delta \boldsymbol\pi_\bot^{(c)}[\mathscr Y_{s\mid\bot}]_{X_s\in D_c}=0$ است و بعد مجموعهٔ احتمال‌های هم‌بازنمایی برابر $d-\operatorname{rank}([\mathscr Y_{s\mid\bot}]_{X_s\in D_c})$ خواهد بود. از آنجا که $\overline{\mathscr Y}_{c\mid\bot}$ ترکیبی خطی از بلوک‌های $[\mathscr Y_{s\mid\bot}]_{X_s\in D_c}$ است، اختلاف $\operatorname{rank}([\mathscr Y_{s\mid\bot}]_{X_s\in D_c})-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})$ دقیقاً بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در این حالت است. بنابراین حتی در صورت چندگانگی سیاست‌های هم‌مرکز، امکان تغییر هندسه به اختلاف این دو رتبه بستگی دارد.
-
-اگر سیاست ثابت ماتریسی میان همهٔ طبقه‌ها مشترک باشد، یک بردار احتمال آغاز مشترک داریم؛ شرط حفظ همهٔ مراکز به‌صورت دستگاه خطی با ماتریس افقی $[\overline{\mathscr Y}_{1\mid\bot},\ldots,\overline{\mathscr Y}_{K\mid\bot}]$ نوشته می‌شود. در این حالت نیز یکتایی معادل رتبهٔ سطری کامل این ماتریس (برای بردار احتمال آغاز مرجعِ اکیداً مثبت) است، اما شرط $d>K$ به‌تنهایی برای چندگانگی کافی نیست، زیرا قیدهای همهٔ مراکز بر همان بردار احتمال مشترک اعمال می‌شوند.
-
-\paragraph{بعد مجموعهٔ هم‌بازنمایی یک نمونه و کران سیاست مشترک.}
-از $\mathscr Y_{s\mid\bot}\mathbf1_K=\mathbf1_{d_s}$ نتیجه می‌شود که فضای پوچ چپ $\mathscr Y_{s\mid\bot}$ در فضای جهت‌های سیمپلکس احتمال آغاز قرار دارد. با قضیهٔ رتبه و پوچی بعد آن $d_s-\operatorname{rank}(\mathscr Y_{s\mid\bot})$ است. چون بردار احتمال آغاز مرجع اکیداً مثبت است، حرکت کافی کوچک در هر جهت این فضا در هر دو سو مجاز است؛ پس همین بعد، بعد آفین مجموعهٔ هم‌بازنمایی است. سطرهای $\mathscr Y_{s\mid\bot}$ در ابرصفحهٔ مجموع واحد واقع‌اند، بنابراین بعد آفین پوش محدب آن‌ها یک واحد کمتر از رتبهٔ سطری است. این دو مشاهده رابطه~\eqref{cmp:eq:ch3-geometry-sample-start-null-dim} را نتیجه می‌دهند.
-
-در سیاست مشترک با ماسک یکسان، ماتریس $[\overline{\mathscr Y}_{1\mid\bot},\ldots,\overline{\mathscr Y}_{K\mid\bot}]$ دارای $K^2$ ستون است. مجموع ستون‌های هر بلوک، بردار همه‌یک یکسان است؛ پس $K-1$ رابطهٔ خطی مستقل میان ستون‌ها برقرار است و رتبه حداکثر $K^2-K+1$ است. بعد مجموعهٔ هم‌مرکز با بردار احتمال آغاز مرجعِ اکیداً مثبت برابر شمار سطرها منهای رتبه است؛ بنابراین رابطه~\eqref{cmp:eq:ch3-geometry-fixed-shared-freedom-bound} به دست می‌آید. اگر ماسک یکسان ولی شامل ویژگی‌های ناموجود باشد، شمار سطرها همان شمار ویژگی‌های مشترک موجود است، نه شمار اسمی ستون‌ها.
+اثبات ابعاد و شرایط یکتایی در حالت ماسک یکسان در متن اصلی، زیربخش~\ref{cmp:subsubsec:ch3-parametric-policy-freedom}، ارائه شده است.
 
 \paragraph{اثر ماسک در سیاست ثابت ماتریسی.}
 اگر نمونه‌ها مجموعه‌های متفاوتی از ویژگی‌ها داشته باشند، حتی با امتیازهای ثابت مشترک، احتمال‌های نرمال‌شدهٔ آغاز میان نمونه‌ها یکسان نیستند. برای یک عضو ثابت خانواده، $p$ را بردار احتمال‌های مثبت نرمال‌شده روی اجتماع ویژگی‌های مورد استفادهٔ آن عضو می‌گیریم؛ بُعد این بردار را در این بند با $d'$ نشان می‌دهیم. در سیاست طبقه‌محور می‌توان آن را فقط روی اجتماع ویژگی‌های اعضای همان طبقه تعریف کرد. در این صورت
@@ -742,69 +691,29 @@ r_{\mathscr Y}>K(K-1)&\ \Longrightarrow\ r_{\mathscr Y}>r_{\mathcal V}.
 \subsection{ظرفیت هندسی، اشباع و محدودیت ابعادی}
 \label{app:geometry-capacity}
 
-\paragraph{فضای جهت‌های حافظ مراکز.}
-با توجه به خطی بودن نگاشت تشکیل مراکز در رابطهٔ~\eqref{cmp:eq:ch3-class-centers-matrix}، فضای تغییرات هندسی دست‌یافتنی مرتبهٔ اول با حفظ مراکز برابر است با
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-geometric-tangent}
-\mathcal T_{\mathscr Y}
-=J_{\mathscr Y}(\ker J_{\mathcal V}),
-\qquad
-\dim\mathcal T_{\mathscr Y}=r_{\mathscr Y}-r_{\mathcal V}.
-\end{equation}
-به دلیل خطی بودن نگاشت تشکیل مراکز، $\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V}$ است. بنابراین هستهٔ محدودسازی $J_{\mathscr Y}$ به $\ker J_{\mathcal V}$ دقیقاً $\ker J_{\mathscr Y}$ است و بعد تصویر از قضیهٔ رتبه و پوچی به دست می‌آید.
-
-\paragraph{ظرفیت هندسهٔ پایه و محدودیت خانوادهٔ پارامتری.}
-از چندوجهی $\mathcal P_s(\pi_{\mathrm{mid}})$ در رابطه~\eqref{cmp:eq:ch3-geometry-sample-polytope}، برای یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای خطی جهت‌های بالقوه را تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-direction-space}
-E_s=\operatorname{span}\{\mathscr Y_{s\mid b}-\mathscr Y_{s\mid b_0}:b\in A_{X_s}\},
-\quad r_{\mathscr Y_s}=\dim E_s=\dim\operatorname{aff}(\mathcal P_s(\pi_{\mathrm{mid}})).
-\end{equation}
-انتخاب $b_0$ اثری بر فضای حاصل ندارد. داریم $r_{\mathscr Y_s}\le\min\{d_s-1,K-1\}$. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
+\paragraph{کران‌های وابسته به هندسهٔ پایه.}
+فضاهای $E_s$، $\mathcal E$ و $\mathcal T_{\mathscr Y}$ به‌ترتیب در روابط~\eqref{cmp:eq:ch3-geometry-parametric-base-direction-space}،~\eqref{cmp:eq:ch3-geometry-parametric-base-center-direction-space} و~\eqref{cmp:eq:ch3-geometry-parametric-geometric-tangent} معرفی شدند. چون بازنمایی نمونه ترکیب نرمال‌شده‌ای از نقاط ثابت است، مشتق آن در $E_s$ قرار دارد. در نتیجه
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-rank-bound}
 \operatorname{Im}J_{\mathscr Y}\subseteq\prod_{s=1}^n E_s,\qquad
 r_{\mathscr Y}\le\min\{r_\pi,\sum_s r_{\mathscr Y_s}\}.
 \end{equation}
-با استفاده از جمع مینکوفسکی رابطه~\eqref{cmp:eq:ch3-geometry-center-minkowski}، بعد آفین فضای مراکز هر طبقه در خانوادهٔ گره‌محور آزاد برابر است با $r_{\mathcal V_c}:=\dim(\sum_{X_s\in D_c}E_s)$. چون عملگر میانگین‌گیری در هر طبقه تصویر $\prod_{X_s\in D_c}E_s$ را روی همین مجموع خطی می‌فرستد، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_{\mathcal V_c}\}$.
-
-فضای بالقوهٔ جهت‌های حافظ مراکز را تعریف می‌کنیم:
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
-\mathcal E=
-\left\{(\delta\mathscr Y_s)_{s=1}^n\in\prod_{s=1}^n E_s
-\;\middle|\;
-\sum_{X_s\in D_c}\delta\mathscr Y_s=0,\ \forall c
-\right\}.
-\end{equation}
-بر اساس قضیهٔ رتبه و پوچی برای محدودسازی نگاشت تشکیل مراکز به حاصل‌ضرب فضاها، و با توجه به اینکه تغییرات بازنمایی تحت $J_{\mathscr Y}$ در همین حاصل‌ضرب قرار دارند،
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-dim}
-\dim\mathcal E=\sum_{s=1}^n r_{\mathscr Y_s}-\sum_{c=1}^K r_{\mathcal V_c},\qquad
-\mathcal T_{\mathscr Y}\subseteq\mathcal E.
-\end{equation}
-ازاین‌رو اختلاف ابعاد
+به دلیل خطی بودن نگاشت تشکیل مراکز و تعریف $r_{\mathcal V_c}$ در زیربخش~\ref{cmp:subsubsec:ch3-base-geometric-freedom}، داریم $r_{\mathcal V}\le\min\{r_{\mathscr Y},\sum_c r_{\mathcal V_c}\}$. از روابط~\eqref{cmp:eq:ch3-geometry-free-dimension-summary} و~\eqref{cmp:eq:ch3-geometry-parametric-geometric-tangent} اختلاف ابعاد به‌صورت
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-gap}
 \dim\mathcal E-\dim\mathcal T_{\mathscr Y}
 =\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}-r_{\mathscr Y}+r_{\mathcal V}\ge0
 \end{equation}
 شمار جهت‌های بالقوهٔ حافظ مراکز را که به‌صورت مستقل در مرتبهٔ اول توسط خانوادهٔ پارامتری قابل ایجاد نیستند، مشخص می‌کند. این مقدار یک اختلاف بعد است، نه فاصلهٔ متریکی یا کران خطای تراکم. تمامی رتبه‌ها و فضاهای بالا به داده و سیاست میانی مورد بررسی وابسته‌اند.
 
-با توجه به شمول $\mathcal T_{\mathscr Y}\subseteq\mathcal E$، شرط لازم و کافی برابری این دو فضا عبارت است از
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-capacity-saturation}
-r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}
-\end{equation}
-این برابری را شرط اشباع ظرفیت هندسی حافظ مراکز می‌نامیم. اشباع فقط به فضای جهت‌های حافظ مراکز مربوط است و لزوماً مستلزم بیشینه بودن رتبهٔ ژاکوبین بازنمایی در همهٔ جهت‌ها نیست. شرط فوق قابل آزمون است؛ تحقق آن برای خانواده‌های پارامتری دلخواه یا نقاط حاصل از آموزش تضمین نشده است.
-
 \paragraph{محدودیت ابعادی شرط اشباع.}
-شرط اشباع~\eqref{cmp:eq:ch3-geometry-parametric-capacity-saturation} مستلزم آن است که
+شرط اشباع~\eqref{cmp:eq:ch3-geometry-saturation-summary} مستلزم آن است که
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-saturation-necessary-size}
 \dim\mathcal E
 \le r_\pi-r_{\mathcal V}
 \le|\theta_\bot|-r_{\mathcal V}.
 \end{equation}
-به‌ویژه اگر تمام چندوجهی‌های نمونه‌ها در سیمپلکس برچسب‌ها بعد آفین کامل داشته باشند، $r_{\mathscr Y_s}=K-1$ و، چون طبقه‌ها ناتهی‌اند، $r_{\mathcal V_c}=K-1$ خواهد بود. در نتیجه
-\begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-base-dimension}
-\dim\mathcal E=(n-K)(K-1).
-\end{equation}
-در این حالت، شرط لازم ضعیف‌تر اشباع $|\theta_\bot|\ge(n-K)(K-1)$ است، ولی حتی این تعداد پارامتر به دلیل افزونگی پارامترسازی، وابستگی جهت‌ها و رتبهٔ مراکز کافی نیست. برای خانوادهٔ ثابت ماتریسی طبقه‌محور بدون تفاوت ماسک‌ها، $r_\pi\le K(d-1)$ و بنابراین شرط لازم دقیق‌تر $K(d-1)-r_{\mathcal V}\ge\dim\mathcal E$ است.
+در حالت بعد آفین کامل، مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-parametric-full-base-dimension}، $\dim\mathcal E=(n-K)(K-1)$ است. در این حالت، شرط لازم ضعیف‌تر اشباع $|\theta_\bot|\ge(n-K)(K-1)$ است، ولی حتی این تعداد پارامتر به دلیل افزونگی پارامترسازی، وابستگی جهت‌ها و رتبهٔ مراکز کافی نیست. برای خانوادهٔ ثابت ماتریسی طبقه‌محور بدون تفاوت ماسک‌ها، $r_\pi\le K(d-1)$ و بنابراین شرط لازم دقیق‌تر $K(d-1)-r_{\mathcal V}\ge\dim\mathcal E$ است.
 
-برای نمونهٔ صرفاً نظری، اگر $n=300$، $K=3$ و $d=10$ باشند، ماسک ویژگی‌ها یکسان و تمام چندوجهی‌ها دارای بعد آفین کامل باشند، ظرفیت بالقوهٔ هندسی حافظ مراکز برابر $(n-K)(K-1)=594$ است، درحالی‌که کل درجات آزادی مؤثر سیاست آغاز در خانوادهٔ ثابت ماتریسی طبقه‌محور حداکثر $K(d-1)=27$ است. ظرفیت حافظ مراکز در این خانواده حداکثر $27-r_{\mathcal V}$ و با فرض اضافی $r_{\mathcal V}=6$ حداکثر $21$ است؛ بنابراین حتی پیش از اعمال قید حفظ مراکز، اشباع ناممکن است. این مثال از شمار ابعاد به دست آمده و اندازه‌گیری رتبه‌های واقعی آزمایش فصل چهارم نیست. برای یک معماری با شمار ثابت پارامترهای آغاز، در صورت رشد تعداد نمونه‌ها و تداوم فرض بعد کامل، اشباع نهایتاً ناممکن خواهد شد. در داده‌های دارای چندوجهی‌های کم‌بعد، باید بعد واقعی $\mathcal E$ را محاسبه کرد.
+برای خانواده‌ای با شمار ثابت پارامترهای آغاز، در صورت رشد تعداد نمونه‌ها و تداوم فرض بعد کامل، اشباع نهایتاً ناممکن خواهد شد. در داده‌های دارای چندوجهی‌های کم‌بعد، باید بعد واقعی $\mathcal E$ را محاسبه کرد.
 
 \subsection{ظرفیت هندسی و تعمیم}
 \label{app:geometry-capacity-generalization}
@@ -823,4 +732,4 @@ r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}
 \end{equation}
 برای ضرایب ثابت $a_b$، سیاست آغاز تمام نمونه‌های مرجع را ثابت نگه می‌دارد. بنابراین با همان سیاست میانی، بازنمایی‌ها، مراکز و هر معیار آموزشی که فقط به این خروجی‌ها وابسته باشد، یکسان می‌مانند. ولی برای نمونهٔ جدید، اگر دست‌کم دو ویژگی مجاز ضرایب متفاوت داشته باشند، نسبت احتمال‌های آغاز تغییر خواهد کرد. به همین دلیل دو تابع ممکن است سیاست‌های متفاوتی خارج از مرجع ایجاد کنند؛ متفاوت بودن بازنمایی نهایی یا پیش‌بینی، علاوه بر این، به هندسهٔ نقاط آغاز نمونهٔ جدید وابسته است. در فضای ورودی اقلیدسی و برای ورودی جدید متمایز از تمام نقاط مرجع، حتی انتخاب هموار $h(X)=\prod_{s=1}^n\|X-X_s\|_2^2$ ممکن است؛ البته باید امکان نمایش آن توسط خانوادهٔ امتیاز و قرارداد ورودی دارای ویژگی ناموجود را جداگانه بررسی کرد. این مثال یک استدلال شرطی دربارهٔ شناسایی‌پذیری تابع خارج از مرجع است، نه اثبات وقوع بیش‌برازش برای معماری یا دادهٔ معین.
 
-از دید یادگیری، وابستگی سیاست نمونه‌ها به پارامترهای مشترک می‌تواند نوعی محدودیت ساختاری ایجاد کند که امکان سازگاری مستقل با تک‌تک نمونه‌ها را کاهش دهد. بنابراین محدودیتی که از دید بهینه‌سازی هندسی مانع دست‌یابی به بعضی جهت‌هاست، ممکن است به تعمیم کمک کند. این تعبیر یک فرضیهٔ قابل آزمون است: زیاد بودن شمار پارامترها یا حتی اشباع ظرفیت هندسی، به تنهایی بیش‌برازش را نتیجه نمی‌دهد، همان‌طور که کم بودن شمار پارامترها به تنهایی تعمیم مناسب را تضمین نمی‌کند. باید اثر انتخاب توابع امتیاز، منظم‌سازی، ساختار داده و روند آموزش را با ارزیابی برون‌نمونه‌ای بررسی کرد.
+
