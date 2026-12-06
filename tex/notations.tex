@@ -281,11 +281,13 @@
 \notationrow{\mathscr Y_{i\mid b}^{(1)}}{بازنمایی شرطی تک‌گامی نمونهٔ $X_i$ با انتخاب قطعی ویژگی $b$ در آغاز}{cmp:eq:ch3-geometry-one-step-label}
 \notationrow{\mathscr Y_s^{(2)}}{بازنمایی دوگامی نمونهٔ مبدأ $X_s$}{cmp:eq:ch3-geometry-two-step-representation}
 \notationrow{\mathscr Y_{s\mid b}}{بازنمایی نمونهٔ $X_s$ به شرط انتخاب قطعی ویژگی $b$ در آغاز گشت}{cmp:eq:ch3-geometry-initial-feature-points}
-\notationrow{\boldsymbol\pi_{s,\bot}}{بردار سطری احتمال‌های انتخاب ویژگی در آغاز گشت از نمونهٔ $X_s$، با $d_s$ مؤلفه}{cmp:eq:ch3-geometry-origin-representation}
-\notationrowpage{\mathscr Y_{s\mid\bot}}{ماتریس بازنمایی‌های متناظر با تمام انتخاب‌های قطعی آغازین نمونهٔ $X_s$؛ سطر متناظر با $b$ برابر $\mathscr Y_{s\mid b}$ است}{cmp:eq:ch3-geometry-initial-feature-points}
+\notationrowpage{\boldsymbol\pi_{s,\bot}}{بردار سطری احتمال‌های انتخاب ویژگی در آغاز گشت از نمونهٔ $X_s$، با $d_s$ مؤلفه}{cmp:ch3-start-probability-matrix-definition}
+\notationrowpage{\mathscr Y_{s\mid\bot}}{ماتریس بازنمایی‌های متناظر با تمام انتخاب‌های قطعی آغازین نمونهٔ $X_s$؛ سطر متناظر با $b$ برابر $\mathscr Y_{s\mid b}$ است}{cmp:ch3-start-probability-matrix-definition}
 \notationrow{\mathcal P_s(\pi_{\mathrm{mid}})}{چندوجهی بازنمایی‌های دست‌یافتنی نمونه برای یک سیاست میانی مشخص، در قرارداد بسته}{cmp:eq:ch3-geometry-sample-polytope}
-\notationrow{\mathfrak P_{\mathrm{mid}},\ \mathcal P_s}{مجموعهٔ سیاست‌های میانی مجاز در قرارداد بسته و فضای کلی بازنمایی‌های دست‌یافتنی نمونه}{cmp:eq:ch3-geometry-sample-union}
+\notationrow{\pi_{\mathrm{mid}},\ \mathfrak P_{\mathrm{mid}}}{سیاست میانی مشخص و مجموعهٔ سیاست‌های میانی مجاز در قرارداد بسته}{cmp:eq:ch3-geometry-sample-union}
+\notationrow{\mathcal P_s}{فضای کلی بازنمایی‌های دست‌یافتنی نمونه در قرارداد بسته}{cmp:eq:ch3-geometry-sample-union}
 \notationrow{\mathcal P_s^{(1)}}{فضای بازنمایی‌های دست‌یافتنی تک‌گامی نمونهٔ $X_s$ در قرارداد بسته}{cmp:eq:ch3-geometry-one-step-polytope}
+\notationrowpage{\oplus}{جمع مینکوفسکی مجموعه‌ها}{cmp:ch3-minkowski-sum-definition}
 \notationrow{\mathcal P_c^{\mathrm{ctr}}(\pi_{\mathrm{mid}})}{چندوجهی مراکز دست‌یافتنی طبقه برای یک سیاست میانی مشخص}{cmp:eq:ch3-geometry-center-minkowski}
 \notationrow{\mathcal P_c^{\mathrm{ctr}}}{فضای کلی مراکز دست‌یافتنی طبقه در قرارداد بسته}{cmp:eq:ch3-geometry-center-union}
 \notationrow{\mathcal P_c^{\mathrm{ctr},(1)}}{فضای مراکز دست‌یافتنی تک‌گامی طبقهٔ $c$ در قرارداد بسته}{cmp:eq:ch3-geometry-one-step-center-polytope}
@@ -316,20 +318,26 @@
 \notationrow{\mathrm{Acc}_{\mathrm{ref}},\ \mathrm{BA}_{\mathrm{ref}}}{دقت و دقت متوازن قاعدهٔ نزدیک‌ترین مرکز در سیاست مرجع}{cmp:eq:ch3-geometry-reference-accuracy-coverage}
 \notationrow{\mathrm{Acc}^{\mathrm{opt}},\ \mathrm{BA}^{\mathrm{opt}}}{بیشترین دقت و دقت متوازن در خانوادهٔ آزاد آغاز، در قرارداد بسته و بدون قید حفظ مراکز، با مرزهای تصمیم مرجع}{cmp:eq:ch3-geometry-optimal-accuracy-coverage}
 % Section 3.9.3: geometric degrees of freedom and effective Jacobians.
-\notationrow{E_s,\ r_{\mathscr Y_s},\ r_{\mathcal V_c}}{فضای جهت‌های هندسی نمونه، بعد آفین چندوجهی نمونه و بعد آفین چندوجهی مرکز طبقه در خانوادهٔ آزاد}{cmp:eq:ch3-geometry-individual-polytope-dimension}
-\notationrow{\mathcal E}{فضای جهت‌های بالقوهٔ تغییر بازنمایی‌ها با حفظ مراکز}{cmp:eq:ch3-geometry-free-dimension-summary}
-\notationrow{\theta_\bot,\ \theta_{\mathrm{mid}},\ \boldsymbol\pi_\bot}{بلوک پارامترهای آغاز و میانی و بردار ستونی احتمال‌های مؤثر آغاز روی دادهٔ مرجع}{cmp:eq:ch3-geometry-parametric-start-split}
-\notationrow{\mathfrak F_\pi^\bot,\ \mathfrak F_{\mathscr Y}^\bot,\ \mathfrak F_{\mathcal V}^\bot}{مجموعه‌های پارامترهای آغاز بازتولیدکنندهٔ سیاست مؤثر، بازنمایی‌ها و مراکز مرجع}{cmp:eq:ch3-geometry-parametric-fiber-sets}
-\notationrow{\begin{gathered}\theta_\bot^{\mathrm{ref}},\ \boldsymbol\pi_\bot^{\mathrm{ref}},\\ \mathscr Y^{\mathrm{ref}},\ \mathcal V^{\mathrm{ref}}\end{gathered}}{پارامتر آغاز مرجع و احتمال‌های آغاز، بازنمایی‌ها و مراکز حاصل از آن در تحلیل درجات آزادی}{cmp:eq:ch3-geometry-parametric-fiber-sets}
+\notationrow{E_s,\ r_{\mathscr Y_s}}{فضای جهت‌های هندسی نمونه و بعد آفین چندوجهی بازنمایی‌های دست‌یافتنی آن}{cmp:eq:ch3-geometry-parametric-base-direction-space}
+\notationrow{r_{\mathcal V_c}}{بعد آفین چندوجهی مرکز طبقه در خانوادهٔ آزاد}{cmp:eq:ch3-geometry-class-direction-dimension}
+\notationrow{\mathcal E}{فضای جهت‌های بالقوهٔ تغییر بازنمایی‌ها با حفظ مراکز}{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
+\notationrow{\theta_\bot,\ \theta_{\mathrm{mid}}}{بلوک پارامترهای آغاز و میانی سیاست}{cmp:eq:ch3-geometry-parametric-start-split}
+\notationrow{\boldsymbol\pi_\bot}{بردار ستونی احتمال‌های مؤثر آغاز روی دادهٔ مرجع}{cmp:eq:ch3-geometry-parametric-start-chain}
+\notationrowpage{\operatorname{vec}(L)}{برداری‌سازی ستونی ماتریس $L$}{cmp:ch3-column-vectorization}
 \notationrow{J_\pi,\ J_{\mathscr Y},\ J_{\mathcal V}}{ژاکوبین‌های احتمال‌های آغاز، بازنمایی‌ها و مراکز نسبت به پارامترهای آغاز}{cmp:eq:ch3-geometry-parametric-start-jacobians}
 \notationrowpage{\ker L}{هستهٔ نگاشت خطی $L$؛ مجموعهٔ اعضای دامنه که به صفر نگاشته می‌شوند}{cmp:ch3-linear-map-kernel-image}
 \notationrowpage{\operatorname{Im}(L)}{تصویر نگاشت خطی $L$؛ مجموعهٔ خروجی‌های آن}{cmp:ch3-linear-map-kernel-image}
-\notationrow{r_\pi,\ r_{\mathscr Y},\ r_{\mathcal V}}{رتبهٔ ژاکوبین‌های متناظر در تحلیل موضعی درجات آزادی}{cmp:eq:ch3-geometry-freedom-summary}
+\notationrow{r_\pi,\ r_{\mathscr Y},\ r_{\mathcal V}}{رتبهٔ ژاکوبین‌های متناظر در تحلیل موضعی درجات آزادی}{cmp:eq:ch3-geometry-parametric-ranks}
 \notationrow{\boldsymbol\pi_\bot^{(c)},\ \boldsymbol\pi_\bot^{(\mathrm{sh})}}{بردار سطری احتمال آغاز مشترک اعضای طبقه و بردار احتمال آغاز سیاست مشترک پیش از محدودسازی به ویژگی‌های موجود نمونه}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
-\notationrow{\overline{\mathscr Y}_{c\mid\bot}}{میانگین ماتریس‌های بازنمایی شرطی آغاز اعضای طبقه در سیاست ثابت ماتریسی با ویژگی‌های موجود یکسان}{cmp:eq:ch3-geometry-fixed-class-freedom-summary}
+\notationrow{\overline{\mathscr Y}_{c\mid\bot}}{میانگین ماتریس‌های بازنمایی شرطی آغاز اعضای طبقه در سیاست ثابت ماتریسی با ویژگی‌های موجود یکسان}{cmp:eq:ch3-geometry-fixed-start-average-U}
 \notationrow{\mathcal T_{\mathscr Y}}{فضای جهت‌های تغییر بازنمایی‌ها با حفظ مراکز در مرتبهٔ اول در خانوادهٔ پارامتری}{cmp:eq:ch3-geometry-parametric-geometric-tangent}
 \notationrowpage{\operatorname{Proj}_M}{فرافکن متعامد روی زیرفضای $M$؛ نگاشت هر بردار به نزدیک‌ترین عضو آن زیرفضا}{cmp:ch3-orthogonal-projector-definition}
+\notationrowpage{L^+}{شبه‌معکوس مور--پنروز ماتریس $L$}{cmp:ch3-moore-penrose-notation}
 \notationrow{J_{\mathscr Y\mid\mathcal V}}{ژاکوبین مؤثر تغییر بازنمایی‌ها با حفظ مراکز در مرتبهٔ اول}{cmp:eq:ch3-geometry-effective-representation-Jacobian}
+\notationrow{\sigma_{\min}^{+}(L)}{کوچک‌ترین مقدار تکین ناصفر ماتریس $L$ با رتبهٔ مثبت}{cmp:eq:ch3-geometry-parametric-feasible-Jacobian-inverse-norm}
+% Appendix-only exact-equivalence sets; retained because used across proofs.
+\notationrow{\mathfrak F_\pi^\bot,\ \mathfrak F_{\mathscr Y}^\bot,\ \mathfrak F_{\mathcal V}^\bot}{مجموعه‌های پارامترهای آغاز بازتولیدکنندهٔ سیاست مؤثر، بازنمایی‌ها و مراکز مرجع}{cmp:eq:ch3-geometry-parametric-fiber-sets}
+\notationrow{\begin{gathered}\theta_\bot^{\mathrm{ref}},\ \boldsymbol\pi_\bot^{\mathrm{ref}},\\ \mathscr Y^{\mathrm{ref}},\ \mathcal V^{\mathrm{ref}}\end{gathered}}{پارامتر آغاز مرجع و احتمال‌های آغاز، بازنمایی‌ها و مراکز حاصل از آن در تحلیل درجات آزادی}{cmp:eq:ch3-geometry-parametric-fiber-sets}
 \end{longtable}
 \endgroup
 \cleardoublepage
