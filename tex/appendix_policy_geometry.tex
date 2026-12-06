@@ -235,7 +235,7 @@ G^+_{s,w,t}(i)=\alpha_t^{(H)}w_{y_i}+\max_{b\in A_{X_i}}\sum_{j\ne i,s}q_b^{(s)}
 h_c(w)=\frac1{|D_c|}\sum_{X_s\in D_c}\max_{b\in A_{X_s}}\sum_{j\ne s}q_b(j\mid s)G^+_{s,w,1}(j)
 =\max_{v\in\mathfrak C_{\mathrm{flow},c}}\langle w,v\rangle,
 \end{equation}
-که $\mathfrak C_{\mathrm{flow},c}$ تصویر $\mathfrak C_{\mathrm{flow}}$ روی سطر $c$ است. چون سیاست‌های مبدأهای متفاوت در خانوادهٔ رهاسازی‌شده مستقل‌اند، $\mathfrak C_{\mathrm{flow}}=\prod_c\mathfrak C_{\mathrm{flow},c}$ نیز برقرار است. طبق قضیهٔ جداسازی مجموعه‌های محدب بسته، داریم
+که $\mathfrak C_{\mathrm{flow},c}$ تصویر $\mathfrak C_{\mathrm{flow}}$ روی سطر $c$ است. چون سیاست‌های مبدأهای متفاوت در خانوادهٔ رهاسازی‌شده مستقل‌اند، $\mathfrak C_{\mathrm{flow}}=\prod_c\mathfrak C_{\mathrm{flow},c}$ نیز برقرار است. طبق قضیهٔ جداسازی مجموعه‌های محدب بسته \cite[{\lr{Section 2.5.1}}]{BoydVandenberghe2004ConvexOptimization}، داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-support-characterization}
 \boxed{\mathcal V^{\mathrm{tar}}\in\mathfrak C_{\mathrm{flow}}\iff\forall c,\ \forall w\in\mathbb R^K:\ \langle w,\mathcal V_c^{\mathrm{tar}}\rangle\le h_c(w).}
 \end{equation}
@@ -641,7 +641,7 @@ r_{\mathcal V}&\le\min\{r_{\mathscr Y},K(K-1)\}.
 \paragraph{از فضای پوچ تا مجموعه‌های دقیق هم‌ارزش.}
 صفر شدن مشتق در یک جهت لزوماً به معنی وجود مسیر غیرثابتی از جواب‌های دقیق نیست. برای مثال، نگاشت حقیقی $x\mapsto x^2$ در صفر مشتق صفر دارد، ولی پیش‌تصویر صفر تنها یک عضو دارد. بنابراین برای عبور از تحلیل خطی موضعی به مجموعهٔ دقیق جواب‌ها، به شرطی اضافی نیاز است.
 
-فرض کنیم رتبهٔ $J_{\mathscr Y}$ در یک همسایگی باز از $\theta_\bot^{\mathrm{ref}}$ ثابت باشد. طبق قضیهٔ رتبهٔ ثابت، در یک همسایگی به‌اندازهٔ کافی کوچک، مجموعهٔ $\mathfrak F_{\mathscr Y}^\bot$ خمینه‌ای هموار از ردهٔ $C^1$ است، با
+فرض کنیم رتبهٔ $J_{\mathscr Y}$ در یک همسایگی باز از $\theta_\bot^{\mathrm{ref}}$ ثابت باشد. طبق قضیهٔ رتبهٔ ثابت \cite[{\lr{Theorem 9.32}}]{Rudin1976Principles}، در یک همسایگی به‌اندازهٔ کافی کوچک، مجموعهٔ $\mathfrak F_{\mathscr Y}^\bot$ خمینه‌ای هموار از ردهٔ $C^1$ است، با
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-Y-fiber-dimension}
 \dim_{\mathrm{local}}\mathfrak F_{\mathscr Y}^\bot=|\theta_\bot|-r_{\mathscr Y},
 \qquad
