@@ -1410,22 +1410,22 @@ $d_{\mathrm{JS}}(p,q)\ge \frac12\operatorname{dist}(p_u,[L_{c,u},\overline U_{c,
 \subsection{رابطهٔ قدر مطلق و کسری حاشیه با حفظ مراکز}
 \label{app:geometry-relative-margin-deficit}
 
-در تکمیل بحث حاشیهٔ امن دست‌یافتنی بخش~\ref{cmp:subsec:ch3-geometry-relative-margin}، با همان سیاست میانی و مراکز شاهد ثابت و برای سطح هدف $\alpha$، رابطهٔ زیر را بررسی می‌کنیم. هدف این تحلیل تکمیلی، نمایش ساختار جبری مسئله است، نه معرفی تابع زیان آموزشی جدید.
+در تکمیل بحث حاشیهٔ امن دست‌یافتنی بخش~\ref{cmp:subsec:ch3-geometry-relative-margin}، با همان سیاست میانی و مراکز مرجع ثابت و برای سطح هدف $\widetilde\gamma$، رابطهٔ زیر را بررسی می‌کنیم. هدف این تحلیل تکمیلی، نمایش ساختار جبری مسئله است، نه معرفی تابع زیان آموزشی جدید.
 
 با وزن‌های مثبت طبقه‌ها و $\sum_c\omega_c=1$، می‌توان اختلاف حاشیه‌ها با سطح مطلوب را به صورت زیر کمینه کرد:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-absolute}
-F_\alpha=\sum_c\frac{\omega_c}{|D_c|}
-\sum_{X_s\in D_c}\sum_{r\ne c}|\widetilde m_{s,r}-\alpha|.
+F_{\widetilde\gamma}=\sum_c\frac{\omega_c}{|D_c|}
+\sum_{X_s\in D_c}\sum_{r\ne c}|\widetilde m_{s,r}-\widetilde\gamma|.
 \end{equation}
 از همانی $|x|=x+2\max(0,-x)$ و رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-normalized}، روی مجموعهٔ هم‌مرکز داریم:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit}
 \begin{aligned}
-F_\alpha&=(K-1)(1-\alpha)+2L_\alpha,\\
-L_\alpha&=\sum_c\frac{\omega_c}{|D_c|}
-\sum_{X_s\in D_c}\sum_{r\ne c}\max(0,\alpha-\widetilde m_{s,r}).
+F_{\widetilde\gamma}&=(K-1)(1-\widetilde\gamma)+2L_{\widetilde\gamma},\\
+L_{\widetilde\gamma}&=\sum_c\frac{\omega_c}{|D_c|}
+\sum_{X_s\in D_c}\sum_{r\ne c}\max(0,\widetilde\gamma-\widetilde m_{s,r}).
 \end{aligned}
 \end{equation}
-بنابراین کمینه‌سازی مجموع قدر مطلق انحراف حاشیه‌ها از سطح هدف، با حفظ مراکز، دقیقاً معادل کمینه‌سازی کسری حاشیهٔ امن است. زیان صفر برای $L_\alpha$ معادل برقراری تمام قیود حاشیهٔ مطلوب است. این زیان مستقیماً بر نمونه‌هایی متمرکز می‌شود که حاشیهٔ کافی ندارند.
+بنابراین کمینه‌سازی مجموع قدر مطلق انحراف حاشیه‌ها از سطح هدف، با حفظ مراکز، دقیقاً معادل کمینه‌سازی کسری حاشیهٔ امن است. زیان صفر برای $L_{\widetilde\gamma}$ معادل برقراری تمام قیود حاشیهٔ مطلوب است. این زیان مستقیماً بر نمونه‌هایی متمرکز می‌شود که حاشیهٔ کافی ندارند.
 
 در خانوادهٔ گره‌محور آزاد، با اجازهٔ احتمال صفر، مسئلهٔ اصلاح سیاست آغاز به برنامه‌ریزی خطی زیر تبدیل می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-relative-margin-deficit-LP}
@@ -1433,14 +1433,14 @@ L_\alpha&=\sum_c\frac{\omega_c}{|D_c|}
 \min_{\{\boldsymbol\pi_{s,\bot}\},\{t_{s,r}\}}\quad&
 \sum_c\frac{\omega_c}{|D_c|}\sum_{X_s\in D_c}\sum_{r\ne c}t_{s,r}\\
 \text{با قیود}\quad&
-t_{s,r}\ge\alpha-[\boldsymbol\pi_{s,\bot} Q_s]_r,\quad t_{s,r}\ge0,\quad X_s\in D_c,\ r\ne c,\\
-&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c^{\mathrm{ref}},\quad c=1,\ldots,K,\\
+t_{s,r}\ge\widetilde\gamma-[\boldsymbol\pi_{s,\bot} Q_s]_r,\quad t_{s,r}\ge0,\quad X_s\in D_c,\ r\ne c,\\
+&\sum_{X_s\in D_c}\boldsymbol\pi_{s,\bot}\mathscr Y_{s\mid\bot}=|D_c|\mathcal V_c,\quad c=1,\ldots,K,\\
 &\boldsymbol\pi_{s,\bot}\in\Delta_{d_s},\quad s=1,\ldots,n.
 \end{aligned}
 \end{equation}
-در خانوادهٔ ثابت ماتریسی با مجموعهٔ ویژگی‌های یکسان تمام نمونه‌ها، می‌توان $\boldsymbol\pi_{s,\bot}$ را به یک بردار مشترک یا یک بردار مستقل برای هر طبقه مقید کرد؛ مسئله همچنان خطی است. با ماسک‌های متفاوت، نرمال‌سازی وابسته به نمونه این ساختار خطی را در حالت عمومی از بین می‌برد. در خانوادهٔ پارامتری عمومی، می‌توان از زیان لولایی مربعی $L_\alpha^{(2)}$ (جایگزینی هر جملهٔ $\max(0,\alpha-\widetilde m_{s,r})$ با مربع آن) و تحلیل مشتق‌پذیر پیوست هندسه استفاده کرد؛ این جایگزینی مجموعهٔ جواب‌های با زیان صفر را حفظ می‌کند، اما لزوماً کمینه‌ساز زیان غیرصفر را حفظ نمی‌کند. این صورت‌بندی تنها یک رابطهٔ تکمیلی برای تحلیل ظرفیت است و به‌عنوان تابع زیان تازه برای آموزش مدل پیشنهاد نمی‌شود.
+در خانوادهٔ ثابت ماتریسی با مجموعهٔ ویژگی‌های یکسان تمام نمونه‌ها، می‌توان $\boldsymbol\pi_{s,\bot}$ را به یک بردار مشترک یا یک بردار مستقل برای هر طبقه مقید کرد؛ مسئله همچنان خطی است. با ماسک‌های متفاوت، نرمال‌سازی وابسته به نمونه این ساختار خطی را در حالت عمومی از بین می‌برد. در خانوادهٔ پارامتری عمومی، می‌توان از زیان لولایی مربعی $L_{\widetilde\gamma}^{(2)}$ (جایگزینی هر جملهٔ $\max(0,\widetilde\gamma-\widetilde m_{s,r})$ با مربع آن) و تحلیل مشتق‌پذیر پیوست هندسه استفاده کرد؛ این جایگزینی مجموعهٔ جواب‌های با زیان صفر را حفظ می‌کند، اما لزوماً کمینه‌ساز زیان غیرصفر را حفظ نمی‌کند. این صورت‌بندی تنها یک رابطهٔ تکمیلی برای تحلیل ظرفیت است و به‌عنوان تابع زیان تازه برای آموزش مدل پیشنهاد نمی‌شود.
 
-برای $\alpha_0\in[0,1]$، کمینهٔ $L_{\alpha_0}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-deficit-LP} صفر است اگر و تنها اگر $\alpha_0\le\alpha^{\mathrm{opt}}_{\mathrm{relaxed}}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP}.
+برای $\widetilde\gamma_0\in[0,1]$، کمینهٔ $L_{\widetilde\gamma_0}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-deficit-LP} صفر است اگر و تنها اگر $\widetilde\gamma_0\le\widetilde\gamma^{\mathrm{opt}}_{\mathrm{free}}$ در رابطه~\eqref{cmp:eq:ch3-geometry-relative-margin-maximin-LP}.
 
 \subsection{اهداف محدب و هندسهٔ هم‌مرکز}
 \label{app:geometry-convex-center-objectives}
@@ -1605,22 +1605,22 @@ f(\mathscr Y).
 باید بین دو حکم تمایز قائل شد: نخست، هم‌ارزی جبری ایستایی خطی‌شده و بهینگی سراسری هندسی، که به رتبهٔ ثابت موضعی نیاز ندارد؛ دوم، تبدیل جهت کاهشی به مسیر دقیق روی مجموعهٔ هم‌مرکز، که در اثبات فعلی با شرط رتبهٔ ثابت $J_{\mathcal V}$ در همسایگی شاهد حاصل می‌شود. در نقاط تکین، نبود بهینگی هندسی لزوماً به معنی وجود مسیر واقعی بهبود با حفظ دقیق مراکز نیست. در مقابل، رسیدن به کمینهٔ رهاسازی‌شده، صرف‌نظر از رتبهٔ موضعی، بهینگی سراسری در زیرمسئلهٔ پارامتری هم‌مرکز را نیز نتیجه می‌دهد، زیرا مجموعهٔ پارامتری زیرمجموعهٔ مجموعهٔ رهاسازی‌شده است.
 
 \paragraph{شرط ضعیف‌تر وابسته به تابع هدف.}
-لزومی ندارد خانوادهٔ سیاست همهٔ جهت‌های هندسی بالقوه را پوشش دهد تا بتوان برای یک هدف مشخص به نتیجهٔ بهینگی رسید. فرافکن‌های متعامد اقلیدسی بر $\mathcal E$ و $\mathcal T_{\mathscr Y}$ را به‌ترتیب با $\Pi_{\mathcal E}$ و $\Pi_{\mathcal T_{\mathscr Y}}$ نشان می‌دهیم. شرط کافی ضعیف‌تر، در نقطهٔ مورد بررسی، عبارت است از
+لزومی ندارد خانوادهٔ سیاست همهٔ جهت‌های هندسی بالقوه را پوشش دهد تا بتوان برای یک هدف مشخص به نتیجهٔ بهینگی رسید. از قرارداد فرافکن متعامد معرفی‌شده در بخش~\ref{cmp:subsubsec:ch3-geometric-capacity-features} استفاده می‌کنیم. شرط کافی ضعیف‌تر، در نقطهٔ مورد بررسی، عبارت است از
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-coverage}
-\Pi_{\mathcal E}g_f\in\mathcal T_{\mathscr Y}.
+\operatorname{Proj}_{\mathcal E}g_f\in\mathcal T_{\mathscr Y}.
 \end{equation}
 اگر $\operatorname{Proj}_{\ker J_{\mathcal V}}g_{\theta,f}=0$، از رابطه~\eqref{cmp:eq:ch3-geometry-parametric-general-stationarity}، $g_f\perp\mathcal T_{\mathscr Y}$؛ با شرط بالا نتیجه می‌شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-direction-proof}
-0=g_f^\top\Pi_{\mathcal E}g_f
-=\|\Pi_{\mathcal E}g_f\|_2^2.
+0=g_f^\top\operatorname{Proj}_{\mathcal E}g_f
+=\|\operatorname{Proj}_{\mathcal E}g_f\|_2^2.
 \end{equation}
-بنابراین $g_f\perp\mathcal E$ و با فرض محدب بودن و مشتق‌پذیری ذکرشده، شاهد بهینهٔ سراسری هندسی است. جهت عکس، یعنی بهینگی هندسی مستلزم ایستایی خطی‌شده، حتی بدون شرط پوشش برقرار است. شرط~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} شرط کافی و وابسته به هدف و نقطهٔ شاهد است، نه شرط لازم برای وجود جهت کاهشی. در واقع، اگر $\Pi_{\mathcal E}g_f\ne0$، هر مؤلفهٔ ناصفر گرادیان روی $\mathcal T_{\mathscr Y}$ برای وجود جهت کاهشی مرتبهٔ اول کافی است؛ با شرط رتبهٔ ثابت مراکز می‌توان از این جهت وجود مسیر دقیق بهبود را نتیجه گرفت.
+بنابراین $g_f\perp\mathcal E$ و با فرض محدب بودن و مشتق‌پذیری ذکرشده، شاهد بهینهٔ سراسری هندسی است. جهت عکس، یعنی بهینگی هندسی مستلزم ایستایی خطی‌شده، حتی بدون شرط پوشش برقرار است. شرط~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} شرط کافی و وابسته به هدف و نقطهٔ شاهد است، نه شرط لازم برای وجود جهت کاهشی. در واقع، اگر $\operatorname{Proj}_{\mathcal E}g_f\ne0$، هر مؤلفهٔ ناصفر گرادیان روی $\mathcal T_{\mathscr Y}$ برای وجود جهت کاهشی مرتبهٔ اول کافی است؛ با شرط رتبهٔ ثابت مراکز می‌توان از این جهت وجود مسیر دقیق بهبود را نتیجه گرفت.
 
 برای سنجش میزان پوشش جهت مفید، پیشنهاد می‌کنیم در صورت ناصفر بودن مخرج، کمیت زیر بررسی شود:
 \begin{equation}\label{cmp:eq:ch3-geometry-parametric-objective-coverage-ratio}
 \eta_f=
-\frac{\|\Pi_{\mathcal T_{\mathscr Y}}g_f\|_2^2}
-{\|\Pi_{\mathcal E}g_f\|_2^2}.
+\frac{\|\operatorname{Proj}_{\mathcal T_{\mathscr Y}}g_f\|_2^2}
+{\|\operatorname{Proj}_{\mathcal E}g_f\|_2^2}.
 \end{equation}
-به دلیل شمول $\mathcal T_{\mathscr Y}\subseteq\mathcal E$ و خاصیت فرافکن متعامد، $\Pi_{\mathcal T_{\mathscr Y}}g_f=\Pi_{\mathcal T_{\mathscr Y}}\Pi_{\mathcal E}g_f$ و $0\le\eta_f\le1$. مقدار صفر به معنی نبود جهت کاهشی خطی‌شده در خانوادهٔ سیاست، با وجود جهت کاهشی در هندسهٔ رهاسازی‌شده، است. مقدار یک دقیقاً معادل شرط پوشش~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} در حالت مخرج ناصفر است. مقادیر میانی نسبت مربع نرم مؤلفهٔ قابل ایجاد به مربع نرم کل جهت گرادیان مجاز را بیان می‌کنند. برای نمونه، اگر مقدار $1/2$ باشد، نسبت نرم‌ها $1/\sqrt{2}$ است، نه $1/2$. در صورت صفر بودن مخرج، این نسبت تعریف نمی‌شود و برای هدف محدب، شاهد خود بهینهٔ هندسی است. این سنجه به متریک اقلیدسی انتخاب‌شده در فضای بازنمایی‌ها وابسته است و برای معیار تراکم می‌توان $\eta_R$ را به‌عنوان حالت خاص آن در نظر گرفت. مقدار بزرگ این نسبت دربارهٔ اندازهٔ گام پارامتری لازم، کیفیت شرطی ژاکوبین، همگرایی سراسری حلگر یا تعمیم تضمینی نمی‌دهد. این کمیت فعلاً یک پیشنهاد تحلیلی برای بررسی بعدی است، نه معیاری با نتایج تجربی گزارش‌شده.
+به دلیل شمول $\mathcal T_{\mathscr Y}\subseteq\mathcal E$ و خاصیت فرافکن متعامد، $\operatorname{Proj}_{\mathcal T_{\mathscr Y}}g_f=\operatorname{Proj}_{\mathcal T_{\mathscr Y}}\operatorname{Proj}_{\mathcal E}g_f$ و $0\le\eta_f\le1$. مقدار صفر به معنی نبود جهت کاهشی خطی‌شده در خانوادهٔ سیاست، با وجود جهت کاهشی در هندسهٔ رهاسازی‌شده، است. مقدار یک دقیقاً معادل شرط پوشش~\eqref{cmp:eq:ch3-geometry-parametric-objective-direction-coverage} در حالت مخرج ناصفر است. مقادیر میانی نسبت مربع نرم مؤلفهٔ قابل ایجاد به مربع نرم کل جهت گرادیان مجاز را بیان می‌کنند. برای نمونه، اگر مقدار $1/2$ باشد، نسبت نرم‌ها $1/\sqrt{2}$ است، نه $1/2$. در صورت صفر بودن مخرج، این نسبت تعریف نمی‌شود و برای هدف محدب، شاهد خود بهینهٔ هندسی است. این سنجه به متریک اقلیدسی انتخاب‌شده در فضای بازنمایی‌ها وابسته است و برای معیار تراکم می‌توان $\eta_R$ را به‌عنوان حالت خاص آن در نظر گرفت. مقدار بزرگ این نسبت دربارهٔ اندازهٔ گام پارامتری لازم، کیفیت شرطی ژاکوبین، همگرایی سراسری حلگر یا تعمیم تضمینی نمی‌دهد. این کمیت فعلاً یک پیشنهاد تحلیلی برای بررسی بعدی است، نه معیاری با نتایج تجربی گزارش‌شده.
 
