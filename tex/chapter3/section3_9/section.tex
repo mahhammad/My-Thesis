@@ -656,10 +656,10 @@ L_{c,u}\le\mathcal V_{c,u}\le\overline U_{c,u}\ \forall c,u\}
 
 \paragraph{درجات آزادی در هندسهٔ یک نمونه.}
 همانند زیربخش پیشین، گراف، پارامترهای گشت و سیاست میانی مشخصی را در نظر می‌گیریم. در این حالت هندسهٔ پایه مشخص است و مطابق رابطهٔ~\eqref{cmp:eq:ch3-geometry-origin-representation}، بازنمایی هر نمونه با احتمال‌های آغاز آن تعیین می‌شود. بردار احتمال آغاز نمونهٔ $X_s$ روی سیمپلکس $\Delta_{d_s}$ قرار دارد و بنابراین $d_s-1$ درجهٔ آزادی دارد. با انتخاب یک ویژگی دلخواه $b_0\in A_{X_s}$، فضای جهت‌های تغییر بازنمایی نمونه و بعد آن را به‌ترتیب با
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-direction-space}
 E_s=\operatorname{span}\{\mathscr Y_{s\mid b}-\mathscr Y_{s\mid b_0}:b\in A_{X_s}\},
 \qquad r_{\mathscr Y_s}=\dim E_s
-\]
+\end{equation}
 نشان می‌دهیم. از آنجا که مجموع مؤلفه‌های هر سطر ماتریس $\mathscr Y_{s\mid\bot}$ برابر یک است، مجموع مؤلفه‌های اختلاف هر دو سطر آن صفر است. بنابراین سطر مبنا مستقل از فضای اختلاف سطرهاست و رتبهٔ ماتریس دقیقاً یک واحد بیشتر از بعد آفین چندوجهی بازنمایی‌های دست‌یافتنی است:
 \begin{equation}\label{cmp:eq:ch3-geometry-individual-polytope-dimension}
 \dim\mathcal P_s(\pi_{\mathrm{mid}})=r_{\mathscr Y_s}=\operatorname{rank}(\mathscr Y_{s\mid\bot})-1
@@ -717,13 +717,13 @@ r_{\mathcal V_c}=\dim\left(\sum_{X_s\in D_c}E_s\right)
 نشان می‌دهیم. چون طبقه‌ها در خانوادهٔ آزاد مستقل‌اند، بعد فضای جهت‌های تغییر مراکز برابر $\sum_{c=1}^K r_{\mathcal V_c}$ است.
 
 فضای جهت‌های تغییر بازنمایی‌ها با حفظ مراکز را به‌صورت
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-base-center-direction-space}
 \mathcal E=
 \left\{(\delta\mathscr Y_s)_{s=1}^n\in\prod_{s=1}^n E_s
 \;\middle|\;
 \sum_{X_s\in D_c}\delta\mathscr Y_s=0,\ \forall c
 \right\}
-\]
+\end{equation}
 تعریف می‌کنیم. با استفاده از خطی بودن نگاشت تشکیل مراکز و قضیهٔ رتبه و پوچی، داریم
 \begin{equation}\label{cmp:eq:ch3-geometry-free-dimension-summary}
 \boxed{\dim\mathcal E=\sum_{s=1}^n r_{\mathscr Y_s}-\sum_{c=1}^K r_{\mathcal V_c}.}
@@ -731,32 +731,42 @@ r_{\mathcal V_c}=\dim\left(\sum_{X_s\in D_c}E_s\right)
 اگر احتمال‌های آغاز سیاست مرجع اکیداً مثبت باشند، بازنمایی هر نمونه در درون نسبی چندوجهی متناظر با آن قرار دارد. در این حالت هر جهت از $\mathcal E$ با تغییر کافی کوچک در هر دو سو، دقیقاً با حفظ مراکز قابل تحقق است. این بعد ظرفیت تغییر هندسه را نشان می‌دهد، نه شمار سیاست‌هایی که هندسهٔ یکسان تولید می‌کنند. برای مثال، اگر فضای جهت‌های تغییر بازنمایی هر یک از دو عضو یک طبقه دوبعدی و برابر با فضای جهت‌های سیمپلکس سه‌طبقه‌ای باشد، چهار جهت مستقل برای دو بازنمایی وجود دارد و حفظ مرکز دو قید مستقل اعمال می‌کند؛ دو جهت باقی‌مانده متناظر با جابه‌جایی‌های مخالف دو بازنمایی‌اند.
 
 اگر چندوجهی بازنمایی‌های دست‌یافتنی تمام نمونه‌ها دارای بعد آفین کامل باشند، با توجه به ناتهی بودن طبقه‌ها، $r_{\mathscr Y_s}=r_{\mathcal V_c}=K-1$ و در نتیجه
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-full-base-dimension}
 \dim\mathcal E=(n-K)(K-1).
-\]
+\end{equation}
 بنابراین در حالت بعد آفین کامل، ظرفیت هندسهٔ آزاد برای تغییر بازنمایی‌ها با حفظ مراکز، با شمار نمونه‌ها (برای شمار طبقه‌های مشخص) به‌صورت خطی رشد می‌کند. خانواده‌های دارای اشتراک پارامترها لزوماً امکان بهره‌گیری از تمام این ظرفیت را ندارند؛ این موضوع را در زیربخش بعد بررسی می‌کنیم.
 
 \subsubsection{درجات آزادی سیاست پارامتری}
 \label{cmp:subsubsec:ch3-parametric-policy-freedom}
 
 \paragraph{درجات آزادی در خانوادهٔ پارامتری.}
-پارامترهای سیاست را به‌صورت $\theta=(\theta_\bot,\theta_{\mathrm{mid}})$ در نظر می‌گیریم. فرض می‌کنیم پارامترهای آغاز را می‌توان بدون تغییر پارامترهای میانی تغییر داد و نگاشت امتیازها در همسایگی نقطهٔ مورد بررسی به‌طور پیوسته مشتق‌پذیر است. برای یک سیاست میانی مشخص، زنجیرهٔ نگاشت به‌صورت
-\[
+پارامترهای سیاست را به‌صورت
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-split}
+\theta=(\theta_\bot,\theta_{\mathrm{mid}})
+\end{equation}
+در نظر می‌گیریم. فرض می‌کنیم پارامترهای آغاز را می‌توان بدون تغییر پارامترهای میانی تغییر داد و نگاشت امتیازهای متناهی در همسایگی باز نقطهٔ مورد بررسی به‌طور پیوسته مشتق‌پذیر است. برای یک سیاست میانی مشخص، زنجیرهٔ نگاشت به‌صورت
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-chain}
 \theta_\bot\longmapsto\boldsymbol\pi_\bot
 \longmapsto\mathscr Y\longmapsto\mathcal V
-\]
-است. در این رابطه، $\boldsymbol\pi_\bot$ بردار ستونی حاصل از کنار هم قرار دادن احتمال‌های آغاز مؤثر تمام نمونه‌های مرجع، با ترتیب مشخص نمونه‌ها و ویژگی‌های موجود هر نمونه، است. دو نگاشت آخر خطی‌اند، درحالی‌که نگاشت نخست به خانوادهٔ سیاست وابسته است. بنابراین سیاست‌های مؤثر یکسان، بازنمایی‌های یکسان و بازنمایی‌های یکسان، مراکز یکسان ایجاد می‌کنند؛ عکس این استلزام‌ها لزوماً برقرار نیست.
+\end{equation}
+است. در این رابطه، $\boldsymbol\pi_\bot$ بردار ستونی حاصل از کنار هم قرار دادن احتمال‌های آغاز مؤثر تمام نمونه‌های مرجع، با ترتیب مشخص نمونه‌ها و ویژگی‌های موجود هر نمونه، است. منظور از سیاست مؤثر در این تحلیل، همین احتمال‌ها روی دادهٔ مرجع است، نه تابع سیاست روی تمام ورودی‌های ممکن. دو نگاشت آخر خطی‌اند، درحالی‌که نگاشت نخست به خانوادهٔ سیاست وابسته است. بنابراین سیاست‌های مؤثر یکسان، بازنمایی‌های یکسان و بازنمایی‌های یکسان، مراکز یکسان ایجاد می‌کنند؛ عکس این استلزام‌ها لزوماً برقرار نیست.
 
 با برداری‌سازی ستونی ماتریس بازنمایی‌ها و مراکز، ژاکوبین‌های این سه نگاشت نسبت به پارامترهای آغاز را در نقطهٔ مورد بررسی به‌صورت
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-start-jacobians}
 \begin{aligned}
 J_\pi&=\frac{\partial\boldsymbol\pi_\bot}{\partial\theta_\bot},\\
 J_{\mathscr Y}&=\frac{\partial\operatorname{vec}(\mathscr Y)}{\partial\theta_\bot},
 \qquad
 J_{\mathcal V}=\frac{\partial\operatorname{vec}(\mathcal V)}{\partial\theta_\bot}
 \end{aligned}
-\]
-تعریف می‌کنیم. رتبهٔ این ماتریس‌ها را به‌ترتیب با $r_\pi$، $r_{\mathscr Y}$ و $r_{\mathcal V}$ و شمار پارامترهای آغاز را با $|\theta_\bot|$ نشان می‌دهیم. \phantomsection\label{cmp:ch3-linear-map-kernel-image}
+\end{equation}
+تعریف می‌کنیم. رتبهٔ این ماتریس‌ها را به‌ترتیب با
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-ranks}
+r_\pi=\operatorname{rank}J_\pi,\qquad
+r_{\mathscr Y}=\operatorname{rank}J_{\mathscr Y},\qquad
+r_{\mathcal V}=\operatorname{rank}J_{\mathcal V}
+\end{equation}
+و شمار پارامترهای آغاز را با $|\theta_\bot|$ نشان می‌دهیم. \phantomsection\label{cmp:ch3-linear-map-kernel-image}
 هسته و تصویر نگاشت خطی $L:U\to W$ را به‌ترتیب با $\ker L$ و $\operatorname{Im}(L)$ نشان می‌دهیم:
 \[
 \begin{aligned}
@@ -765,11 +775,12 @@ J_{\mathcal V}=\frac{\partial\operatorname{vec}(\mathcal V)}{\partial\theta_\bot
 \end{aligned}
 \]
 هسته و تصویر نگاشت خطی به‌ترتیب زیرفضاهایی از دامنهٔ $U$ و فضای مقصد $W$ هستند. از قاعدهٔ زنجیره‌ای نتیجه می‌شود
-\[
-\ker J_\pi\subseteq\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V},
-\qquad
-0\le r_{\mathcal V}\le r_{\mathscr Y}\le r_\pi\le|\theta_\bot|.
-\]
+\begin{align}
+\ker J_\pi&\subseteq\ker J_{\mathscr Y}\subseteq\ker J_{\mathcal V},
+\label{cmp:eq:ch3-geometry-parametric-kernel-inclusion}\\
+0\le r_{\mathcal V}&\le r_{\mathscr Y}\le r_\pi\le|\theta_\bot|.
+\label{cmp:eq:ch3-geometry-parametric-rank-inclusion}
+\end{align}
 با استفاده از قضیهٔ رتبه و پوچی، درجات آزادی مرتبهٔ اول پارامترهای آغاز به چهار دسته تفکیک می‌شوند:
 \begin{equation}\label{cmp:eq:ch3-geometry-freedom-summary}
 \boxed{
@@ -817,18 +828,20 @@ J_{\mathcal V}=\frac{\partial\operatorname{vec}(\mathcal V)}{\partial\theta_\bot
 
 \paragraph{شمار ویژگی‌ها و چندگانگی احتمال‌های آغاز هم‌مرکز.}
 برای بررسی اثر شمار ویژگی‌ها در سیاست ثابت ماتریسی، ابتدا فرض می‌کنیم مجموعهٔ ویژگی‌های موجود در تمام نمونه‌ها یکسان است و $d$ شمار این ویژگی‌هاست. سیاست میانی مشخص و بردارهای احتمال آغاز مرجع اکیداً مثبت‌اند. در حالت طبقه‌محور، اعضای هر طبقه بردار احتمال آغاز سطری مشترک $\boldsymbol\pi_\bot^{(c)}$ با $d-1$ درجهٔ آزادی دارند. با تعریف میانگین ماتریس‌های بازنمایی شرطی آغاز اعضای طبقه به‌صورت
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-average-U}
 \overline{\mathscr Y}_{c\mid\bot}
 =\frac{1}{|D_c|}\sum_{X_s\in D_c}\mathscr Y_{s\mid\bot},
-\]
-داریم $\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}$. بنابراین شرط حفظ مرکز طبقهٔ $c$ عبارت است از
+\qquad
+\mathcal V_c=\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}.
+\end{equation}
+ بنابراین شرط حفظ مرکز طبقهٔ $c$ عبارت است از
 \[
 \delta\boldsymbol\pi_\bot^{(c)}\overline{\mathscr Y}_{c\mid\bot}=0.
 \]
 این شرط به دلیل نرمال بودن سطرهای ماتریس، حفظ مجموع احتمال‌های آغاز را نیز تضمین می‌کند. اگر ماتریس دارای رتبهٔ سطری کامل باشد، تنها پاسخ این رابطه بردار صفر است و احتمال‌های آغاز بازتولیدکنندهٔ مرکز مرجع یکتا هستند. در مقابل، وابستگی خطی سطرها به وجود بی‌نهایت بردار احتمال آغاز هم‌مرکز منجر می‌شود، زیرا احتمال‌های آغاز مرجع اکیداً مثبت‌اند. بعد آفین مجموعهٔ این احتمال‌ها برابر است با
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-fixed-start-center-dim}
 d-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})\ge\max\{0,d-K\}.
-\]
+\end{equation}
 از آنجا که ماتریس $\overline{\mathscr Y}_{c\mid\bot}$ دارای $d$ سطر و $K$ ستون است، برابری رتبهٔ سطری و ستونی نتیجه می‌دهد که رتبهٔ آن حداکثر $\min(d,K)$ است. در نتیجه $d>K$ شرط کافی چندگانگی است، نه شرط لازم؛ در صورت وابستگی خطی سطرها، چندگانگی با شمار کمتری از ویژگی‌ها نیز ممکن است.
 
 برای حفظ تمام بازنمایی‌های اعضای طبقه، به‌جای ماتریس میانگین، ماتریس‌های $\mathscr Y_{s\mid\bot}$ را به‌صورت افقی کنار هم قرار می‌دهیم و این کنارهم‌گذاری را با $[\mathscr Y_{s\mid\bot}]_{X_s\in D_c}$ نشان می‌دهیم. شرط حفظ بازنمایی‌ها با ضرب تغییر بردار احتمال آغاز در این ماتریس و برابر صفر قرار دادن حاصل بیان می‌شود. در نتیجه بعد آفین آرایش‌های هم‌مرکز دست‌یافتنی در طبقه برابر است با
@@ -901,10 +914,10 @@ d-\operatorname{rank}(\overline{\mathscr Y}_{c\mid\bot})\ge\max\{0,d-K\}.
 
 \paragraph{اشباع ظرفیت هندسی و کیفیت جهت‌ها.}
 با حفظ فرض‌های زیربخش پیشین، جهت‌های تغییر پارامترهای آغاز که مراکز را در مرتبهٔ اول ثابت نگه می‌دارند، همان اعضای $\ker J_{\mathcal V}$ هستند. تصویر این هسته تحت ژاکوبین بازنمایی‌ها، فضای جهت‌های هندسی حافظ مراکز را تشکیل می‌دهد که آن را با $\mathcal T_{\mathscr Y}$ نشان می‌دهیم. با توجه به خطی بودن نگاشت تشکیل مراکز و قضیهٔ رتبه و پوچی برای محدودسازی $J_{\mathscr Y}$ به $\ker J_{\mathcal V}$، داریم
-\[
+\begin{equation}\label{cmp:eq:ch3-geometry-parametric-geometric-tangent}
 \mathcal T_{\mathscr Y}:=J_{\mathscr Y}(\ker J_{\mathcal V})\subseteq\mathcal E,\qquad
 \dim\mathcal T_{\mathscr Y}=r_{\mathscr Y}-r_{\mathcal V}.
-\]
+\end{equation}
 طبق نتیجهٔ زیربخش پیشین، تحت شرط رتبهٔ ثابت موضعی ژاکوبین مراکز، هر جهت از $\mathcal T_{\mathscr Y}$ به‌عنوان جهت مماس بر مسیری از بازنمایی‌ها با مراکز دقیقاً ثابت قابل تحقق است. اختلاف ابعاد $\mathcal E$ و $\mathcal T_{\mathscr Y}$ نشان‌دهندهٔ کمبود درجات آزادی هندسی خانوادهٔ پارامتری در نقطهٔ مورد بررسی است. از شمول این دو فضا نتیجه می‌شود که برابری
 \begin{equation}\label{cmp:eq:ch3-geometry-saturation-summary}
 r_{\mathscr Y}-r_{\mathcal V}=\sum_s r_{\mathscr Y_s}-\sum_c r_{\mathcal V_c}
@@ -925,7 +938,7 @@ r_\pi\le K(d-1)=3(10-1)=27.
 =r_{\mathscr Y}-r_{\mathcal V}
 \le 27-r_{\mathcal V}.
 \]
-اگر ژاکوبین مراکز نیز رتبهٔ بیشینه، یعنی $r_{\mathcal V}=K(K-1)=6$، را داشته باشد، این کران به $21$ کاهش می‌یابد. حتی بدون فرض اخیر، بعد فضای جهت‌های حافظ مراکز در این خانواده از $27$ تجاوز نمی‌کند؛ بنابراین اشباع ظرفیت آزاد در این مثال ناممکن است.
+اگر ژاکوبین مراکز نیز رتبهٔ بیشینه، یعنی $r_{\mathcal V}=K(K-1)=6$، را داشته باشد، این کران به $21$ کاهش می‌یابد. حتی بدون فرض اخیر، بعد فضای جهت‌های حافظ مراکز در این خانواده از $27$ تجاوز نمی‌کند؛ بنابراین اشباع ظرفیت آزاد در این مثال ناممکن است. این مثال صرفاً نظری است و از نتایج آزمایش‌های فصل چهارم به دست نیامده است.
 
 شمار جهت‌های دست‌یافتنی تنها یکی از جنبه‌های ظرفیت هندسی است. برای بررسی حساسیت بازنمایی‌ها در این جهت‌ها، ابتدا نگاشت تغییرات پارامتری حافظ مراکز را می‌سازیم. برای یک تغییر دلخواه $\delta\theta_\bot$، تغییر بردارسازی مراکز در مرتبهٔ اول برابر $J_{\mathcal V}\delta\theta_\bot$ است. می‌توان با فرافکنی متعامد $\delta\theta_\bot$ روی هستهٔ این ژاکوبین، مؤلفهٔ حافظ مراکز را جدا کرد.
 
