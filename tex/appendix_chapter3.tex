@@ -1054,19 +1054,19 @@ $z=(z_u)_{u\in A_D}$ را در نظر بگیریم.
 از پیوست محاسبات گرادیان اثبات شده است.
 با انتخاب مجموعهٔ مجاز $A_D$ و شکستن جمع وزن‌دار
 روی $A_P$ و $A_N$، صورت خاص مربوط به نویز حاصل می‌شود:
-\[
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-differential}
 \mathrm d\log p_b
 =\mathrm dz_b-\sum_{u\in A_P}p_u\,\mathrm dz_u
 -\sum_{u\in A_N}p_u\,\mathrm dz_u.
-\]
+\end{equation}
 این هویت مقدار به‌روزرسانی پارامترها را تعیین نمی‌کند.
 
 برای هر $\Delta z$ متناهی، به‌صورت \emph{دقیق}:
-\[
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-finite}
 \frac{p_b(z+\Delta z)}{p_b(z)}
 =\frac{e^{\Delta z_b}}
 {\sum_{u\in A_D}p_u(z)e^{\Delta z_u}}.
-\]
+\end{equation}
 با گرفتن لگاریتم، تغییر متناهی لگاریتم احتمال
 به دست می‌آید. برای تغییر کوچک امتیازها، بسط
 لگاریتمِ ممان نمایی حول صفر برابر است با
@@ -1083,9 +1083,11 @@ $z=(z_u)_{u\in A_D}$ را در نظر بگیریم.
 
 از رابطه~\eqref{eq:app-ch3-softmax-order}،
 $\log(p_a/p_b)=z_a-z_b$ است.
-با تفاضل‌گیری در دو وضعیت متوالی، تغییر لگاریتم
-نسبت احتمال برابر $\Delta z_a-\Delta z_b$ است
-و هیچ تقریبی در این رابطه به کار نمی‌رود.
+با تفاضل‌گیری در دو وضعیت متوالی، تغییر لگاریتم نسبت احتمال برابر است با
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-ratio}
+\Delta\log(p_a/p_b)=\Delta z_a-\Delta z_b.
+\end{equation}
+در این رابطه هیچ تقریبی به کار نمی‌رود.
 اگر $\Delta z_u=\delta$ برای همهٔ ستون‌های یک سطر،
 آنگاه $\sum_up_ue^{\Delta z_u}=e^\delta$
 و تمام $\Delta\log p_b=0$؛ این کنترل،
@@ -1123,8 +1125,8 @@ $\epsilon[v_b-\sum_up_uv_u]$ برای $\epsilon$
 رابطهٔ دقیق و نه تقریب خطی سنجید؛
 (۳) ناوردایی انتقال مشترک و نسبت‌های
 $a,b\in A_P$ را در سطر آغاز و همهٔ سطرهای
-$P$، برای \lr{shared} و جداگانه برای هر
-فرضیهٔ \lr{class} کنترل کرد؛
+$\Pi^{(\mathrm{sh})}$ برای \lr{shared} و
+$\Pi^{(c)}$ جداگانه برای هر عضو خانوادهٔ \lr{class} کنترل کرد؛
 (۴) گرادیان سافت‌پلاس--JS را با تفاضل محدود
 و \lr{autograd} \emph{موتور ماسک‌دار واقعی}،
 با مراکزِ وابسته به $z$، روی نواحی داخلی
