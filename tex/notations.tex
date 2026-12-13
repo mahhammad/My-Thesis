@@ -344,19 +344,24 @@
 \notationrow{A_P,\ |A_P|}{مجموعهٔ سایر ویژگی‌ها در آزمایش افزودن نویز و شمار آن‌ها}{cmp:eq:ch3-noise-feature-sets}
 % Section 3.10.2: general feature-selection measures.
 \notationgroup{سنجه‌های انتخاب ویژگی}
-\notationrow{\Pi}{بلوک انتخاب میانی بدون ماسک در سیاست ثابت ماتریسی؛ صورت مستقل از نمونهٔ بلوک $\Pi_i^{(c)}$ با حذف اندیس عضو خانواده}{cmp:eq:ch3-noise-policy-probabilities}
+\notationrow{\Pi^{(c)},\ \Pi^{(\mathrm{sh})}}{بلوک انتخاب میانی بدون ماسک در عضو طبقهٔ $c$ و در سیاست مشترک؛ صورت مستقل از نمونهٔ بلوک انتخاب میانی}{cmp:eq:ch3-noise-policy-probabilities}
 \notationrow{A_0,\ \overline A_0}{مجموعهٔ دلخواه ویژگی‌های مورد بررسی و مکمل آن در فضای ویژگی}{cmp:eq:ch3-noise-qt}
 \notationrow{\mathbf 1_{A_0}}{بردار ستونی شاخص عضویت در مجموعهٔ ویژگی‌های مورد بررسی}{cmp:eq:ch3-noise-qt}
 \notationrow{q_t(A_0)}{احتمال انتخاب عضوی از مجموعهٔ مورد بررسی در نوبت $t$ام زنجیرهٔ مارکوف انتخاب ویژگی}{cmp:eq:ch3-noise-qt}
-\notationrow{h}{شمار نوبت‌های انتخاب ویژگی در زنجیرهٔ مارکوف انتخاب ویژگی؛ متمایز از سقف طول گشت $H$}{cmp:eq:ch3-noise-general-horizon}
+\notationrow{h}{افق ثابت تحلیل سنجه‌های انتخاب ویژگی در زنجیرهٔ بدون ماسک یا گشت ادامه‌یافته؛ متمایز از سقف طول گشت $H$}{cmp:eq:ch3-noise-general-horizon}
 \notationrow{p_{\mathrm{hit},A_0}^{(h)},\ \bar n_{A_0}^{(h)}}{احتمال دست‌کم یک برخورد و شمار مورد انتظار انتخاب اعضای مجموعه تا افق $h$}{cmp:eq:ch3-noise-general-horizon}
 \notationrow{s_{A_0}^{(h)}}{سهم مورد انتظار انتخاب اعضای مجموعه از کل انتخاب‌ها؛ $\bar n_{A_0}^{(h)}/h$}{cmp:eq:ch3-noise-normalized-expectation}
 \notationrow{q_{s,t}(A_0)}{احتمال انتخاب عضوی از مجموعه در گام $t$ گشت ادامه‌یافته از مبدأ $X_s$}{cmp:eq:ch3-feature-selection-walk-qt}
-\notationrow{\begin{gathered}p_{\mathrm{hit},s,A_0}^{(h)},\\ \bar n_{s,A_0}^{(h)},\ s_{s,A_0}^{(h)}\end{gathered}}{احتمال برخورد، شمار و سهم مورد انتظار انتخاب در $h$ گام گشت واقعی از مبدأ $X_s$؛ بالانویس $\mathrm{walk}$ صورت متناظر با طول تصادفی گشت است}{cmp:eq:ch3-feature-selection-walk-measures}
+\notationrow{\begin{gathered}p_{\mathrm{hit},A_0}^{(h)}(X_s),\\ \bar n_{A_0}^{(h)}(X_s),\\ s_{A_0}^{(h)}(X_s)\end{gathered}}{احتمال برخورد، شمار و سهم مورد انتظار انتخاب در $h$ گام گشت واقعی از مبدأ $X_s$؛ بالانویس $\mathrm{walk}$ صورت متناظر با طول تصادفی گشت است}{cmp:eq:ch3-feature-selection-walk-measures}
 \notationrow{\bar n_a^{(h)}}{شمار مورد انتظار انتخاب ویژگی منفرد $a$ در افق $h$}{cmp:eq:ch3-noise-per-feature-selection}
 \notationrow{\mathrm{HR}_{A_0}^{(h)},\ \mathrm{SR}_{A_0}^{(h)}}{نسبت احتمال برخورد و نسبت سهم انتخاب مجموعه به مرجع یکنواخت هم‌بُعد؛ برای مجموعهٔ ناتهی}{cmp:eq:ch3-noise-normalized-uniform-ratio}
 \notationrow{\Delta s_{A_0}^{(h)},\ \Delta s_{A_0}^{(h),U}}{تغییر سهم انتخاب گروه پس از افزودن ویژگی در سیاست مورد بررسی و مرجع یکنواخت}{cmp:eq:ch3-noise-uniform-growth-derivative}
 \notationrow{\mathrm{NFI}_N^{(3)},\ \mathrm{NSR}_N^{(h)}}{صورت‌های اختصاصی نسبت برخورد سه‌نوبتی و نسبت سهم انتخاب نویز در فصل چهارم؛ زیرنویس $N$ اختصار مجموعهٔ $A_N$ است}{cmp:eq:ch3-noise-F3-E3}
+% Local log-policy identities used in the appendices.
+\notationrow{p_b,\ z_b}{احتمال و امتیاز خام ویژگی $b$ در یک سطر سیاست با مجموعهٔ مجاز ثابت}{app:ch3-gradient-log-policy}
+\notationrow{\mathrm d\log p_b}{دیفرانسیل لگاریتم احتمال انتخاب ویژگی مجاز در یک سطر سیاست}{eq:app-ch3-gradient-log-policy-differential}
+\notationrow{\Delta z_b^{(t)},\ \Delta\log p_b^{(t)}}{تغییر متناهی امتیاز و لگاریتم احتمال بین دو وضعیت متوالی با فضای ویژگی ثابت}{cmp:eq:ch3-noise-logpolicy-finite}
+\notationrow{\Delta\log(p_a/p_b)}{تغییر لگاریتم نسبت احتمال انتخاب دو ویژگی در یک سطر سیاست}{cmp:eq:ch3-noise-logpolicy-ratio}
 \end{longtable}
 \endgroup
 \cleardoublepage
