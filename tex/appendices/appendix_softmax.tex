@@ -1,0 +1,125 @@
+% !TeX root=../../main.tex
+% Reviewed active version; full legacy source: ../appendix_softmax.tex.
+\chapter{خواص نرمال‌سازی با بیشینهٔ هموار}
+\label{app:ch3-softmax}
+در این پیوست، خواص ریاضی نرمال‌سازی با بیشینهٔ هموار، اثر ماسک و دما و خواص نرمال‌سازی بردارهای امتیاز مورد استفاده در فصل~\ref{cmp:ch:method} بررسی می‌شوند.
+
+\section{خواص نرمال‌سازی با بیشینهٔ هموار و نرمال‌سازی بردار امتیازها}
+\label{app:ch3-softmax-properties}
+در این بخش، خواص نگاشت معرفی‌شده در
+رابطه~\eqref{cmp:eq:ch3-score-softmax-map} و زیربخش
+\ref{cmp:subsec:ch3-label-probability-vector} را اثبات می‌کنیم.
+در این پیوست، $K$ شمار مؤلفه‌های بردار امتیاز، $\mathbf1$ بردار یک‌ها و $\tau>0$ دمای عمومی نرمال‌سازی است (در متن اصلی $\tau_\psi$ برای سنجهٔ $\psi$). برای $K\ge2$ و بردار امتیاز متناهی $v\in\mathbb R^K$،
+نگاشت $\operatorname{Softmax}(v)_c=e^{v_c}/\sum_re^{v_r}$ را در نظر می‌گیریم.
+همهٔ مؤلفه‌ها مثبت‌اند و مجموعشان یک است. از مثبت‌بودن
+مخرج و صعودی‌بودن تابع نمایی نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-softmax-order}
+\begin{aligned}
+\log\frac{\operatorname{Softmax}(v)_c}{\operatorname{Softmax}(v)_r}&=v_c-v_r,\\
+v_c>v_r&\iff \operatorname{Softmax}(v)_c>\operatorname{Softmax}(v)_r,\\
+\arg\max_c \operatorname{Softmax}(av)_c&=\arg\max_c v_c\quad(a>0).
+\end{aligned}
+\end{equation}
+تساوی مؤلفه‌ها نیز حفظ می‌شود. برای هر $b\in\mathbb R$:
+\begin{equation}\label{eq:app-ch3-softmax-translation}
+\operatorname{Softmax}(v+b\mathbf1)_c
+=\frac{e^{v_c+b}}{\sum_re^{v_r+b}}
+=\frac{e^{v_c}}{\sum_re^{v_r}}=\operatorname{Softmax}(v)_c.
+\end{equation}
+اگر $\operatorname{Softmax}(v)=\operatorname{Softmax}(w)$، برابری نسبت احتمال‌های هر دو مؤلفه
+در رابطه~\eqref{eq:app-ch3-softmax-order} نتیجه می‌دهد
+$v_c-v_r=w_c-w_r$ برای تمام $c,r$. با ثابت‌گرفتن
+$r$، اختلاف $v_c-w_c$ مستقل از $c$ است. عکس گزاره
+از ناوردایی انتقال به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-equality}
+\operatorname{Softmax}(v)=\operatorname{Softmax}(w)\iff\exists b\in\mathbb R:\ v-w=b\mathbf1.
+\end{equation}
+با جایگذاری $w=av$ برای $a>0$، شرط برابری خروجی در تغییر مقیاس به دست می‌آید:
+\begin{equation}\label{eq:app-ch3-softmax-scale-equality}
+\operatorname{Softmax}(av)=\operatorname{Softmax}(v)\iff (a=1)\ \lor\
+(v\in\operatorname{span}\{\mathbf1\}).
+\end{equation}
+زیرا برای $a\ne1$، شرط $(a-1)v=b\mathbf1$ دقیقاً
+معادل ثابت‌بودن مؤلفه‌هاست. بردار ثابت به توزیع
+یکنواخت نگاشته می‌شود. بنابراین تغییر مثبت مقیاس
+در سایر حالت‌ها همواره توزیع را تغییر می‌دهد.
+افزودن یک بردار دلخواه نیز فقط هنگامی توزیع را
+حفظ می‌کند که آن بردار ثابت باشد.
+
+\paragraph{کران احتمال و رفتار حدی دما.}
+برای اثبات کران عمومی رابطه~\eqref{cmp:eq:ch3-margin-softmax-ceiling}، اگر $|v_c|\le B$ برای تمام $c$، با $B\ge0$ و
+$\tau>0$ داریم:
+\begin{equation}\label{eq:app-ch3-margin-softmax-box-bound}
+\operatorname{Softmax}(v/\tau)_c
+=\frac{1}{1+\sum_{r\ne c}e^{(v_r-v_c)/\tau}}
+\le\frac{1}{1+(K-1)e^{-2B/\tau}}.
+\end{equation}
+نامساوی از $v_r-v_c\ge-2B$ حاصل می‌شود.
+برای $B>0$ تساوی دقیقاً در $v_c=B$ و
+$v_r=-B$ برای تمام $r\ne c$ رخ می‌دهد؛ برای $B=0$
+تنها بردار مجاز صفر است و تساوی برقرار است.
+این کران در مکعب امتیازها تیز است و دست‌یافتنی
+بودن آن برای بازنمایی‌های مدل را تضمین نمی‌کند.
+برای بررسی رفتار حدی دما، $m=\max_r v_r$ و
+$M=\arg\max_r v_r$ را در نظر می‌گیریم و با ناوردایی
+انتقال، $\operatorname{Softmax}(v/\tau)_c=e^{(v_c-m)/\tau}/\sum_r
+e^{(v_r-m)/\tau}$ می‌نویسیم. هنگام $\tau\downarrow0$
+جمله‌های متناظر با $M$ یک و سایر جمله‌ها به صفر
+میل می‌کنند. برای $\tau\to\infty$ همهٔ جمله‌های
+نمایی به یک میل می‌کنند. بنابراین:
+\begin{equation}\label{eq:app-ch3-softmax-temperature-limits}
+\begin{aligned}
+\lim_{\tau\to\infty}\operatorname{Softmax}(v/\tau)_c&=1/K,\\
+\lim_{\tau\downarrow0}\operatorname{Softmax}(v/\tau)_c
+&=\begin{cases}1/|M|,&c\in M,\\0,&c\notin M.\end{cases}
+\end{aligned}
+\end{equation}
+برای دو بردار متناهی $v,w$ و دماهای مثبت $\tau,\tau'$،
+با استفاده از رابطه~\eqref{eq:app-ch3-softmax-equality}:
+\begin{equation}\label{eq:app-ch3-softmax-affine-temperature}
+\operatorname{Softmax}(w/\tau')=\operatorname{Softmax}(v/\tau)
+\iff \exists b\in\mathbb R:\ w=(\tau'/\tau)v+b\mathbf1.
+\end{equation}
+پس دما تنها اختلاف مقیاس مثبت مشترک را، به‌علاوهٔ
+انتقال مشترکی که خود نگاشت حذف می‌کند، جبران می‌کند.
+برای یک جفت بردار، شرط بالا لازم و کافی است؛ برای
+تمام نمونه‌ها با دو دمای ثابت، ضریب $\tau'/\tau$
+باید در همهٔ نمونه‌ها یکسان باشد.
+
+\paragraph{نرمال‌سازی نرم بردار حاشیه‌ها.}
+برای اثبات خواص نرمال‌سازی نرم در رابطه~\eqref{cmp:eq:ch3-margin-norm-scaling}، برای بردار متناهی $g$، مرکزکردن را با
+$v=g-\overline g\mathbf1$ و
+$\overline g=K^{-1}\sum_cg_c$ تعریف می‌کنیم.
+اگر $g'=ag+b\mathbf1$ با $a>0$، داریم
+$\overline g'=a\overline g+b$ و $v'=av$.
+از همگنی نرم برای $q\in\{1,2\}$ و $v\ne0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-invariance}
+\frac{v'}{\|v'\|_q}=\frac{av}{a\|v\|_q}
+=\frac{v}{\|v\|_q}.
+\end{equation}
+در حالت $v=0$، هر دو بردار مرکز‌شده صفرند و
+قرارداد امتیاز صفر اعمال می‌شود. برای $K=2$ و $v\ne0$،
+$v=(t,-t)$ با $t\ne0$ است، بنابراین
+$\|v\|_q=2^{1/q}|t|$ و
+\begin{equation}\label{eq:app-ch3-binary-margin-norm}
+\frac{v}{\|v\|_q}=
+\frac{\operatorname{sgn}(t)}{2^{1/q}}(1,-1).
+\end{equation}
+پس مقدار $|t|$ به‌طور کامل حذف می‌شود و در هر ناحیه
+با علامت ثابت $t$، نگاشت نرمال‌شده ثابت است.
+
+برای $z=v/\|v\|_q$ و $q=1$، داریم
+$|z_c-z_r|\le |z_c|+|z_r|\le1$ برای $c\ne r$.
+برای $q=2$، از نامساوی کوشی--شوارتس داریم
+$|z_c-z_r|\le\sqrt2\|z\|_2=\sqrt2$.
+با تعریف $C_1=1$ و $C_2=\sqrt2$، برای هر دو نرم
+و هر $\tau>0$ نتیجه می‌شود:
+\begin{equation}\label{eq:app-ch3-margin-norm-bound}
+|z_c-z_r|\le C_q,\qquad
+\operatorname{Softmax}(z/\tau)_c\le\frac{1}{1+(K-1)e^{-C_q/\tau}}.
+\end{equation}
+این کران احتمال از محدودیت اختلاف امتیازها حاصل
+می‌شود و ادعای تیزبودن آن برای همهٔ $K$ و هر دو
+نرم را نداریم. در حالت امتیاز صفر نیز برقرار است.
+بنابراین تثبیت نرم خود موجب محدودیت دامنهٔ احتمال
+می‌شود و انتخاب دما همچنان اهمیت دارد.
