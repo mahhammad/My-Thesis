@@ -732,8 +732,6 @@ NLL_\Omega\le\log K-I(\mathcal V)
 متن اصلی، ارائه می‌کنیم. ابتدا
 کران کانتلی و کران خطای تجربی در
 بخش~\ref{app:ch3-margin-error} اثبات می‌شوند.
-سپس کران‌های NLL نرمال‌شده و حالت دودویی در
-بخش~\ref{app:ch3-normalized-NLL-bound} بررسی می‌شوند.
 اثبات هندسی مبتنی بر متریک جنسن--شنون نیز در
 بخش~\ref{app:ch3-js-error-proof} قرار دارد.
 این روابط به‌خودی‌خود تضمین تعمیم به داده‌های
@@ -769,19 +767,22 @@ $\mu=d_{\mathrm{KL}}(\mathcal V_c,\mathcal V_r)$ است، دو مرکز براب
 \begin{equation}\label{cmp:eq:ch3-margin-error-bound}
 E_U\le\frac1K\sum_{c=1}^K\min\left(1,\sum_{r\ne c}G_{c,r}\right),
 \end{equation}
-که $E_U$ خطای تجربی متوازن است. برای همان نمونه‌ها و همان قاعدهٔ تصمیم،
-اگر امتیازهای مرکز‌شده نرم دقیق $\sqrt K$ و دمای واحد داشته باشند،
-با ترکیب این کران و رابطهٔ~
-\eqref{eq:app-ch3-normalized-weighted-error-upper} در پیوست~\ref{app:ch3-softmax}، نتیجه می‌شود:
-\begin{equation}\label{cmp:eq:ch3-normalized-NLL-margin-bound}
-NLL_{\mathrm{norm},U}\le C_K+
-\frac{B_K-C_K}{K}\sum_c\min\left(1,\sum_{r\ne c}G_{c,r}\right).
-\end{equation}
-ثابت‌های $C_K$ و $B_K$ در زیربخش~
-\ref{app:ch3-normalized-NLL-bound} تعریف شده‌اند. این اثبات درباره توزیع تجربیِ نمونه‌های مورد ارزیابی است و تضمین تعمیم‌پذیری آماری مستقلی به داده‌های دیگر فراهم نمی‌کند.
+که $E_U$ خطای تجربی متوازن است. این اثبات درباره توزیع تجربیِ نمونه‌های مورد ارزیابی است و تضمین تعمیم‌پذیری آماری مستقلی به داده‌های دیگر فراهم نمی‌کند.
 
 
 
+
+% Legacy (Issue #102; retained in source, not typeset):
+% برای همان نمونه‌ها و همان قاعدهٔ تصمیم،
+% اگر امتیازهای مرکز‌شده نرم دقیق $\sqrt K$ و دمای واحد داشته باشند،
+% با ترکیب این کران و رابطهٔ~
+% \eqref{eq:app-ch3-normalized-weighted-error-upper} در پیوست~\ref{app:ch3-softmax}، نتیجه می‌شود:
+% \begin{equation}\label{cmp:eq:ch3-normalized-NLL-margin-bound}
+% NLL_{\mathrm{norm},U}\le C_K+
+% \frac{B_K-C_K}{K}\sum_c\min\left(1,\sum_{r\ne c}G_{c,r}\right).
+% \end{equation}
+% ثابت‌های $C_K$ و $B_K$ در زیربخش~
+% \ref{app:ch3-normalized-NLL-bound} تعریف شده‌اند. 
 
 \paragraph{برهان کران چرنوف برای توزیع تجربی حاشیه.}
 برای هر طبقه $c$،
@@ -826,9 +827,7 @@ $\operatorname{logsumexp}$
 \section{هموارسازی KL و حفظ کران اطلاعاتی}
 \label{app:ch3-stable-KL-normalization}
 در این بخش اثر هموارسازی توزیع‌ها بر کران اطلاعاتی
-زیان لگاریتمی بررسی می‌شود. خواص نرمال‌سازی امتیاز
-در زیربخش~\ref{app:ch3-softmax-stable-normalization}
-مستقل از انتخاب سنجه آمده‌اند.
+زیان لگاریتمی بررسی می‌شود.
 
 مثبت‌بودن توزیع‌های هموارشده، کران KL و
 مشتق‌پذیری آن‌ها در
@@ -874,14 +873,7 @@ d_{\mathrm{KL}}\!\left(
 $R^{(\eta)}$ حذف می‌شود.
 این استنتاج فقط برای نرمال‌سازی با بیشینهٔ هموار
 با امتیاز $-d_{i,c}^{(\eta)}$
-است و به‌صورت نرمال‌شده با
-پارامتر $\varepsilon$ تعمیم
-خودکار ندارد.
-
-خواص نرمال‌سازی پایدار امتیازها، مستقل از هموارسازی
-خود توزیع‌های احتمال، در زیربخش~
-\ref{app:ch3-softmax-stable-normalization} از پیوست~\ref{app:ch3-softmax}
-بررسی شده‌اند.
+است و به سایر روش‌های نرمال‌سازی امتیازها تعمیم خودکار ندارد.
 
 \section{مشتق سیاست به حاشیه JS و تقریب هموار نزدیک‌ترین رقیب}
 \label{app:ch3-margin-gradient}
