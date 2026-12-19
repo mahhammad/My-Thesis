@@ -1,5 +1,4 @@
 % !TeX root=../../main.tex
-% Reviewed active version; full legacy source: ../appendix_softmax.tex.
 \chapter{خواص نرمال‌سازی با بیشینهٔ هموار}
 \label{app:ch3-softmax}
 در این پیوست، ابتدا تعریف نرمال‌سازی با بیشینهٔ هموار و صورت ماسک‌دار آن را یادآوری می‌کنیم؛ سپس خواص مورد استفاده در فصل~\ref{cmp:ch:method}، اثر دما و تثبیت نرم بردار امتیازها را اثبات می‌کنیم.
@@ -143,6 +142,44 @@ $|z_c-z_r|\le\sqrt2\|z\|_2\le\sqrt2$.
 |z_c-z_r|\le C_q,\qquad
 \operatorname{Softmax}(z/\tau)_c\le\frac{1}{1+(K-1)e^{-C_q/\tau}}.
 \end{equation}
-کران احتمال با جایگذاری $z_r-z_c\ge -C_q$ در مخرج رابطه~\eqref{eq:app-ch3-margin-softmax-box-bound} حاصل می‌شود و ادعای تیزبودن آن برای همهٔ $K$ و هر دو نرم را نداریم. در حالت امتیاز صفر نیز برقرار است.
-بنابراین تثبیت نرم خود موجب محدودیت دامنهٔ احتمال
-می‌شود و انتخاب دما همچنان اهمیت دارد.
+کران احتمال با جایگذاری $z_r-z_c\ge -C_q$ در مخرج رابطه~\eqref{eq:app-ch3-margin-softmax-box-bound} حاصل می‌شود. این کران برای بردار صفر نیز برقرار است.
+
+\paragraph{کران تیز احتمال پس از تثبیت نرم.}
+برای بردار مرکز‌شدهٔ رابطهٔ~\eqref{cmp:eq:ch3-margin-norm-scaling} می‌توان از شرط $\sum_r z_r=0$ نیز استفاده کرد. برای $q=1$، مجموع مؤلفه‌های مثبت حداکثر $1/2$ است. برای $q=2$، با نامساوی کوشی--شوارتس داریم
+$z_c=(e_c-\mathbf1/K)^\top z\le\sqrt{(K-1)/K}$،
+که $e_c$ بردار واحد مختصهٔ $c$ است. از طرف دیگر، میانگین امتیاز رقبا $-z_c/(K-1)$ است. پس از نامساوی ینسن نتیجه می‌شود
+\[
+\sum_{r\ne c}\exp((z_r-z_c)/\tau)
+\ge (K-1)\exp\!\left(-\frac{Kz_c}{(K-1)\tau}\right).
+\]
+با جایگذاری دو کران بالا در مخرج احتمال به دست می‌آوریم
+\begin{equation}\label{eq:app-ch3-normalized-general-pmax}
+\operatorname{Softmax}(z/\tau)_c
+\le
+\begin{cases}
+\bigl[1+(K-1)\exp\!\bigl(-K/(2(K-1)\tau)\bigr)\bigr]^{-1},&q=1,\\
+\bigl[1+(K-1)\exp\!\bigl(-\sqrt{K/(K-1)}/\tau\bigr)\bigr]^{-1},&q=2.
+\end{cases}
+\end{equation}
+در هر دو حالت، با انتخاب $z_c$ برابر کران بالای آن و $z_r=-z_c/(K-1)$ برای همهٔ رقبا، نرم متناظر یک می‌شود و تساوی برقرار است. تیزی کران روی مجموعهٔ بردارهای مرکز‌شده با نرم واحد، دست‌یابی به آن را برای یک گراف و خانوادهٔ سیاست مشخص تضمین نمی‌کند.
+
+\section{تغییر احتمال انتخاب ویژگی در یک سطر بدون ماسک}
+\label{app:ch3-unmasked-logpolicy-proof}
+برای یک سطر آغاز یا میانی در زنجیرهٔ انتخاب ویژگی زیربخش~\ref{cmp:subsec:ch3-noise-selection}، امتیازهای متناهی $z$ را روی تمام ویژگی‌های $A_D$ نرمال می‌کنیم و $p_b(z)=\exp(z_b)/\sum_{u\in A_D}\exp(z_u)$ می‌گذاریم. از رابطهٔ~\eqref{eq:app-ch3-gradient-log-policy-differential} در پیوست~\ref{app:ch3-gradient-derivations}، برای هر گروه $A_0\subseteq A_D$ و مکمل آن $\overline A_0$ داریم
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-differential}
+\mathrm d\log p_b=\mathrm dz_b
+-\sum_{u\in A_0}p_u\,\mathrm dz_u
+-\sum_{u\in\overline A_0}p_u\,\mathrm dz_u.
+\end{equation}
+برای گذار از وضعیت $t$ به $t+1$، به اختصار $\Delta z=\Delta z^{(t)}=z^{(t+1)}-z^{(t)}$ و $\Delta\log p_b=\Delta\log p_b^{(t)}$ می‌نویسیم. با تشکیل نسبت دو احتمال و خارج‌کردن عامل نرمال‌سازی پیشین از مخرج، دقیقاً داریم
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-finite}
+\Delta\log p_b
+=\log\frac{p_b(z+\Delta z)}{p_b(z)}
+=\Delta z_b-\log\sum_{u\in A_D}p_u(z)e^{\Delta z_u},
+\qquad z=z^{(t)}.
+\end{equation}
+در تفاضل دو تغییر، جملهٔ مشترک حذف می‌شود. در نتیجه
+\begin{equation}\label{cmp:eq:ch3-noise-logpolicy-ratio}
+\Delta\log(p_a/p_b)=\Delta z_a-\Delta z_b.
+\end{equation}
+اگر تنها امتیازهای گروه $A_0$ تغییر کنند، نسبت احتمال هر دو ویژگی در $\overline A_0$ ثابت می‌ماند، هرچند احتمال هر یک می‌تواند تغییر کند. این محاسبه برای مجموعهٔ ثابت ویژگی‌هاست. هنگام افزودن یک ویژگی، مخرج نرمال‌سازی جمله‌ای تازه دارد و رابطهٔ~\eqref{cmp:eq:ch3-noise-logpolicy-finite} به این صورت قابل استفاده نیست.
