@@ -129,21 +129,62 @@ d_{\mathrm{KL}}(P,Q)
 \]
 در این رابطه توزیع حاصل‌ضرب روی فضای مشترک $(A,B)$ تعریف می‌شود؛ واگرایی متناهی است، زیرا مثبت بودن جرم مشترک، مثبت بودن هر دو جرم حاشیه‌ای متناظر را تضمین می‌کند.
 
-\paragraph{هویت‌های مخلوط و تعبیر اطلاعاتی.}
-رابطهٔ اطلاعات متقابل با میانگین واگرایی‌های شرطی و آنتروپی مخلوط از تعریف‌های استاندارد اطلاعات متقابل \cite[2.3--2.4]{CoverThomas2006} و صورت وزن‌دار واگرایی جنسن--شنون \cite{Lin1991JensenShannon} به دست می‌آید. در ادامه این هویت‌ها را برای توزیع‌های متناهی با نمادگذاری همین پیوست بازنویسی می‌کنیم.
-برای توزیع‌های $P_1,\ldots,P_g\in\Delta_K$ با وزن‌های مثبت $\eta_r$ و $\sum_r\eta_r=1$، مخلوط $\overline P=\sum_r\eta_r P_r$ را در نظر می‌گیریم. دو هویت مورد استفاده در متن اصلی، روابط~\eqref{eq:app-ch3-mixture-KL-general} و~\eqref{eq:app-ch3-mixture-entropy}، عبارت‌اند از:
-\[
+\paragraph{تجزیهٔ واگرایی و آنتروپی مخلوط.}
+برای $P_1,\ldots,P_g\in\Delta_K$ و وزن‌های نامنفی $\eta_r$ با
+$\sum_r\eta_r=1$، توزیع مخلوط را $\overline P=\sum_r\eta_r P_r$
+می‌گیریم. در جمع‌های وزن‌دار، جمله‌های با وزن صفر حذف می‌شوند.
+برای هر گروه با وزن مثبت، از $\overline P(u)\ge\eta_r P_r(u)$
+نتیجه می‌شود که $d_{\mathrm{KL}}(P_r,\overline P)$ متناهی است.
+اگر $Q\in\Delta_K$ روی تکیه‌گاه مخلوط مثبت باشد، با تفکیک
+لگاریتم نسبت و جابه‌جایی جمع‌های متناهی داریم
+\begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
 \begin{aligned}
 \sum_r\eta_r d_{\mathrm{KL}}(P_r,Q)
-&=\sum_r\eta_r d_{\mathrm{KL}}(P_r,\overline P)
-+d_{\mathrm{KL}}(\overline P,Q),\\
-\sum_r\eta_r d_{\mathrm{KL}}(P_r,\overline P)
-&=H(\overline P)-\sum_r\eta_r H(P_r).
+&=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}\\
+&\quad+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
 \end{aligned}
-\]
-هویت اول از تجزیهٔ لگاریتم نسبت و هویت دوم از بسط تعریف KL به دست می‌آید؛ جملهٔ واگرایی از مخلوط متناهی است. در صورت ناکافی بودن تکیه‌گاه $Q$، دو طرف هویت اول نامتناهی‌اند.
+\end{equation}
+بنابراین هویت تجزیهٔ واگرایی به صورت زیر است:
+\begin{equation}\label{eq:app-ch3-mixture-KL-general}
+\boxed{\begin{aligned}
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,Q)
+&=\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)\\
+&\quad+d_{\mathrm{KL}}(\overline P,Q).
+\end{aligned}}
+\end{equation}
+اگر $Q$ در دست‌کم یک مؤلفهٔ تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
 
-هویت دوم همچنین نامنفی بودن شکاف آنتروپی مخلوط را نشان می‌دهد و این شکاف اگر و تنها اگر همهٔ توزیع‌های دارای وزن مثبت یکسان باشند، صفر است. اگر $\Omega$ متغیر تصادفی شناسهٔ گروه با توزیع $\Pr(\Omega=r)=\eta_r$ و $X$ متغیر تصادفی مشاهده‌شده باشد که به شرط $\Omega=r$ از توزیع $P_r$ پیروی کند، آنگاه توزیع حاشیه‌ای $X$ برابر $\overline P$ است و
+اختلاف آنتروپی مخلوط و میانگین آنتروپی مؤلفه‌های آن، صورت
+تعمیم‌یافتهٔ واگرایی جنسن--شنون در رابطهٔ~\lr{(5.1)}
+مقالهٔ لین~\cite{Lin1991JensenShannon} است.
+تعبیر این اختلاف به‌صورت اطلاعات متقابل از تعریف واگرایی
+و رابطهٔ اطلاعات متقابل با آنتروپی شرطی به دست می‌آید~\cite[2.3--2.4]{CoverThomas2006}.
+در ادامه، صورت متناهی این هویت را با نمادگذاری این پژوهش می‌آوریم.
+\begin{proposition}\label{prop:app-ch3-entropy-mixture}
+برای همان توزیع‌ها و وزن‌ها، هویت آنتروپی مخلوط برقرار است:
+\begin{equation}\label{eq:app-ch3-mixture-entropy}
+\boxed{\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
+=H(\overline P)-\sum_r\eta_rH(P_r).}
+\end{equation}
+هر دو طرف متناهی و نامنفی‌اند و دقیقاً هنگامی صفرند که تمام توزیع‌های دارای وزن مثبت یکسان باشند.
+\end{proposition}
+\begin{proof}
+با بسط تعریف واگرایی، قرارداد صفرها و تعریف مخلوط داریم:
+\begin{equation}\label{eq:app-ch3-mixture-entropy-proof}
+\begin{aligned}
+\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
+&=-\sum_r\eta_rH(P_r)
+-\sum_{u:\overline P(u)>0}\overline P(u)\log\overline P(u)\\
+&=H(\overline P)-\sum_r\eta_rH(P_r).
+\end{aligned}
+\end{equation}
+شرط تساوی نیز از نامساوی اطلاعات و مثبت بودن وزن گروه‌های منظورشده نتیجه می‌شود.
+\end{proof}
+
+اگر $\Omega$ شناسهٔ تصادفی گروه با $\Pr(\Omega=r)=\eta_r$ باشد
+و توزیع شرطی $X$ به شرط $\Omega=r$ برابر $P_r$ باشد،
+توزیع حاشیه‌ای $X$ همان $\overline P$ است.
+از تعریف آنتروپی شرطی و رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} داریم
 \begin{equation}\label{eq:app-pd-mixture-mi}
 \begin{aligned}
 \mathcal I(\Omega;X)&=H(\overline P)-\sum_r\eta_r H(P_r)\\
@@ -151,7 +192,20 @@ d_{\mathrm{KL}}(P,Q)
 &\le\min\{H(\Omega),H(\overline P)\}.
 \end{aligned}
 \end{equation}
-این مقدار اطلاعاتی است که مشاهدهٔ $X$ دربارهٔ گروه مولد فراهم می‌کند. حالت دو گروه با وزن برابر، تعبیر اطلاعاتی JSD در بخش بعد است.
+این مقدار اطلاعاتی است که مشاهدهٔ $X$ دربارهٔ گروه مولد فراهم می‌کند.
+برای دو گروه با وزن برابر، همین کمیت واگرایی جنسن--شنون است.
+
+\paragraph{تفکیک آنتروپی بر دو بخش مجزا.}
+اگر $X$ توزیع $P$ داشته باشد و $p=\Pr(X\notin A)$، آنگاه
+$B=\mathbf 1_{\{X\notin A\}}$ تابعی از $X$ است.
+پس $H(B\mid X)=0$ و قاعدهٔ زنجیره‌ای~\eqref{eq:app-pd-entropy-chain}
+نتیجه می‌دهد
+\begin{equation}\label{eq:app-pd-entropy-partition}
+H(P)=h_{\mathrm b}(p)+(1-p)H(P_{\mid A})+pH(P_{\mid A^{\complement}}).
+\end{equation}
+در این رابطه $P_{\mid A}$ و $P_{\mid A^{\complement}}$ توزیع‌های شرطی
+روی دو بخش‌اند و $h_{\mathrm b}(p)=-p\log p-(1-p)\log(1-p)$
+آنتروپی دودویی است. برای $p=0$ یا $p=1$ جملهٔ دارای وزن صفر حذف می‌شود.
 
 \paragraph{تعبیر درست‌نمایی و هزینهٔ مدل‌سازی نادرست.}
 فرض کنیم متغیر تصادفی $X$ با توزیع واقعی $P$ تولید شود و دو توزیع $P$ و $Q$ را به‌عنوان مدل‌های احتمالاتی برای مشاهدهٔ آن مقایسه کنیم. اگر $X=j$ مشاهده شود، درست‌نمایی‌های متناظر با این دو مدل به‌ترتیب $p_j$ و $q_j$ هستند. در نتیجه، لگاریتم نسبت درست‌نمایی دو مدل، برای همان مشاهده، برابر $\log(p_j/q_j)$ است. با میانگین‌گیری نسبت به توزیع مولد $P$، از رابطه~\eqref{eq:app-pd-kl} مستقیماً به دست می‌آید:
@@ -273,7 +327,15 @@ d_{\mathrm{JS}}(P,Q)&:=\operatorname{JSD}(P,Q)\\
 &=H(M)-\tfrac12[H(P)+H(Q)].
 \end{aligned}
 \]
-تساوی آخر از هویت آنتروپی مخلوط حاصل می‌شود. از تعریف، تقارن روشن است؛ از پیوستگی امتداد $x\log x$ در صفر و هویت آنتروپی، پیوستگی JSD روی $\Delta_K^2$ نیز نتیجه می‌شود.
+تساوی آخر از رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} با دو وزن برابر حاصل می‌شود.
+با همین وزن‌ها، از رابطهٔ~\eqref{eq:app-ch3-mixture-KL-general}
+برای هر توزیع مرجع $S$ که روی تکیه‌گاه $M$ مثبت باشد، داریم
+\begin{equation}\label{eq:app-pd-js-reference}
+\frac{d_{\mathrm{KL}}(P,S)+d_{\mathrm{KL}}(Q,S)}{2}
+=d_{\mathrm{JS}}(P,Q)+d_{\mathrm{KL}}(M,S).
+\end{equation}
+تقارن واگرایی از تعریف و پیوستگی آن روی $\Delta_K^2$ از پیوستگی
+امتداد $x\log x$ در صفر و صورت آنتروپی نتیجه می‌شود.
 
 \paragraph{تعبیر اطلاعاتی و کران‌ها.}
 تعبیر اطلاعاتی JSD و کران‌های آن از صورت آنتروپی واگرایی جنسن--شنون \cite{Lin1991JensenShannon} و رابطهٔ استاندارد آنتروپی و اطلاعات متقابل \cite[2.4]{CoverThomas2006} نتیجه می‌شوند. اگر $\Omega$ شناسهٔ گروه مولد با دو مقدار صفر و یک و احتمال‌های برابر باشد و $X$ به شرط $\Omega=0$ از $P$ و به شرط $\Omega=1$ از $Q$ پیروی کند، توزیع حاشیه‌ای $X$ همان $M$ است. اطلاعات متقابل، مطابق رابطهٔ~\eqref{cmp:eq:ch3-mutual-information-definition}، میزان کاهش متوسط عدم‌قطعیت دربارهٔ یک متغیر با مشاهدهٔ دیگری است. در اینجا داریم:

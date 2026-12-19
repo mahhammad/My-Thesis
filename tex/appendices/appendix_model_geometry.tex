@@ -86,10 +86,13 @@ L_n(Q)=\prod_{r=1}^g\prod_{t=1}^{n_r}Q(Z_{r,t}).
 تغییر دهد. تضمین متناهی بودن واگرایی نسبت به مرکز خود طبقه
 برای مرکز رقیب لزوماً برقرار نیست.
 
-\section{هویت‌های آنتروپی و کران‌های تراکم}
+\section{هزینهٔ تجمیع و کران‌های تراکم درون‌طبقه‌ای}
 \label{app:ch3-entropy-mixture}
 \label{cmp:sec:ch3-quality-criteria-theory}
-با میانگین‌گیری از رابطهٔ~\eqref{cmp:eq:ch3-R-entropy} روی طبقه‌ها داریم
+با انتخاب بازنمایی‌های یک طبقه با وزن‌های برابر در هویت آنتروپی
+مخلوط~\eqref{eq:app-ch3-mixture-entropy} از پیوست~\ref{app:probability-dissimilarity}،
+رابطهٔ~\eqref{cmp:eq:ch3-R-entropy} حاصل می‌شود.
+با میانگین‌گیری روی طبقه‌ها داریم
 \begin{equation}\label{cmp:eq:ch3-R-average-entropy}
 \boxed{R=\sum_{c=1}^{K}\omega_c H(\mathcal V_c)
 -\sum_{c=1}^{K}\frac{\omega_c}{|D_c|}
@@ -184,8 +187,7 @@ $R_c=\log K$ باشد.
 میانگین حاصل می‌شود. این توزیع‌های مصنوعی تنها
 برای تحلیل معیار به کار می‌روند و به معنای
 افزودن نمونه یا اجرای گشت تازه نیستند.
-هویت آنتروپی مخلوط، هزینهٔ تجمیع آن‌ها را
-به صورت زیر می‌دهد:
+با اعمال رابطهٔ~\eqref{eq:app-ch3-mixture-entropy} به این میانگین‌ها داریم
 \begin{equation}\label{cmp:eq:ch3-R-midpoint-KL}
 \boxed{
 \begin{aligned}
@@ -196,34 +198,11 @@ d_{\mathrm{KL}}(\mathscr B_{c,i},\mathcal V_c)\\
 -\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr B_{c,i}).
 \end{aligned}}
 \end{equation}
-از سوی دیگر، هویت آنتروپی
-\eqref{cmp:eq:ch3-JSD-entropy}
-با قرار دادن $P=\mathscr Y_i$ و
-$Q=\mathcal V_c$ می‌دهد:
-\[
-d_{\mathrm{JS}}(\mathscr Y_i,\mathcal V_c)
-=H(\mathscr B_{c,i})
--\frac12H(\mathscr Y_i)
--\frac12H(\mathcal V_c).
-\]
-اکنون میانگین‌گیری از دو سوی
-رابطه آخر روی اعضای همان طبقه
-و جایگذاری هویت‌های $R_c$ و $R_{B,c}$،
-بدون فرض اضافی به نتیجه زیر می‌رسد:
-\begin{equation}\label{eq:app-ch3-R-JS-midpoint-proof}
-\begin{aligned}
-R_{c,\mathrm{JS}}
-&=\frac1{|D_c|}\sum_{X_i\in D_c}H(\mathscr B_{c,i})
--\frac1{2|D_c|}\sum_{X_i\in D_c}H(\mathscr Y_i)
--\frac12H(\mathcal V_c)\\
-&=\bigl(H(\mathcal V_c)-R_{B,c}\bigr)
--\frac12\bigl(H(\mathcal V_c)-R_c\bigr)
--\frac12H(\mathcal V_c)\\
-&=\frac12R_c-R_{B,c}.
-\end{aligned}
-\end{equation}
-این محاسبه منشأ ضریب $1/2$ را آشکار
-می‌کند. با میانگین‌گیری وزن‌دار از هویت بالا، نتیجه در دو سطح عبارت است از:
+در رابطهٔ~\eqref{eq:app-pd-js-reference} از پیوست~\ref{app:probability-dissimilarity}،
+$P=\mathscr Y_i$ و $Q=S=\mathcal V_c$ می‌گذاریم.
+چون واگرایی مرکز از خودش صفر است، از دو جملهٔ سمت چپ تنها
+$\tfrac12 d_{\mathrm{KL}}(\mathscr Y_i,\mathcal V_c)$ باقی می‌ماند.
+با میانگین‌گیری نخست روی اعضا و سپس روی طبقه‌ها به دست می‌آید
 \begin{equation}\label{cmp:eq:ch3-R-JS-KL-midpoint-identity}
 \boxed{
 R_{c,\mathrm{JS}}
@@ -284,34 +263,12 @@ R_{B,c}^{\mathrm{pair}}
 -\frac1{n_c^2}\sum_{X_i,X_j\in D_c}
 H(\mathscr B_{c,ij}^{\mathrm{pair}}).
 \end{equation}
-از طرف دیگر، تعریف دوتوزیعی JSD
-می‌دهد:
-\[
-d_{\mathrm{JS}}(\mathscr Y_i,\mathscr Y_j)
-=H(\mathscr B_{c,ij}^{\mathrm{pair}})
--\frac12H(\mathscr Y_i)
--\frac12H(\mathscr Y_j).
-\]
-در نتیجه:
-\begin{equation}\label{eq:app-ch3-R-JS-pairwise-proof}
-\begin{aligned}
-R_{c,\mathrm{JS}}^{\mathrm{pair}}
-&=\frac1{n_c^2}\sum_{X_i,X_j\in D_c}
-H(\mathscr B_{c,ij}^{\mathrm{pair}})
--\frac1{2n_c^2}\sum_{X_i,X_j\in D_c}
-\bigl(H(\mathscr Y_i)+H(\mathscr Y_j)\bigr)\\
-&=\bigl(H(\mathcal V_c)-R_{B,c}^{\mathrm{pair}}\bigr)
--\frac1{n_c}\sum_{X_i\in D_c}H(\mathscr Y_i)\\
-&=R_c-R_{B,c}^{\mathrm{pair}}.
-\end{aligned}
-\end{equation}
-در تساوی دوم استفاده شده که
-$\sum_{i,j}H(\mathscr Y_i)
-=n_c\sum_iH(\mathscr Y_i)$
-و برای جمع با اندیس $j$
-همین رابطه برقرار است.
-\emph{همین تقارن دو اندیس و حضور
-همه زوج‌ها علت حذف ضریب نصف است.}
+این بار در رابطهٔ~\eqref{eq:app-pd-js-reference}،
+$P=\mathscr Y_i$، $Q=\mathscr Y_j$ و $S=\mathcal V_c$ می‌گذاریم.
+در میانگین‌گیری روی همهٔ زوج‌های مرتب، هر عضو به تعداد برابر
+در هر دو جایگاه ظاهر می‌شود. ازاین‌رو هر یک از دو واگرایی سمت چپ
+پس از میانگین‌گیری با ضریب $\tfrac12$ سهمی برابر $R_c/2$ دارد.
+پس
 \begin{equation}\label{cmp:eq:ch3-R-JS-pairwise-entropy-identity}
 \boxed{
 R_{c,\mathrm{JS}}^{\mathrm{pair}}
@@ -421,17 +378,10 @@ H(\mathcal V_c)-(1-p)H(\mathcal V_{c\mid\mathcal U_i})
 رابطه~\eqref{cmp:eq:ch3-KL-mask-reverse-decomposition}
 را نتیجه می‌دهد.
 
-به همین ترتیب، با تفکیک مجموع آنتروپی مرکز داریم:
-\[
-\begin{aligned}
-H(\mathcal V_c)
-={}&-(1-p)\log(1-p)-p\log p\\
-&+(1-p)H(\mathcal V_{c\mid\mathcal U_i})
-+pH(\mathcal V_{c\mid\mathcal U_i^{\complement}}).
-\end{aligned}
-\]
-این هویت، رابطه~\eqref{cmp:eq:ch3-KL-mask-entropy-replacement}
-را ثابت می‌کند. در قرارداد جایگزینی جملهٔ نامتناهی
+در رابطهٔ~\eqref{eq:app-pd-entropy-partition}، $P=\mathcal V_c$ و
+$A=\mathcal U_i$ می‌گذاریم. با انتقال سهم تکیه‌گاه نمونه به سمت چپ،
+رابطهٔ~\eqref{cmp:eq:ch3-KL-mask-entropy-replacement} به دست می‌آید.
+در قرارداد جایگزینی جملهٔ نامتناهی
 با سهم آنتروپی حذف‌شده، دو جملهٔ $h_{\mathrm b}(p)$
 با علامت‌های مخالف حذف می‌شوند و تعریف
 رابطه~\eqref{cmp:eq:ch3-KL-mask-corrected-dissimilarity}

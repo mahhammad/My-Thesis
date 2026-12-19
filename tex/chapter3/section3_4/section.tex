@@ -198,50 +198,11 @@ $d_{\mathrm{KL}}(\overline P,\overline P)=0$ داریم:
 $d_{\mathrm{KL}}(\overline P,Q)$ افزایش می‌یابد.
 این هزینه برای هر $Q\ne\overline P$ اکیداً مثبت است و در صورت ناسازگاری تکیه‌گاه می‌تواند نامتناهی باشد. در حالت تک‌گروهی با توزیع مولد $P$، همین رابطه نشان می‌دهد که $d_{\mathrm{KL}}(P,Q)$ افزایش مورد انتظار منفی لگاریتم درست‌نمایی به‌ازای هر مشاهده در اثر جایگزینی مدل واقعی $P$ با مدل $Q$ است. تعبیر آماری برای نمونه‌های تصادفی متعدد در روابط~\eqref{eq:app-pd-kl-sample-likelihood} و~\eqref{eq:app-pd-kl-likelihood-limit} از پیوست~\ref{app:probability-dissimilarity} و حالت چندگروهی در بخش~\ref{app:ch3-mixture-likelihood} بررسی شده‌اند.
 
-ابتدا هزینهٔ مدل‌سازی مشترک را در حالت عمومی بررسی می‌کنیم. برای هر گروه دارای وزن مثبت، داریم:
-\[
-\operatorname{supp}(P_r)\subseteq\operatorname{supp}(\overline P).
-\]
-در نتیجه واگرایی آن از مخلوط متناهی است. با جداکردن لگاریتم نسبت و استفاده از تعریف مخلوط، برای $Q$ دارای تکیه‌گاه کافی داریم:
-\begin{equation}\label{eq:app-ch3-mixture-KL-decomposition-proof}
-\begin{aligned}
-\sum_r\eta_r d_{\mathrm{KL}}(P_r,Q)
-&=\sum_r\eta_r\sum_{u:P_r(u)>0}P_r(u)\log\frac{P_r(u)}{\overline P(u)}\\
-&\quad+\sum_{u:\overline P(u)>0}\overline P(u)\log\frac{\overline P(u)}{Q(u)}.
-\end{aligned}
-\end{equation}
-بنابراین هویت تجزیهٔ واگرایی به صورت زیر است:
-\begin{equation}\label{eq:app-ch3-mixture-KL-general}
-\boxed{\begin{aligned}
-\sum_r\eta_rd_{\mathrm{KL}}(P_r,Q)
-&=\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)\\
-&\quad+d_{\mathrm{KL}}(\overline P,Q).
-\end{aligned}}
-\end{equation}
-اگر $Q$ در دست‌کم یک مؤلفهٔ تکیه‌گاه مخلوط صفر باشد، هر دو طرف نامتناهی‌اند و جملهٔ نخست سمت راست همچنان متناهی است.
-
-\begin{proposition}\label{prop:app-ch3-entropy-mixture}
-برای همان توزیع‌ها و وزن‌ها، هویت آنتروپی مخلوط برقرار است:
-\begin{equation}\label{eq:app-ch3-mixture-entropy}
-\boxed{\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
-=H(\overline P)-\sum_r\eta_rH(P_r).}
-\end{equation}
-هر دو طرف متناهی و نامنفی‌اند و دقیقاً هنگامی صفرند که تمام توزیع‌های دارای وزن مثبت یکسان باشند.
-\end{proposition}
-\begin{proof}
-با بسط تعریف واگرایی، قرارداد صفرها و تعریف مخلوط داریم:
-\begin{equation}\label{eq:app-ch3-mixture-entropy-proof}
-\begin{aligned}
-\sum_r\eta_rd_{\mathrm{KL}}(P_r,\overline P)
-&=-\sum_r\eta_rH(P_r)
--\sum_{u:\overline P(u)>0}\overline P(u)\log\overline P(u)\\
-&=H(\overline P)-\sum_r\eta_rH(P_r).
-\end{aligned}
-\end{equation}
-شرط تساوی نیز از نامساوی اطلاعات و مثبت بودن وزن گروه‌های منظورشده نتیجه می‌شود.
-\end{proof}
-
-در حالت خاص اعضای طبقهٔ $c$ با وزن‌های برابر، با جایگذاری $\overline P=\mathcal V_c$ در رابطهٔ~\eqref{eq:app-ch3-mixture-KL-general} داریم:
+برای تفسیر این هزینه در سطح طبقه، از تجزیهٔ عمومی واگرایی
+در رابطهٔ~\eqref{eq:app-ch3-mixture-KL-general} از
+پیوست~\ref{app:probability-dissimilarity} استفاده می‌کنیم.
+با انتخاب بازنمایی‌های اعضای طبقهٔ $c$ با وزن‌های برابر،
+$\overline P=\mathcal V_c$ است و داریم
 \begin{equation}\label{cmp:eq:ch3-center-excess-average-kl}
 \boxed{
 \begin{aligned}
